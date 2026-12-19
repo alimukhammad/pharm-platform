@@ -71,6 +71,16 @@ Enter the local DataAdmin role token when prompted. The command seeds only
 invented guard and inventory examples. It does not create official registry
 records or fabricated national trade data. Authorized source imports are separate.
 
+For a larger example, run `python3 scripts/seed-demo.py --expanded`. This includes
+the standard examples plus six months of prices for two demo packs across three
+demo regions and 27 scenarios that vary delivery time. A fresh demo will have
+47 price observations and 30 supply scenarios. Rerunning either command skips
+existing examples and preserves review decisions.
+
+To see stored examples, enter your local viewer token and select **Load executive
+dashboard**, **Load price workspace** in PharmaGuard, or **Load supply workspace**
+in PharmaWatch. The public preview uses separate illustrative values.
+
 ## Source data
 
 No external fetcher is enabled. Upload authorized source files in Import Center

@@ -1,0 +1,38 @@
+.catalogue .filter-table th { padding: 9px 10px; background: #f4f8ff; color: #344e77; letter-spacing: 0; }
+.column-toggle, .filter-chips button, .column-menu button {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:7px;
+  color:var(--action-ink); background:var(--action-soft); border:1px solid var(--action-line);
+  padding:6px 9px; font:700 12px/1.3 'DM Sans',sans-serif; cursor:pointer;
+}
+.column-toggle { background:transparent; border-color:transparent; padding:5px 3px; }
+.column-toggle:hover, .filter-chips button:hover, .column-menu button:hover { background:#dceaff; }
+.column-toggle[data-filtered=true], .filter-chips .filter-reset, .column-menu button[type=submit] {
+  color:white; background:var(--action); border-color:var(--action);
+}
+.column-toggle[data-filtered=true]:hover, .filter-chips .filter-reset:hover,
+.column-menu button[type=submit]:hover { background:var(--action-hover); }
+.filter-chips { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
+.filter-chips button { max-width:100%; overflow-wrap:anywhere; font-weight:500; }
+.filter-chips svg { flex-shrink:0; }
+.filter-empty { text-align:center; padding:24px; color:#536986; }
+.column-menu {
+  position:fixed; inset:auto; margin:0; padding:15px; box-sizing:border-box;
+  width:min(285px,100vw - 20px); max-height:calc(100dvh - 20px);
+  border:1px solid #cbdaf1; border-radius:13px; box-shadow:0 12px 36px #16285330;
+  background:white; color:#203554; font-size:14px; overscroll-behavior:contain;
+}
+.column-menu::backdrop { background:#12275208; }
+.column-menu form { display:grid; gap:11px; }
+.column-menu :is(select,input:not([type=checkbox])) {
+  width:100%; min-width:0; height:37px; font:inherit; padding:6px 9px; border:1px solid #b8c9e1;
+  background:white; border-radius:7px; color:inherit;
+}
+.column-menu :is(input,select):focus-visible { outline:2px solid #79aafa; outline-offset:1px; }
+.filter-title,.filter-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.filter-title button { padding:5px; }
+.filter-values label { display:flex; align-items:center; gap:9px; cursor:pointer; padding:6px 0; }
+.filter-values input { width:16px; height:16px; accent-color:var(--action); }
+.filter-actions { border-top:1px solid #e5ebf5; padding-top:12px; }
+.filter-actions button { padding:8px 16px; }
+.filter-actions button:disabled { opacity:.5; cursor:not-allowed; }
+.column-menu [role=alert] { color:#aa2336; font-size:12px; }

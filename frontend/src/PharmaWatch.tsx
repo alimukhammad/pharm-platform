@@ -1,3 +1,5 @@
+import {ColumnFilters, DetailTable, FilterTable, setColumns} from './ColumnFilters';
+import WorkspaceGuide from './WorkspaceGuide';
 import {ChartCard,Donut} from './dashboard/Charts';
 import RegionMap from './dashboard/RegionMap';
 import {useLocale} from './i18n';
@@ -9,10 +11,10 @@ const fmt=(v:string|null|undefined)=>{if(v==null)return '—';const a=v.split('.
 const flow=(f:string)=>f==='M'?'Imports':'Exports';
 type Trade={batch_id:string;ordinal:number;period:string;flowCode:string;classificationCode:string;partnerCode:number;partnerISO:string;partner_desc:string|null;value_usd:string;weight_kg:string;isReported:boolean;isAggregate:boolean;isNetWgtEstimated:boolean;isQtyEstimated:boolean;source_date:string|null;uploaded_at:string;sha256:string;source_url:string;filename:string;locator:string;scope:string;data_class:string;level:string;review_status:string};
 type Dimensions={count:number;world_count:number;non_world_count:number;periods:string[];classifications:string[];partner_codes:number[];flows:string[];role:string;notice:string};
-type Compare={status:string;reason:string;year_from:number;year_to:number;from_record:Trade|null;to_record:Trade|null;metrics:Record<string,{unit:string;delta:string;change_pct:string|null;percent_note:string}>;notice:string;rule_version:string;limitations:string[]};
+type Compare={classification_code:string;flow:string;partner_code:number;status:string;reason:string;year_from:number;year_to:number;from_record:Trade|null;to_record:Trade|null;metrics:Record<string,{unit:string;delta:string;change_pct:string|null;percent_note:string}>;notice:string;rule_version:string;limitations:string[]};
 type ScenarioInput={is_synthetic:boolean;product:string;region:string;available_units:number;avg_daily_demand:string;lead_time_days:string};
 type Scenario={id:string;created_at:string;actor:string;payload_sha256:string;risk_band:string;input:ScenarioInput;result:{days_cover:string;projected_gap_days:string;projected_unmet_units:string;demand_during_lead_units:string;rule_version:string;assumptions:string[];methodology:Record<string,string>;notice:string}};
-type Rows<T>={count:number;items:T[];notice:string};
+type Rows<T>={count:number;items:T[];notice:string;columns:ColumnFilters};
 type ScenarioSummary={count:number;bands:Record<string,number>;role:string;notice:string};
 type TradeFilters={period:string;classification:string;flow:string;scope:string;partner_code:string};
 const tf:TradeFilters={period:'',classification:'',flow:'',scope:'world',partner_code:''};
@@ -31,19 +33,30 @@ export default function PharmaWatch({token,setToken}:{token:string;setToken:(s:s
  const enabled=!!token&&!busy,role=dims?.role;
  function clear(){setDims(null);setTrade(null);setTradeDetail(null);setComparison(null);setSummary(null);setScenarios(null);setScenario(null);setRequestId('');setAck(false);setError('');setMessage('')}
  async function act(fn:()=>Promise<void>){setBusy(true);setError('');setMessage('');try{await fn()}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
- async function searchTrade(f:TradeFilters,start=0){const p=new URLSearchParams({limit:'50',offset:String(start)});Object.entries(f).forEach(([k,v])=>{if(v)p.set(k,v)});setTrade(await req<Rows<Trade>>(token,'/trade/records?'+p));setApplied(f);setOffset(start);setTradeDetail(null)}
- async function searchScenarios(band:string,start=0){const p=new URLSearchParams({limit:'50',offset:String(start)});if(band)p.set('risk_band',band);setScenarios(await req<Rows<Scenario>>(token,'/demo/scenarios?'+p));setAppliedRisk(band);setScenarioOffset(start);setScenario(null)}
- async function load(){const d=await req<Dimensions>(token,'/trade/dimensions');setDims(d);setFilters(tf);setComparison(null);const year=d.periods[0]||'2025';setCompareFilter({classification:d.classifications[0]||'',flow:d.flows.includes('M')?'M':d.flows[0]||'M',partner_code:String(d.partner_codes.includes(0)?0:d.partner_codes[0]??0),year_from:String(Number(year)-1),year_to:year});await searchTrade(tf);setSummary(await req<ScenarioSummary>(token,'/demo/summary'));setRisk('');await searchScenarios('')}
+ async function searchTrade(f:TradeFilters,start=0,columns:ColumnFilters=trade?.columns??{}){
+   const p=new URLSearchParams({limit:'50',offset:String(start)});
+   Object.entries(f).forEach(([k,v])=>{if(v)p.set(k,v)});
+   setColumns(p,columns);
+   const data=await req<Omit<Rows<Trade>,'columns'>>(token,'/trade/records?'+p);
+   setTrade({...data,columns});setApplied(f);setOffset(start);setTradeDetail(null);
+ }
+ async function searchScenarios(band:string,start=0,columns:ColumnFilters=scenarios?.columns??{}){
+   const p=new URLSearchParams({limit:'50',offset:String(start)});
+   if(band)p.set('risk_band',band);
+   setColumns(p,columns);
+   const data=await req<Omit<Rows<Scenario>,'columns'>>(token,'/demo/scenarios?'+p);
+   setScenarios({...data,columns});setAppliedRisk(band);setScenarioOffset(start);setScenario(null);
+ }
+ async function load(){const d=await req<Dimensions>(token,'/trade/dimensions');setDims(d);setFilters(tf);setComparison(null);const year=d.periods[0]||'2025';setCompareFilter({classification:d.classifications[0]||'',flow:d.flows.includes('M')?'M':d.flows[0]||'M',partner_code:String(d.partner_codes.includes(0)?0:d.partner_codes[0]??0),year_from:String(Number(year)-1),year_to:year});await searchTrade(tf,0,{});setSummary(await req<ScenarioSummary>(token,'/demo/summary'));setRisk('');await searchScenarios('',0,{})}
  async function compare(){setComparison(null);setComparison(await req<Compare>(token,'/trade/compare?'+new URLSearchParams(compareFilter)))}
- async function refreshScenarios(){setSummary(await req<ScenarioSummary>(token,'/demo/summary'));setRisk('');await searchScenarios('')}
+ async function refreshScenarios(){setSummary(await req<ScenarioSummary>(token,'/demo/summary'));setRisk('');await searchScenarios('',0,{})}
  async function seed(){const d=await req<{created:number;existing:number}>(token,'/demo/seed',{method:'POST'});await refreshScenarios();setMessage('Synthetic scenarios: '+d.created+' created, '+d.existing+' already present.')}
  async function create(){const key=requestId||crypto.randomUUID();setRequestId(key);const d=await req<Scenario&{duplicate:boolean}>(token,'/demo/scenarios',post({...input,request_id:key}));await refreshScenarios();setScenario(await req<Scenario>(token,'/demo/scenarios/'+d.id));setRequestId('');setAck(false);setMessage(d.duplicate?'Existing synthetic scenario loaded.':'Synthetic scenario saved.')}
  function update<K extends keyof ScenarioInput>(k:K,v:ScenarioInput[K]){setInput(x=>({...x,[k]:v}));setRequestId('')}
  return <div className="catalogue import-center">
  <div className="page-heading"><div><h1>{t("PharmaWatch")}</h1><p>Reviewed aggregate trade evidence and independent synthetic inventory scenarios.</p></div></div>
- <div className="notice notice-amber"><div><strong>{t("Two separate evidence layers")}</strong><p>{t("Imported trade responses are user-supplied, independently unverified national aggregates. Inventory scenarios use invented inputs only. Neither identifies actual medicine stock or shortages.")}</p></div></div>
- <section className="panel import-panel"><h3>{t("Workspace access")}</h3><label>{t("Role token")}<input type="password" autoComplete="off" value={token} disabled={busy} onChange={e=>{setToken(e.target.value);clear()}}/></label>
- <div className="import-actions"><button className="btn btn-primary" disabled={!enabled} onClick={()=>act(load)}>{t("Load supply workspace")}</button>{role&&<span>Access: {role}</span>}</div></section>
+ <form className="panel import-panel" onSubmit={e=>{e.preventDefault();if(enabled)act(load)}}><h3>{t("Workspace access")}</h3><label>{t("Role token")}<input type="password" autoComplete="off" value={token} disabled={busy} onChange={e=>{setToken(e.target.value);clear()}}/></label>
+ <div className="import-actions"><button className="btn btn-primary" disabled={!enabled} type="submit">{t("Load supply workspace")}</button>{role&&<span>Access: {role}</span>}{role&&scenarios&&<WorkspaceGuide name="PharmaWatch"/>}</div></form>
  {error&&<div role="alert" className="notice notice-amber">{error}</div>}{message&&<p role="status">{message}</p>}{busy&&<p role="status">{t("Working…")}</p>}
  {dims&&<><div className="intel-grid main-viz-grid module-visuals"><ChartCard title="Regional intelligence" sub="Geography only · regional indicators not supplied"><RegionMap compact/></ChartCard><ChartCard title="PharmaWatch scenario risk" sub="Synthetic supply scenarios"><Donut groups={summary?.bands||{}} centerLabel="Scenarios"/></ChartCard></div>
  <div className="section-head"><div><h2>{t("Aggregate trade records")}</h2><p>Annual Uzbekistan HS 3004, USD value and net weight in kg</p></div><span className="pill pill-amber">Unverified source</span></div>
@@ -58,7 +71,20 @@ export default function PharmaWatch({token,setToken}:{token:string;setToken:(s:s
  <label>{t("Partner scope")}<select aria-label={t("Partner scope")} value={filters.scope} onChange={e=>setFilters(f=>({...f,scope:e.target.value,partner_code:''}))}><option value="world">World only</option><option value="non_world">Non-World only</option><option value="all">All rows, separate</option></select></label>
  <label>{t("Partner code")}<select aria-label={t("Partner code")} value={filters.partner_code} onChange={e=>setFilters(f=>({...f,partner_code:e.target.value}))}><option value="">All in scope</option>{dims.partner_codes.filter(c=>filters.scope==='all'||(filters.scope==='world'?c===0:c!==0)).map(c=><option value={c} key={c}>{c===0?'0 — World':c}</option>)}</select></label>
  </div><button className="btn btn-secondary" type="submit">{t("Filter trade records")}</button></fieldset></form>
- {trade&&<><div className="table-wrap"><table><thead><tr><th>Period / flow</th><th>Partner</th><th>{t("Classification")}</th><th>Trade value (USD)</th><th>Net weight (kg)</th><th>Reporting flag</th><th>{t("Evidence")}</th></tr></thead><tbody>{trade.items.map(r=><tr key={r.batch_id+':'+r.ordinal}><td>{r.period} · {flow(r.flowCode)}</td><td>{r.partnerCode===0?'World (0)':text(r.partnerISO)+' ('+r.partnerCode+')'}<small>{text(r.partner_desc)}</small></td><td>{r.classificationCode}</td><td>{fmt(r.value_usd)}</td><td>{fmt(r.weight_kg)}</td><td>{r.isReported?'Reported flag true':'Reported flag false'}</td><td><button className="btn btn-secondary" disabled={!enabled} onClick={()=>setTradeDetail(r)}>{t("View trade evidence")}</button></td></tr>)}</tbody></table></div><div className="import-actions"><button className="btn btn-secondary" disabled={!enabled||offset===0} onClick={()=>act(()=>searchTrade(applied,offset-50))}>Previous trade</button><span>{trade.count?offset+1:0}–{Math.min(offset+50,trade.count)} of {trade.count}</span><button className="btn btn-secondary" disabled={!enabled||offset+50>=trade.count} onClick={()=>act(()=>searchTrade(applied,offset+50))}>Next trade</button></div></>}
+ {trade&&<>
+ <FilterTable disabled={!enabled} filters={trade.columns} empty={!trade.count}
+   onChange={columns=>act(()=>searchTrade(applied,0,columns))}
+   columns={[
+     {key:'period',label:'Period / flow',hint:'Year or flow'},
+     {key:'partner',label:'Partner',hint:'Name, ISO or code'},
+     {key:'classification',label:'Classification'},
+     {key:'value',label:'Trade value (USD)',kind:'number'},
+     {key:'weight',label:'Net weight (kg)',kind:'number'},
+     {key:'reported',label:'Reporting flag',choices:['true','false']},
+     {key:'evidence',label:'Evidence',kind:'action'}
+   ]}>
+   {trade.items.map(r=><tr key={r.batch_id+':'+r.ordinal}><td>{r.period} · {flow(r.flowCode)}</td><td>{r.partnerCode===0?'World (0)':text(r.partnerISO)+' ('+r.partnerCode+')'}<small>{text(r.partner_desc)}</small></td><td>{r.classificationCode}</td><td>{fmt(r.value_usd)}</td><td>{fmt(r.weight_kg)}</td><td>{r.isReported?'Reported flag true':'Reported flag false'}</td><td><button className="btn btn-secondary" disabled={!enabled} onClick={()=>setTradeDetail(r)}>{t("View trade evidence")}</button></td></tr>)}
+ </FilterTable><div className="import-actions"><button className="btn btn-secondary" disabled={!enabled||offset===0} onClick={()=>act(()=>searchTrade(applied,offset-50))}>Previous trade</button><span>{trade.count?offset+1:0}–{Math.min(offset+50,trade.count)} of {trade.count}</span><button className="btn btn-secondary" disabled={!enabled||offset+50>=trade.count} onClick={()=>act(()=>searchTrade(applied,offset+50))}>Next trade</button></div></>}
  {tradeDetail&&<div><h4>Source and provenance</h4><div className="catalogue-detail">{Object.entries(tradeDetail).map(([k,v])=><div key={k}><small>{k.replace(/_/g,' ')}</small><strong style={{overflowWrap:'anywhere'}}>{text(v)}</strong></div>)}</div><button className="btn btn-secondary" onClick={()=>setTradeDetail(null)}>{t("Close trade evidence")}</button></div>}
  </section>
  <section className="panel import-panel"><h3>{t("Compare annual trade records")}</h3><p>Requires exactly one source row in each year with the same classification, flow and partner. No interpolation, conversion, sums or annualization.</p>
@@ -70,7 +96,19 @@ export default function PharmaWatch({token,setToken}:{token:string;setToken:(s:s
  <label>{t("To year")}<input type="number" min="2000" max="2099" step="1" required value={compareFilter.year_to} onChange={e=>{setCompareFilter(f=>({...f,year_to:e.target.value}));setComparison(null)}}/></label>
  </div><button className="btn btn-primary" type="submit" disabled={!compareFilter.classification||!compareFilter.year_from||!compareFilter.year_to}>{t("Compare years")}</button></fieldset></form>
  {comparison&&<><div className={'notice '+(comparison.status==='compared'?'notice-blue':'notice-amber')}><div><strong>{comparison.status==='compared'?'Arithmetic comparison only':'Comparison blocked'}</strong><p>{comparison.reason}</p></div></div>
- {comparison.status==='compared'&&<div className="table-wrap"><table><thead><tr><th>Metric</th><th>{comparison.year_from}</th><th>{comparison.year_to}</th><th>Absolute change</th><th>Percent change</th></tr></thead><tbody>{Object.entries(comparison.metrics).map(([k,m])=><tr key={k}><td>{k==='value_usd'?'Trade value (USD)':'Net weight (kg)'}</td><td>{fmt(comparison.from_record?.[k as 'value_usd'|'weight_kg'])}</td><td>{fmt(comparison.to_record?.[k as 'value_usd'|'weight_kg'])}</td><td>{fmt(m.delta)} {m.unit}</td><td>{m.change_pct===null?m.percent_note:m.change_pct+'%'}</td></tr>)}</tbody></table></div>}
+ {comparison.status==='compared'&&<DetailTable
+   key={[comparison.year_from,comparison.year_to,comparison.classification_code,comparison.flow,comparison.partner_code].join(':')}
+   rows={Object.entries(comparison.metrics).map(([k,m])=>{
+     const field=k as 'value_usd'|'weight_kg';
+     return {...m,metric:k==='value_usd'?'Trade value (USD)':'Net weight (kg)',
+       from:comparison.from_record?.[field]??null,to:comparison.to_record?.[field]??null};
+   })} rowKey={r=>r.metric} columns={[
+     {key:'metric',label:'Metric',value:r=>r.metric},
+     {key:'from',label:String(comparison.year_from),kind:'number',value:r=>r.from,display:r=>fmt(r.from)},
+     {key:'to',label:String(comparison.year_to),kind:'number',value:r=>r.to,display:r=>fmt(r.to)},
+     {key:'delta',label:'Absolute change',kind:'number',value:r=>r.delta,display:r=>fmt(r.delta)+' '+r.unit},
+     {key:'percent',label:'Percent change',kind:'number',value:r=>r.change_pct,display:r=>r.change_pct===null?r.percent_note:r.change_pct+'%'}
+   ]}/>}
  <p>{comparison.rule_version} · {comparison.notice}</p>{[comparison.from_record,comparison.to_record].map((r,i)=>r&&<p key={i} className="catalogue-source">{r.period}: {r.filename} · {r.locator} · isReported: {String(r.isReported)} · estimated weight: {String(r.isNetWgtEstimated)} · SHA-256: {r.sha256}</p>)}</>}
  </section>
  </>}
@@ -87,7 +125,19 @@ export default function PharmaWatch({token,setToken}:{token:string;setToken:(s:s
  </div><label className="import-check"><input type="checkbox" checked={ack} onChange={e=>setAck(e.target.checked)}/>{t("I confirm these are invented inventory inputs.")}</label><button type="submit" className="btn btn-primary" disabled={!ack}>{t("Calculate and save scenario")}</button></fieldset></form>
  </section>}
  <section className="panel import-panel"><h3>{t("Saved synthetic scenarios")}</h3><form onSubmit={e=>{e.preventDefault();act(()=>searchScenarios(risk))}}><fieldset disabled={!enabled}><label>{t("Risk band")}<select aria-label={t("Risk band")} value={risk} onChange={e=>setRisk(e.target.value)}><option value="">All bands</option>{['low','moderate','high'].map(v=><option key={v}>{v}</option>)}</select></label><button className="btn btn-secondary" type="submit">{t("Filter scenarios")}</button></fieldset></form>
- {scenarios&&<><div className="table-wrap"><table><thead><tr><th>Scenario</th><th>Days cover</th><th>Gap days</th><th>Unmet units</th><th>Simulated band</th><th>{t("Evidence")}</th></tr></thead><tbody>{scenarios.items.map(r=><tr key={r.id}><td><strong>{r.input.product}</strong><small>{r.input.region}</small></td><td>{r.result.days_cover}</td><td>{r.result.projected_gap_days}</td><td>{fmt(r.result.projected_unmet_units)}</td><td>{r.risk_band}</td><td><button className="btn btn-secondary" disabled={!enabled} onClick={()=>act(async()=>setScenario(await req<Scenario>(token,'/demo/scenarios/'+r.id)))}>{t("Inspect scenario")}</button></td></tr>)}</tbody></table></div><div className="import-actions"><button className="btn btn-secondary" disabled={!enabled||scenarioOffset===0} onClick={()=>act(()=>searchScenarios(appliedRisk,scenarioOffset-50))}>Previous scenarios</button><span>{scenarios.count?scenarioOffset+1:0}–{Math.min(scenarioOffset+50,scenarios.count)} of {scenarios.count}</span><button className="btn btn-secondary" disabled={!enabled||scenarioOffset+50>=scenarios.count} onClick={()=>act(()=>searchScenarios(appliedRisk,scenarioOffset+50))}>Next scenarios</button></div></>}
+ {scenarios&&<>
+ <FilterTable disabled={!enabled} filters={scenarios.columns} empty={!scenarios.count}
+   onChange={columns=>act(()=>searchScenarios(appliedRisk,0,columns))}
+   columns={[
+     {key:'scenario',label:'Scenario',hint:'Product or region'},
+     {key:'cover',label:'Days cover',kind:'number'},
+     {key:'gap',label:'Gap days',kind:'number'},
+     {key:'unmet',label:'Unmet units',kind:'number'},
+     {key:'band',label:'Simulated band',choices:['low','moderate','high']},
+     {key:'evidence',label:'Evidence',kind:'action'}
+   ]}>
+   {scenarios.items.map(r=><tr key={r.id}><td><strong>{r.input.product}</strong><small>{r.input.region}</small></td><td>{r.result.days_cover}</td><td>{r.result.projected_gap_days}</td><td>{fmt(r.result.projected_unmet_units)}</td><td>{r.risk_band}</td><td><button className="btn btn-secondary" disabled={!enabled} onClick={()=>act(async()=>setScenario(await req<Scenario>(token,'/demo/scenarios/'+r.id)))}>{t("Inspect scenario")}</button></td></tr>)}
+ </FilterTable><div className="import-actions"><button className="btn btn-secondary" disabled={!enabled||scenarioOffset===0} onClick={()=>act(()=>searchScenarios(appliedRisk,scenarioOffset-50))}>Previous scenarios</button><span>{scenarios.count?scenarioOffset+1:0}–{Math.min(scenarioOffset+50,scenarios.count)} of {scenarios.count}</span><button className="btn btn-secondary" disabled={!enabled||scenarioOffset+50>=scenarios.count} onClick={()=>act(()=>searchScenarios(appliedRisk,scenarioOffset+50))}>Next scenarios</button></div></>}
  {scenario&&<div><h4>Scenario evidence · synthetic</h4><div className="catalogue-detail">{Object.entries(scenario.input).map(([k,v])=><div key={k}><small>{k.replace(/_/g,' ')}</small><strong>{text(v)}</strong></div>)}</div>
  <div className="metric-grid three">{[['Days cover',scenario.result.days_cover],['Projected gap days',scenario.result.projected_gap_days],['Projected unmet units',scenario.result.projected_unmet_units]].map(([k,v])=><div key={k} className="metric-card"><div className="metric-sub">{k}</div><div className="metric-value">{fmt(v)}</div></div>)}</div><p>Simulated risk: <strong>{scenario.risk_band}</strong> · {scenario.result.rule_version}</p><h4>{t("Formula and assumptions")}</h4>{Object.entries(scenario.result.methodology).map(([k,v])=><p key={k}><strong>{k}: </strong>{v}</p>)}<ul>{scenario.result.assumptions.map(v=><li key={v}>{v}</li>)}</ul><p>{scenario.result.notice}</p><p className="catalogue-source">Input hash: {scenario.payload_sha256} · Saved {scenario.created_at} by {scenario.actor}</p><button className="btn btn-secondary" onClick={()=>setScenario(null)}>{t("Close scenario evidence")}</button></div>}
  </section>

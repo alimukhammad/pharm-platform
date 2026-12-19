@@ -1,6 +1,6 @@
 import {useRef} from 'react';
 import {Activity,ArrowUpRight,Database,Globe2,Layers3,Pill,ShieldCheck,TrendingUp,TriangleAlert} from 'lucide-react';
-import {gsap,useGSAP,prefersMotion,useDashboardMotion} from '../animations/motion';
+import {gsap,useGSAP,prefersMotion} from '../animations/motion';
 import {useLocale} from '../i18n';
 import {DEMO,Overview,Series,integer,money} from './model';
 import {ChartCard,Donut,HorizontalBars,IngestionChart,QualityChart,TradeChart,EmptyChart} from './Charts';
@@ -21,12 +21,12 @@ function Kpi({title,value,sub,icon:Icon,tone,action,format=integer}:{title:strin
  const {t}=useLocale();return <button type="button" className={'intel-kpi '+tone} data-reveal onClick={action}><div className="intel-kpi-top"><div className="intel-kpi-icon"><Icon size={19}/></div><ArrowUpRight size={16}/></div><span className="intel-kpi-title">{t(title)}</span><strong><Counter value={value} format={format}/></strong><small>{t(sub)}</small></button>
 }
 export default function DashboardVisuals({overview,navigate}:{overview:Overview|null;navigate:(p:Page)=>void}){
- const {t}=useLocale();const demo=!overview;const d=overview||DEMO;const ref=useDashboardMotion(d.generated_at);
+ const {t}=useLocale();const demo=!overview;const d=overview||DEMO;
  const series:Series[]=d.trade.annual_world_series||d.trade.latest_world.map((p:any)=>({classification:p.classificationCode,flow:p.flowCode,points:[p]}));
  const firstImport=series.find(s=>s.flow==='M');const latest=firstImport?.points.slice(-1)[0];
  const importValue=latest?Number(latest.value_usd):null;
- return <div className="intel-visuals" ref={ref} data-testid={demo?'demo-dashboard':'workspace-dashboard'}>
-  <div className="intel-mode" data-reveal><div><span className={demo?'mode-dot demo-dot':'mode-dot'}/><strong>{t(demo?'Illustrative hackathon preview':'Authorized workspace snapshot')}</strong><span>{t(demo?'All displayed preview values are invented. Not saved or exported.':'Source records remain independently unverified; synthetic scenarios are separate.')}</span></div><small>{demo?t('Explore without credentials'):new Date(d.generated_at).toLocaleString()}</small></div>
+ return <div className="intel-visuals" data-testid={demo?'demo-dashboard':'workspace-dashboard'}>
+  {!demo&&<div className="intel-mode" data-reveal><div><span className="mode-dot"/><strong>{t('Authorized workspace snapshot')}</strong><span>{t('Source records remain independently unverified; synthetic scenarios are separate.')}</span></div><small>{new Date(d.generated_at).toLocaleString()}</small></div>}
   <DecisionPanel data={d} demo={demo} navigate={navigate}/>
   <div className="intel-kpi-grid">
    <Kpi title="Catalogue source rows" value={d.catalogue.latest?.counts.rows??null} sub={demo?'Illustrative source rows':'Latest eligible source snapshot'} icon={Pill} tone="teal" action={()=>navigate('Medicine Catalogue')}/>

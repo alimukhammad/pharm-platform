@@ -1,3 +1,4 @@
+import DemoToast from './DemoToast';
 import {useLocale} from './i18n';
 import {usePageMotion,gsap,useGSAP,prefersMotion} from './animations/motion';
 import Operations from './Operations';
@@ -9,7 +10,7 @@ import Reconciliation from './Reconciliation';
 import Catalogue from './Catalogue';
 import ImportCenter from './ImportCenter';
 import { useEffect, useMemo, useState, useRef } from 'react';
-import { Activity, AlertCircle, ArrowDownRight, ArrowUpRight, BarChart3, Bell, BookOpen, Check, ChevronDown, CircleHelp, ClipboardList, Database, Download, FileCheck2, FileText, Filter, FlaskConical, LayoutDashboard, Menu, MoreHorizontal, Search, Settings, ShieldCheck, SlidersHorizontal, TrendingUp, Upload, Users, X } from 'lucide-react';
+import { Activity, AlertCircle, ArrowDownRight, ArrowUpRight, BarChart3, Bell, BookOpen, Check, CircleHelp, ClipboardList, Database, Download, FileCheck2, FileText, Filter, LayoutDashboard, Menu, MoreHorizontal, Search, Settings, ShieldCheck, SlidersHorizontal, TrendingUp, Upload, Users, X } from 'lucide-react';
 
 type Page = 'Overview'|'PharmaGuard'|'PharmaWatch'|'Medicine Catalogue'|'Reconciliation'|'Data & Sources'|'Import Center'|'Reports'|'Admin';
 const nav: {label:Page;icon:any;group:string}[]=[{label:'Overview',icon:LayoutDashboard,group:'WORKSPACE'},{label:'PharmaGuard',icon:ShieldCheck,group:'INTELLIGENCE'},{label:'PharmaWatch',icon:Activity,group:'INTELLIGENCE'},{label:'Medicine Catalogue',icon:BookOpen,group:'INTELLIGENCE'},{label:'Reconciliation',icon:FileCheck2,group:'INTELLIGENCE'},{label:'Data & Sources',icon:Database,group:'MANAGEMENT'},{label:'Import Center',icon:Upload,group:'MANAGEMENT'},{label:'Reports',icon:FileText,group:'MANAGEMENT'},{label:'Admin',icon:Settings,group:'MANAGEMENT'}];
@@ -36,18 +37,18 @@ function App(){
  useEffect(()=>{if(window.location.protocol==='file:')return;const base=API_BASE;fetch(`${base}/api/v1/requirements`).then(r=>r.ok?r.json():Promise.reject()).then(d=>setGovRequirements(d.items||[])).catch(()=>setGovRequirements([]));},[]);
  const navClick=(p:Page)=>{if(window.location.protocol==='file:'&&p!=='Overview'){setOfflineNotice(true);setMobile(false);return;}setOfflineNotice(false);setPage(p);setMobile(false)};
  const pageRef=usePageMotion(page);const shellRef=useRef<HTMLDivElement>(null);
- useGSAP(()=>{if(prefersMotion())gsap.from('.nav-item.active',{backgroundColor:'#352850',duration:.3,ease:'power2.out',clearProps:'backgroundColor'})},{scope:shellRef,dependencies:[page],revertOnUpdate:true});
+ useGSAP(()=>{if(prefersMotion())gsap.from('.nav-item.active',{backgroundColor:'#183360',duration:.3,ease:'power2.out',clearProps:'backgroundColor'})},{scope:shellRef,dependencies:[page],revertOnUpdate:true});
  useGSAP(()=>{if(mobile&&prefersMotion())gsap.from('.sidebar',{x:-30,opacity:.75,duration:.28,ease:'power2.out',clearProps:'transform,opacity'})},{scope:shellRef,dependencies:[mobile],revertOnUpdate:true});
 
  return <div className="app-shell" ref={shellRef}>
   <aside className={`sidebar ${mobile?'mobile-open':''}`}><div className="brand"><div className="brand-mark"><Activity size={21}/></div><div><div className="brand-name">PHARMA<span>INTEL</span></div><div className="brand-sub">INTELLIGENCE PLATFORM</div></div><button className="mobile-close" onClick={()=>setMobile(false)}><X size={18}/></button></div>
-   <div className="workspace-chip"><span className="pulse-dot"/>{t("DEMO WORKSPACE")} <ChevronDown size={13}/></div>
    {['WORKSPACE','INTELLIGENCE','MANAGEMENT'].map(group=><div className="nav-group" key={group}><div className="nav-label">{t(group)}</div>{nav.filter(n=>n.group===group).map(n=><button key={n.label} className={`nav-item ${page===n.label?'active':''}`} onClick={()=>navClick(n.label)}><n.icon size={17}/><span>{t(n.label)}</span></button>)}</div>)}
    <div className="sidebar-bottom"><div className="help-card"><div className="help-icon"><CircleHelp size={17}/></div><div><strong>{t("Need assistance?")}</strong><small>{t("View platform documentation")}</small></div></div><div className="user-row"><div className="avatar">DA</div><div className="user-meta"><strong>{t("Demo workspace")}</strong><small>{t("Role token required")}</small></div><MoreHorizontal size={18} className="muted"/></div></div>
   </aside>
   {mobile&&<div className="scrim" onClick={()=>setMobile(false)}/>}
   <main className="main"><header className="topbar"><div className="top-left"><button className="mobile-menu" onClick={()=>setMobile(true)}><Menu size={20}/></button><div className="breadcrumb">{t("Workspace")} <span>/</span> <strong>{t(page)}</strong></div></div><div className="top-actions"><select aria-label="Language / Til / Язык" value={locale} onChange={e=>setLocale(e.target.value as typeof locale)} className="locale-select"><option value="en">English</option><option value="uz">O‘zbekcha</option><option value="ru">Русский</option></select><div className="system-status"><span className="status-dot"/>{t("Local prototype")}</div><div className="top-avatar">DA</div></div></header>
-  <div className="content"><div className="demo-banner"><FlaskConical size={15}/><span><strong>{t("DEMONSTRATION ENVIRONMENT")}</strong>{t("All price observations and inventory scenarios are synthetic. Public source connectors are not yet verified.")}</span><button onClick={()=>navClick('Data & Sources')}>{t("Source status")} <ArrowUpRight size={13}/></button></div>
+  {page!=='Overview'&&<DemoToast key={page} page={page} onSources={()=>navClick('Data & Sources')}/>}
+  <div className="content">
    <div ref={pageRef} className="page-surface">{offlineNotice&&<div role="status" className="notice notice-blue">{t("Offline demo: run the full application for protected modules.")}</div>}{page==='Overview'&&<ExecutiveDashboard token={ingestionToken} setToken={setIngestionToken} navigate={navClick}/>}
    {page==='PharmaGuard'&&<PharmaGuard token={ingestionToken} setToken={setIngestionToken}/>}
    {page==='PharmaWatch'&&<PharmaWatch token={ingestionToken} setToken={setIngestionToken}/>}

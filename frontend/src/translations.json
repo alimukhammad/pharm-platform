@@ -51,10 +51,6 @@
     "uz": "BOSHQARUV",
     "ru": "УПРАВЛЕНИЕ"
   },
-  "DEMO WORKSPACE": {
-    "uz": "NAMOYISH MAYDONI",
-    "ru": "ДЕМОНСТРАЦИОННАЯ СРЕДА"
-  },
   "DEMONSTRATION ENVIRONMENT": {
     "uz": "NAMOYISH MUHITI",
     "ru": "ДЕМОНСТРАЦИОННАЯ СРЕДА"
@@ -1266,5 +1262,321 @@
   "PROTOTYPE V0.13": {
     "uz": "PROTOTIP V0.13",
     "ru": "ПРОТОТИП V0.13"
+  },
+  "Which pharmacies may be selling medicines above permitted prices, and which cases deserve investigation first?": {
+    "uz": "Qaysi dorixonalar dorilarni ruxsat etilgan narxdan qimmatroqqa sotayotgan bo‘lishi mumkin va qaysi holatlarni avval tekshirish kerak?",
+    "ru": "Какие аптеки могут продавать лекарства дороже разрешённой цены и какие случаи стоит проверить в первую очередь?"
+  },
+  "Comparing different pack sizes can make a price look too high.": {
+    "uz": "Turli hajmdagi qadoqlar solishtirilsa, narx asossiz ravishda yuqori ko‘rinishi mumkin.",
+    "ru": "Если сравнивать упаковки разного размера, цена может показаться завышенной."
+  },
+  "PharmaGuard flags simulated prices above the reference for matching packs. Start with the largest percentage differences and choose “Inspect evidence” to check the calculation.": {
+    "uz": "PharmaGuard bir xil qadoqlar uchun referent narxdan yuqori bo‘lgan namunaviy narxlarni belgilaydi. Avval foiz farqi eng katta holatlarni ko‘ring. Hisob-kitobni tekshirish uchun «Dalilni tekshirish»ni tanlang.",
+    "ru": "В демонстрации PharmaGuard отмечает цены выше референтной для одинаковых упаковок. Начните с самых больших превышений в процентах и выберите «Проверить данные», чтобы увидеть расчёт."
+  },
+  "In this demo, a pack priced at 14,500 UZS exceeds its 12,000 UZS reference by 2,500 UZS (20.8%).": {
+    "uz": "Bu misolda qadoq narxi 14 500 so‘m. Bu 12 000 so‘mlik referent narxdan 2 500 so‘mga (20,8%) yuqori.",
+    "ru": "В этом примере упаковка стоит 14 500 сум. Это на 2 500 сум (20,8 %) выше референтной цены в 12 000 сум."
+  },
+  "Which medicines are at risk of becoming unavailable, where, and why?": {
+    "uz": "Qaysi dorilar qayerda va nima sababdan tugab qolishi mumkin?",
+    "ru": "Какие лекарства могут закончиться, где и почему?"
+  },
+  "A medicine can run out in one region even when national import volumes are high.": {
+    "uz": "Mamlakatga ko‘p dori olib kirilsa ham, ayrim hududlarda dori tugab qolishi mumkin.",
+    "ru": "Даже при большом объёме импорта в стране лекарство может закончиться в отдельном регионе."
+  },
+  "Compare simulated stock, daily demand and delivery times by medicine and region. Choose “Inspect scenario” to see why supplies might run out before the next delivery.": {
+    "uz": "Har bir dori va hudud bo‘yicha namunaviy zaxira, kunlik talab va yetkazib berish muddatini solishtiring. Zaxira nega keyingi yetkazib berishgacha tugashi mumkinligini ko‘rish uchun «Ssenariyni tekshirish»ni tanlang.",
+    "ru": "Сравните запасы, суточный спрос и сроки поставки в моделях для разных лекарств и регионов. Выберите «Проверить сценарий», чтобы понять, почему запасы могут закончиться до следующей поставки."
+  },
+  "In this simulation, Region A has 6 days of medicine left. Delivery takes 10 days, leaving a 4-day gap.": {
+    "uz": "Bu ssenariyda A hududida dori 6 kunga yetadi. Yetkazib berish 10 kun oladi, demak, 4 kun dori bo‘lmaydi.",
+    "ru": "В этом сценарии лекарства в регионе А хватит на 6 дней. Поставка займёт 10 дней, поэтому 4 дня лекарства не будет."
+  },
+  "How it works": {
+    "uz": "Qanday ishlaydi",
+    "ru": "Как это работает"
+  },
+  "Close": {
+    "uz": "Yopish",
+    "ru": "Закрыть"
+  },
+  "Problem": {
+    "uz": "Muammo",
+    "ru": "Проблема"
+  },
+  "Solution": {
+    "uz": "Yechim",
+    "ru": "Решение"
+  },
+  "Got it": {
+    "uz": "Tushunarli",
+    "ru": "Понятно"
+  },
+  "Filter": {
+    "uz": "Filtrlash",
+    "ru": "Фильтр"
+  },
+  "Clear": {
+    "uz": "Tozalash",
+    "ru": "Сбросить"
+  },
+  "Clear column filters": {
+    "uz": "Ustun filtrlarini tozalash",
+    "ru": "Сбросить фильтры столбцов"
+  },
+  "Apply": {
+    "uz": "Qo‘llash",
+    "ru": "Применить"
+  },
+  "Filter value": {
+    "uz": "Filtr qiymati",
+    "ru": "Значение фильтра"
+  },
+  "No matching rows": {
+    "uz": "Mos qatorlar topilmadi",
+    "ru": "Нет подходящих строк"
+  },
+  "Condition": {
+    "uz": "Shart",
+    "ru": "Условие"
+  },
+  "Contains": {
+    "uz": "O‘z ichiga oladi",
+    "ru": "Содержит"
+  },
+  "Does not contain": {
+    "uz": "O‘z ichiga olmaydi",
+    "ru": "Не содержит"
+  },
+  "Equals": {
+    "uz": "Teng",
+    "ru": "Равно"
+  },
+  "Starts with": {
+    "uz": "Bilan boshlanadi",
+    "ru": "Начинается с"
+  },
+  "Ends with": {
+    "uz": "Bilan tugaydi",
+    "ru": "Заканчивается на"
+  },
+  "Not equal": {
+    "uz": "Teng emas",
+    "ru": "Не равно"
+  },
+  "Less than": {
+    "uz": "Kichik",
+    "ru": "Меньше"
+  },
+  "Less than or equal": {
+    "uz": "Kichik yoki teng",
+    "ru": "Меньше или равно"
+  },
+  "Greater than": {
+    "uz": "Katta",
+    "ru": "Больше"
+  },
+  "Greater than or equal": {
+    "uz": "Katta yoki teng",
+    "ru": "Больше или равно"
+  },
+  "In range": {
+    "uz": "Oraliqda",
+    "ru": "В диапазоне"
+  },
+  "Blank": {
+    "uz": "Bo‘sh",
+    "ru": "Пусто"
+  },
+  "Not blank": {
+    "uz": "Bo‘sh emas",
+    "ru": "Не пусто"
+  },
+  "Minimum": {
+    "uz": "Eng kam",
+    "ru": "Минимум"
+  },
+  "Maximum": {
+    "uz": "Eng ko‘p",
+    "ru": "Максимум"
+  },
+  "Enter a valid number.": {
+    "uz": "To‘g‘ri son kiriting.",
+    "ru": "Введите корректное число."
+  },
+  "Minimum must not exceed maximum.": {
+    "uz": "Eng kichik qiymat eng katta qiymatdan oshmasligi kerak.",
+    "ru": "Минимум не должен превышать максимум."
+  },
+  "Synthetic observation": {
+    "uz": "Sun’iy kuzatuv",
+    "ru": "Модельное наблюдение"
+  },
+  "Observed": {
+    "uz": "Kuzatilgan narx",
+    "ru": "Наблюдаемая цена"
+  },
+  "Reference": {
+    "uz": "Referent narx",
+    "ru": "Референтная цена"
+  },
+  "Variance": {
+    "uz": "Tafovut",
+    "ru": "Отклонение"
+  },
+  "Review": {
+    "uz": "Ko‘rib chiqish",
+    "ru": "Проверка"
+  },
+  "Review candidate": {
+    "uz": "Tekshirish uchun",
+    "ru": "На проверку"
+  },
+  "No exceedance": {
+    "uz": "Oshmagan",
+    "ru": "Нет превышения"
+  },
+  "Blocked": {
+    "uz": "Bloklangan",
+    "ru": "Заблокировано"
+  },
+  "Needs verification": {
+    "uz": "Tekshirish kerak",
+    "ru": "Нужна проверка"
+  },
+  "Assigned": {
+    "uz": "Biriktirilgan",
+    "ru": "Назначено"
+  },
+  "Dismissed": {
+    "uz": "Rad etilgan",
+    "ru": "Отклонено"
+  },
+  "Resolved": {
+    "uz": "Hal etilgan",
+    "ru": "Решено"
+  },
+  "Not applicable": {
+    "uz": "Tegishli emas",
+    "ru": "Неприменимо"
+  },
+  "Medicine, region or date": {
+    "uz": "Dori, hudud yoki sana",
+    "ru": "Лекарство, регион или дата"
+  },
+  "Percentage": {
+    "uz": "Foiz",
+    "ru": "Процент"
+  },
+  "Check": {
+    "uz": "Tekshiruv",
+    "ru": "Проверка"
+  },
+  "Result": {
+    "uz": "Natija",
+    "ru": "Результат"
+  },
+  "Reason": {
+    "uz": "Sabab",
+    "ru": "Причина"
+  },
+  "Pass": {
+    "uz": "O‘tdi",
+    "ru": "Пройдено"
+  },
+  "Period / flow": {
+    "uz": "Davr / yo‘nalish",
+    "ru": "Период / направление"
+  },
+  "Partner": {
+    "uz": "Hamkor",
+    "ru": "Партнёр"
+  },
+  "Trade value (USD)": {
+    "uz": "Savdo qiymati (USD)",
+    "ru": "Объём торговли (USD)"
+  },
+  "Net weight (kg)": {
+    "uz": "Sof og‘irlik (kg)",
+    "ru": "Масса нетто (кг)"
+  },
+  "Reporting flag": {
+    "uz": "Hisobot belgisi",
+    "ru": "Признак отчётности"
+  },
+  "True": {
+    "uz": "Ha",
+    "ru": "Да"
+  },
+  "False": {
+    "uz": "Yo‘q",
+    "ru": "Нет"
+  },
+  "Year or flow": {
+    "uz": "Yil yoki yo‘nalish",
+    "ru": "Год или направление"
+  },
+  "Name, ISO or code": {
+    "uz": "Nomi, ISO yoki kod",
+    "ru": "Название, ISO или код"
+  },
+  "Metric": {
+    "uz": "Ko‘rsatkich",
+    "ru": "Показатель"
+  },
+  "Absolute change": {
+    "uz": "Mutlaq o‘zgarish",
+    "ru": "Абсолютное изменение"
+  },
+  "Percent change": {
+    "uz": "Foizdagi o‘zgarish",
+    "ru": "Изменение в процентах"
+  },
+  "Scenario": {
+    "uz": "Ssenariy",
+    "ru": "Сценарий"
+  },
+  "Product or region": {
+    "uz": "Mahsulot yoki hudud",
+    "ru": "Продукт или регион"
+  },
+  "Days cover": {
+    "uz": "Zaxira kunlari",
+    "ru": "Дни запаса"
+  },
+  "Gap days": {
+    "uz": "Yetishmovchilik kunlari",
+    "ru": "Дни дефицита"
+  },
+  "Unmet units": {
+    "uz": "Yetishmayotgan birliklar",
+    "ru": "Недостающие единицы"
+  },
+  "Simulated band": {
+    "uz": "Modellashtirilgan xavf",
+    "ru": "Модельный риск"
+  },
+  "Low": {
+    "uz": "Past",
+    "ru": "Низкий"
+  },
+  "Moderate": {
+    "uz": "O‘rtacha",
+    "ru": "Средний"
+  },
+  "High": {
+    "uz": "Yuqori",
+    "ru": "Высокий"
+  },
+  "Prices are simulated. No real pharmacy or price violation is identified.": {
+    "uz": "Narxlar sun’iy. Haqiqiy dorixona yoki narx qoidabuzarligi aniqlanmagan.",
+    "ru": "Цены смоделированы. Данные не указывают на реальные аптеки или нарушения ценовых правил."
+  },
+  "Stock scenarios are simulated. National trade totals cannot confirm local shortages.": {
+    "uz": "Zaxira ssenariylari sun’iy. Mamlakat bo‘yicha savdo ko‘rsatkichlari mahalliy tanqislikni tasdiqlamaydi.",
+    "ru": "Сценарии запасов смоделированы. Общие данные о торговле по стране не подтверждают местный дефицит."
   }
 }

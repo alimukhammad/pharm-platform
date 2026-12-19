@@ -1,3 +1,4 @@
+from .column_filters import parse_columns, SCENARIOS, TRADE
 from typing import Literal
 from uuid import UUID
 from fastapi import APIRouter,Depends,Query
@@ -38,8 +39,8 @@ class Scenario(BaseModel):
 @router.get('/trade/dimensions')
 def dimensions(role=Depends(principal),store=Depends(get_watch)): return dict(apply(store.trade_dimensions),role=role)
 @router.get('/trade/records')
-def records(period:int|None=Query(None,ge=2000,le=2099),classification:str|None=Query(None,min_length=1,max_length=32),flow:Flow|None=None,scope:Literal['world','non_world','all']='world',partner_code:int|None=Query(None,ge=0),limit:int=Query(50,ge=1,le=200),offset:int=Query(0,ge=0),role=Depends(principal),store=Depends(get_watch)):
-    return apply(store.trade_list,period,classification,flow,scope,partner_code,limit,offset)
+def records(period:int|None=Query(None,ge=2000,le=2099),classification:str|None=Query(None,min_length=1,max_length=32),flow:Flow|None=None,scope:Literal['world','non_world','all']='world',partner_code:int|None=Query(None,ge=0),limit:int=Query(50,ge=1,le=200),offset:int=Query(0,ge=0),columns:str|None=Query(None,max_length=3000),role=Depends(principal),store=Depends(get_watch)):
+    return apply(store.trade_list,period,classification,flow,scope,partner_code,limit,offset,parse_columns(columns,TRADE))
 @router.get('/trade/compare')
 def compare(classification:str=Query(...,min_length=1,max_length=32),flow:Flow=Query(...),partner_code:int=Query(...,ge=0),year_from:int=Query(...,ge=2000,le=2099),year_to:int=Query(...,ge=2000,le=2099),role=Depends(principal),store=Depends(get_watch)):
     return apply(store.trade_comparison,classification,flow,partner_code,year_from,year_to)
@@ -51,8 +52,8 @@ def seed(role=Depends(principal),store=Depends(get_watch)):
     require(role,('DataAdmin',))
     return apply(store.seed,role)
 @router.get('/demo/scenarios')
-def scenarios(risk_band:Risk|None=None,limit:int=Query(50,ge=1,le=200),offset:int=Query(0,ge=0),role=Depends(principal),store=Depends(get_watch)):
-    return apply(store.scenarios,risk_band,limit,offset)
+def scenarios(risk_band:Risk|None=None,limit:int=Query(50,ge=1,le=200),offset:int=Query(0,ge=0),columns:str|None=Query(None,max_length=3000),role=Depends(principal),store=Depends(get_watch)):
+    return apply(store.scenarios,risk_band,limit,offset,parse_columns(columns,SCENARIOS))
 @router.post('/demo/scenarios')
 def create(body:Scenario,role=Depends(principal),store=Depends(get_watch)):
     require(role,('DataAdmin','Analyst'))

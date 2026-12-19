@@ -1,3 +1,4 @@
+from .column_filters import parse_columns, GUARD
 from datetime import date
 from typing import Literal
 from uuid import UUID
@@ -62,8 +63,8 @@ def create(body:Observation,role=Depends(principal),store=Depends(get_guard)):
     obs=body.model_dump(mode='json',exclude={'request_id'})
     return apply(store.create,str(body.request_id),obs,role)
 @router.get('/observations')
-def observations(outcome:Outcome|None=None,review_status:Status|None=None,limit:int=Query(50,ge=1,le=200),offset:int=Query(0,ge=0),role=Depends(principal),store=Depends(get_guard)):
-    return apply(store.list,outcome,review_status,limit,offset)
+def observations(outcome:Outcome|None=None,review_status:Status|None=None,limit:int=Query(50,ge=1,le=200),offset:int=Query(0,ge=0),columns:str|None=Query(None,max_length=3000),role=Depends(principal),store=Depends(get_guard)):
+    return apply(store.list,outcome,review_status,limit,offset,parse_columns(columns,GUARD))
 @router.get('/observations/{oid}')
 def detail(oid:str,role=Depends(principal),store=Depends(get_guard)):
     data=apply(store.detail,oid)

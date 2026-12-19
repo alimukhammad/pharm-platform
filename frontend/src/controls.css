@@ -1,0 +1,104 @@
+/* Blue controls share an action color. Evidence and chart data keep their own colors. */
+:root {
+  --action: #1d5bda;
+  --action-hover: #1649b8;
+  --action-ink: #1749ad;
+  --action-soft: #eaf2ff;
+  --action-line: #bfd6ff;
+}
+button.btn, .hero-access .btn, button.decision-cta,
+button.text-link, input[type="file"]::file-selector-button {
+  background: var(--action);
+  border-color: var(--action);
+  color: white;
+}
+button.text-link, input[type="file"]::file-selector-button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button { margin-right: 10px; }
+button:is(.btn,.decision-cta,.text-link):enabled:hover,
+input[type="file"]:enabled::file-selector-button:hover {
+  color: white;
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+}
+button:is(.mobile-menu,.guide-close,.viz-link), .map-controls button, .viz-segment,
+.viz-segment button, .donut-legend button {
+  background: var(--action-soft);
+  color: var(--action-ink);
+  border-color: var(--action-line);
+}
+button:is(.mobile-menu,.guide-close,.viz-link):hover, .map-controls button:enabled:hover,
+.viz-segment button:hover, .donut-legend button:hover { background: #d9e8ff; }
+.viz-segment button[aria-pressed="true"], .donut-legend button[aria-pressed="true"] {
+  color: white;
+  background: var(--action);
+  border-color: var(--action);
+}
+.donut-legend button b { color: inherit; }
+button.mobile-close, button.nav-item { color: #c8ddff; background: #183360; }
+button.nav-item:hover, button.mobile-close:hover { background: #214888; color: white; }
+button.nav-item.active { background: var(--action); box-shadow: inset 3px 0 #98c8ff; }
+button.nav-item.active svg { color: white; }
+button:is(.mobile-close,.mobile-menu) { border-radius: 6px; padding: 5px; }
+
+button:is(.decision-choice,.intel-kpi) {
+  background: #f6f9ff;
+  border-color: #d6e5ff;
+  color: var(--action-ink);
+}
+button:is(.decision-choice,.intel-kpi):hover { background: #edf5ff; border-color: #91baff; }
+button.decision-choice.is-selected {
+  background: #e6efff;
+  border-color: var(--action);
+  box-shadow: 0 0 0 1px #1d5bda26;
+}
+button.intel-kpi .intel-kpi-top, button.intel-kpi .intel-kpi-title,
+button.decision-choice .decision-arrow, .decision-state.context { color: var(--action-ink); }
+button.intel-kpi .intel-kpi-icon, button.decision-choice .decision-icon {
+  color: var(--action);
+  background: #dceaff;
+}
+body button:focus-visible { outline: 3px solid #5b9bff; outline-offset: 3px; }
+
+.workspace-guide {
+  box-sizing: border-box;
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 36px);
+  margin: auto;
+  padding: clamp(20px, 5vw, 30px);
+  color: #16294a;
+  border: 0;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 20px 72px #10244b38;
+  overscroll-behavior: contain;
+}
+.workspace-guide::backdrop { background: #0a193c80; backdrop-filter: blur(3px); }
+body:has(.workspace-guide[open]) { overflow: hidden; }
+.guide-header, .guide-header span, .guide-close {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guide-header { justify-content: space-between; color: var(--action); font-size: 14px; font-weight: 700; }
+.guide-close { width: 32px; height: 32px; justify-content: center; border: 0; border-radius: 50%; cursor: pointer; }
+.workspace-guide h2 { margin: 14px 0 20px; font: 800 clamp(19px,5vw,23px)/1.22 Manrope,sans-serif; letter-spacing: -.5px; text-wrap: balance; }
+.workspace-guide h3 { margin: 16px 0 4px; font-size: 14px; font-weight: 800; }
+.workspace-guide p { margin: 0; color: #405572; font-size: 14px; line-height: 1.5; }
+.workspace-guide .guide-example {
+  margin: 18px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--action-ink);
+  background: var(--action-soft);
+  font-weight: 600;
+}
+.workspace-guide .btn { width: 100%; font-size: 14px; height: 42px; border-radius: 9px; }
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-guide[open] { animation: guide-enter .22s ease-out; }
+  @keyframes guide-enter { from { opacity: 0; transform: translateY(12px); } }
+}

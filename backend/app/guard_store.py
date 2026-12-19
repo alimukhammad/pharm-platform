@@ -1,5 +1,6 @@
 """Persistent isolated synthetic price demo. Government and canonical tables never read or written here."""
 import json
+from .column_filters import filtered_page,guard_cells
 from .staging_store import Store,Conflict,Missing,now,uid
 from .guard_demo import RULE,NOTICE,REFERENCES,FIXTURE_VERSION,digest,canonical_json,evaluate,seed_observations
 
@@ -42,12 +43,15 @@ class GuardStore(Store):
         with self.transaction(write=True) as c:
             rows=[self._insert(c,'seed:'+FIXTURE_VERSION+':'+RULE+':'+k,o,actor) for k,o in seed_observations()]
             return dict(created=sum(not r['duplicate'] for r in rows),existing=sum(r['duplicate'] for r in rows),notice=NOTICE)
-    def list(self,outcome,review,limit,offset):
+    def list(self,outcome,review,limit,offset,columns=None):
         with self.transaction() as c:
             wh=[];args=[]
             if outcome: wh.append('outcome=?');args.append(outcome)
             if review: wh.append('review_status=?');args.append(review)
             where=' WHERE '+' AND '.join(wh) if wh else ''
+            if columns:
+                sql='SELECT * FROM sprint07_guard_observations'+where+' ORDER BY created_at DESC,id'
+                return filtered_page(c,self.sqlite,sql,args,self._serialize,guard_cells,columns,limit,offset,NOTICE)
             n=self.query(c,'SELECT COUNT(*) AS n FROM sprint07_guard_observations'+where,args).fetchone()['n']
             rows=self.query(c,'SELECT * FROM sprint07_guard_observations'+where+' ORDER BY created_at DESC,id LIMIT ? OFFSET ?',args+[limit,offset]).fetchall()
             return dict(count=n,items=[self._serialize(r) for r in rows],notice=NOTICE)

@@ -15,7 +15,7 @@ cleanup(){ kill "$ui" "${api:-}" 2>/dev/null || true; rm -rf "$temp"; }
 trap cleanup EXIT
 wait_url(){ for n in $(seq 1 60); do if curl -fsS "$1" >/dev/null 2>&1; then return; fi; sleep 1; done; return 1; }
 wait_url http://127.0.0.1:5173/
-suites=(dashboard import_center reconciliation guard watch executive analyst locale)
+suites=(dashboard toast import_center reconciliation guard watch column_filters executive analyst locale)
 if [[ -n "${TEST_REFERENCE_WORKBOOK:-}" ]]; then suites+=(catalogue); fi
 for suite in "${suites[@]}"; do
  export DATABASE_URL="sqlite:///$temp/$suite.db"

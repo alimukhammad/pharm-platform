@@ -45,6 +45,9 @@ with sync_playwright() as p:
  if os.getenv('SMOKE_SCREENSHOT'): page.screenshot(path=os.environ['SMOKE_SCREENSHOT'],full_page=True)
  page.get_by_role('button',name='PharmaWatch').click()
  page.get_by_role('button',name='Load supply workspace').click()
+ guide=page.get_by_role('dialog',name='Which medicines are at risk of becoming unavailable, where, and why?')
+ expect(guide).to_be_visible()
+ guide.get_by_role('button',name='Got it').click()
  expect(page.get_by_text('1,234,567.0',exact=True)).to_be_visible()
  assert not errors,errors
  print('Browser smoke PASS: upload, validate, switch token, approve, promote, executive metadata without reviewer notes or write controls, PharmaWatch read; no page errors.')

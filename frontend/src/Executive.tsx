@@ -1,3 +1,5 @@
+import DemoToast from './DemoToast';
+import {useDashboardMotion} from './animations/motion';
 import DashboardVisuals from './dashboard/DashboardVisuals';
 import {useLocale} from './i18n';
 import { API_BASE } from './apiConfig';
@@ -18,12 +20,14 @@ function Source({s}:{s:any}){return <div className="executive-source"><strong>{s
 function AccessPanel({token,setToken,busy,onLoad,caption,clear}:{token:string;setToken:(s:string)=>void;busy:boolean;onLoad:()=>void;caption:string;clear:()=>void}){
  const {t}=useLocale();
 return <section className="panel import-panel"><h3>{t("Workspace access")}</h3><label>{t("Role token")}<input type="password" autoComplete="off" value={token} disabled={busy||window.location.protocol==='file:'} onChange={e=>{clear();setToken(e.target.value)}}/></label><div className="import-actions"><button className="btn btn-primary" disabled={!token||busy||window.location.protocol==='file:'} onClick={onLoad}><RefreshCw size={15}/>{t(caption)}</button></div></section>}
-export function ExecutiveDashboard({token,setToken,navigate}:Access&{navigate:(page:'Reports'|'Import Center'|'Medicine Catalogue'|'Reconciliation'|'PharmaGuard'|'PharmaWatch')=>void}){
+export function ExecutiveDashboard({token,setToken,navigate}:Access&{navigate:(page:'Data & Sources'|'Reports'|'Import Center'|'Medicine Catalogue'|'Reconciliation'|'PharmaGuard'|'PharmaWatch')=>void}){
  const {t}=useLocale();
 
  const [d,setD]=useState<any>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const dashboardRef=useDashboardMotion(d?.generated_at);
  async function load(){setBusy(true);setError('');setD(null);try{setD(await req(token,'/overview'))}catch(e){setError(String(e))}finally{setBusy(false)}}
- return <div className="catalogue import-center executive intel-dashboard">
+ return <div ref={dashboardRef} className="catalogue import-center executive intel-dashboard">
+ {!d&&<DemoToast page="Overview" onSources={()=>navigate('Data & Sources')}/>}
  <section className="intel-hero"><div className="hero-intro"><div className="hero-kicker"><span className="hero-mark"> <Activity size={14}/> </span> PHARMA INTELLIGENCE / UZBEKISTAN</div><h1>{t("Executive overview")}</h1><p>{t("Identify evidence gaps, understand supply exposure and prioritize review.")}</p><div className="hero-actions"><button className="btn hero-report" onClick={()=>navigate('Reports')}><Download size={16}/>{t("Prepare report")}</button><button type="button" className="btn hero-secondary" onClick={()=>navigate('Import Center')}><Database size={15}/>{t("Upload source")}</button></div></div><div className="hero-access"><AccessPanel token={token} setToken={setToken} clear={()=>{setD(null);setError('')}} busy={busy} onLoad={load} caption="Load executive dashboard"/><small>{t(window.location.protocol==='file:'?'Offline demo: run the full application for protected modules.':'Preview is available without access. Enter a local role token to load stored evidence.')}</small></div></section>
  {error&&<div role="alert" className="notice notice-amber">{error}</div>}{busy&&<p role="status">{t("Loading…")}</p>}
  <DashboardVisuals overview={d} navigate={navigate}/>

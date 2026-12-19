@@ -1,3 +1,5 @@
+import {ColumnFilters, DetailTable, FilterTable, setColumns} from './ColumnFilters';
+import WorkspaceGuide from './WorkspaceGuide';
 import {ChartCard,Donut} from './dashboard/Charts';
 import {useLocale} from './i18n';
 import { API_BASE } from './apiConfig';
@@ -11,7 +13,7 @@ type Reference={reference_id:string;package_id:string;pharm_id:string;medicine:s
 type Evaluation={rule_version:string;fixture_version:string;fixture_sha256:string;match_status:string;package_candidate_count:number;pharm_candidate_count:number;reference_snapshot:Reference|null;checks:{check:string;passed:boolean;reason:string}[];formula:string;price_comparison_performed:boolean;variance_amount:string|null;variance_pct:string|null;severity:string|null;outcome:string};
 type RecordRow={id:string;request_key:string;payload_sha256:string;created_at:string;actor:string;outcome:string;review_status:string;data_class:string;observation:Input;evaluation:Evaluation;events?:{previous_status:string;new_status:string;actor:string;note:string;occurred_at:string}[];allowed_transitions?:string[]};
 type Summary={count:number;groups:Record<string,Record<string,number>>;role:string};
-type Rows={count:number;items:RecordRow[]};
+type Rows={count:number;items:RecordRow[];columns:ColumnFilters};
 const initial:Input={package_id:'DEMO-PACK-A',pharm_id:'DEMO-PHARM-A',pack_quantity:10,observed_price:'14500.00',currency:'UZS',price_basis:'retail_per_pack',vat_included:true,observed_on:'2026-12-15',region:'Demo region A',is_synthetic:true};
 async function req<T>(token:string,path:string,options:RequestInit={}):Promise<T>{
  const res=await fetch(base+'/api/v1/guard/demo'+path,{...options,headers:{...options.headers,Authorization:'Bearer '+token}});
@@ -30,9 +32,16 @@ export default function PharmaGuard({token,setToken}:{token:string;setToken:(s:s
  function clearDetail(){setDetail(null);setDecision('');setNote('');setAck(false)}
  function change<K extends keyof Input>(field:K,value:Input[K]){setForm(f=>({...f,[field]:value}));setRequestId('')}
  async function act(fn:()=>Promise<void>){setBusy(true);setError('');setMessage('');try{await fn()}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
- async function search(o:string,r:string,start=0){const p=new URLSearchParams({limit:'50',offset:String(start)});if(o)p.set('outcome',o);if(r)p.set('review_status',r);setRows(await req<Rows>(token,'/observations?'+p));setOffset(start);setApplied({outcome:o,review:r})}
+ async function search(o:string,r:string,start=0,columns:ColumnFilters=rows?.columns??{}){
+   const p=new URLSearchParams({limit:'50',offset:String(start)});
+   if(o)p.set('outcome',o);
+   if(r)p.set('review_status',r);
+   setColumns(p,columns);
+   const data=await req<Omit<Rows,'columns'>>(token,'/observations?'+p);
+   setRows({...data,columns});setOffset(start);setApplied({outcome:o,review:r});
+ }
  async function refresh(){setSummary(await req<Summary>(token,'/summary'));setReferences((await req<{items:Reference[]}>(token,'/references')).items);await search(applied.outcome,applied.review,offset)}
- async function load(){clearDetail();setOutcome('');setReviewFilter('');setSummary(await req<Summary>(token,'/summary'));setReferences((await req<{items:Reference[]}>(token,'/references')).items);await search('','')}
+ async function load(){clearDetail();setOutcome('');setReviewFilter('');setSummary(await req<Summary>(token,'/summary'));setReferences((await req<{items:Reference[]}>(token,'/references')).items);await search('','',0,{})}
  async function seed(){const d=await req<{created:number;existing:number}>(token,'/seed',{method:'POST'});await load();setMessage('Synthetic fixtures: '+d.created+' created, '+d.existing+' already present.')}
  async function show(id:string){clearDetail();const d=await req<RecordRow>(token,'/observations/'+id);setDetail(d);setDecision(d.allowed_transitions?.[0]||'')}
  async function create(){const id=requestId||crypto.randomUUID();setRequestId(id);const d=await req<RecordRow&{duplicate:boolean}>(token,'/observations',post({...form,request_id:id}));await load();await show(d.id);setConfirmed(false);setRequestId('');setMessage(d.duplicate?'Existing synthetic observation loaded.':'Synthetic observation saved and evaluated.')}
@@ -40,10 +49,9 @@ export default function PharmaGuard({token,setToken}:{token:string;setToken:(s:s
  function choose(refId:string){const r=references.find(x=>x.reference_id===refId);if(r){setForm(f=>({...f,package_id:r.package_id,pharm_id:r.pharm_id,pack_quantity:r.pack_quantity}));setRequestId('')}}
  return <div className="catalogue import-center">
  <div className="page-heading"><div><h1>{t("PharmaGuard")}</h1><p>Evaluate synthetic retail observations, inspect evidence and record reviewer decisions.</p></div></div>
- <div className="notice notice-amber"><div><strong>{t("Demonstration only")}</strong><p>{t("All observations and reference values are invented, not official prices. No real pharmacy, patient, medicine price allegation or enforcement action is represented.")}</p></div></div>
- <section className="panel import-panel"><h3>{t("Workspace access")}</h3><label>{t("Role token")}<input type="password" autoComplete="off" disabled={busy} value={token} onChange={e=>{setToken(e.target.value);setSummary(null);setRows(null);setReferences([]);setOffset(0);setApplied({outcome:'',review:''});setRequestId('');clearDetail();setMessage('');setError('')}}/></label>
- <div className="import-actions"><button className="btn btn-secondary" disabled={!enabled} onClick={()=>act(load)}>{t("Load price workspace")}</button>{role&&<span>Access: {role}</span>}{role==='DataAdmin'&&<button className="btn btn-primary" disabled={!enabled} onClick={()=>act(seed)}>{t("Load synthetic examples")}</button>}</div>
- {summary&&<p>Seed examples are reproducible and loaded once per fixture version. You can also create individual simulated observations.</p>}</section>
+ <form className="panel import-panel" onSubmit={e=>{e.preventDefault();if(enabled)act(load)}}><h3>{t("Workspace access")}</h3><label>{t("Role token")}<input type="password" autoComplete="off" disabled={busy} value={token} onChange={e=>{setToken(e.target.value);setSummary(null);setRows(null);setReferences([]);setOffset(0);setApplied({outcome:'',review:''});setRequestId('');clearDetail();setMessage('');setError('')}}/></label>
+ <div className="import-actions"><button className="btn btn-secondary" disabled={!enabled} type="submit">{t("Load price workspace")}</button>{role&&<span>Access: {role}</span>}{role&&rows&&<WorkspaceGuide name="PharmaGuard"/>}{role==='DataAdmin'&&<button className="btn btn-primary" disabled={!enabled} type="button" onClick={()=>act(seed)}>{t("Load synthetic examples")}</button>}</div>
+ {summary&&<p>Seed examples are reproducible and loaded once per fixture version. You can also create individual simulated observations.</p>}</form>
  {error&&<div role="alert" className="notice notice-amber">{error}</div>}{message&&<p role="status">{message}</p>}{busy&&<p role="status">{t("Working…")}</p>}
  {summary&&<><div className="intel-grid main-viz-grid module-visuals"><ChartCard title="PharmaGuard review outcomes" sub="Synthetic price observations"><Donut groups={summary.groups.outcome} centerLabel="Observations"/></ChartCard><ChartCard title="Review status" sub="Synthetic price observations"><Donut groups={summary.groups.review_status} centerLabel="Observations"/></ChartCard></div>
  <div className="metric-grid three">{[['Synthetic observations',summary.count],['Review candidates',summary.groups.outcome?.review_candidate||0],['Blocked comparisons',summary.groups.outcome?.blocked||0]].map(([k,v])=><div className="metric-card" key={String(k)}><div className="metric-sub">{k}</div><div className="metric-value">{v}</div></div>)}</div>
@@ -63,14 +71,30 @@ export default function PharmaGuard({token,setToken}:{token:string;setToken:(s:s
  </div><label className="import-check"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>{t("I confirm this is an invented observation, not a real retail price.")}</label><button className="btn btn-primary" type="submit" disabled={!confirmed||!enabled}>{t("Evaluate and save observation")}</button></fieldset></form>
  </section>}
  <section className="panel import-panel"><h3>{t("Observation and review queue")}</h3><form onSubmit={e=>{e.preventDefault();act(async()=>{clearDetail();await search(outcome,reviewFilter)})}}><fieldset disabled={!enabled}><div className="import-fields"><label>{t("Outcome")}<select aria-label={t("Outcome")} value={outcome} onChange={e=>setOutcome(e.target.value)}><option value="">All outcomes</option>{['review_candidate','no_exceedance','blocked'].map(s=><option key={s} value={s}>{lbl(s)}</option>)}</select></label><label>{t("Review status")}<select aria-label={t("Review status")} value={reviewFilter} onChange={e=>setReviewFilter(e.target.value)}><option value="">All review statuses</option>{['needs_verification','assigned','dismissed','resolved','not_applicable'].map(s=><option key={s} value={s}>{lbl(s)}</option>)}</select></label></div><button className="btn btn-secondary" type="submit">{t("Filter observations")}</button></fieldset></form>
- {rows&&<><div className="table-wrap"><table><thead><tr><th>Synthetic observation</th><th>Observed</th><th>Reference</th><th>Variance</th><th>{t("Outcome")}</th><th>Review</th><th>{t("Evidence")}</th></tr></thead><tbody>{rows.items.map(r=><tr key={r.id}><td><strong>{r.evaluation.reference_snapshot?.medicine||r.observation.package_id}</strong><small>{r.observation.region} · {r.observation.observed_on}</small></td><td>{money(r.observation.observed_price,r.observation.currency)}</td><td>{r.evaluation.price_comparison_performed?money(r.evaluation.reference_snapshot?.reference_price):'—'}</td><td>{r.evaluation.variance_pct===null?'Not compared':r.evaluation.variance_pct+'%'}</td><td><span className={'pill '+(r.outcome==='review_candidate'?'pill-amber':r.outcome==='blocked'?'pill-amber':'pill-teal')}>{lbl(r.outcome)}</span></td><td>{lbl(r.review_status)}</td><td><button className="btn btn-secondary" disabled={!enabled} onClick={()=>act(()=>show(r.id))}>{t("Inspect evidence")}</button></td></tr>)}</tbody></table></div>
- {!rows.count&&<p>No observations match these filters. Load synthetic examples or create an observation first.</p>}
+ {rows&&<>
+ <FilterTable disabled={!enabled} filters={rows.columns} empty={!rows.count}
+   onChange={columns=>act(async()=>{clearDetail();await search(applied.outcome,applied.review,0,columns)})}
+   columns={[
+     {key:'observation',label:'Synthetic observation',hint:'Medicine, region or date'},
+     {key:'observed',label:'Observed',kind:'number'},
+     {key:'reference',label:'Reference',kind:'number'},
+     {key:'variance',label:'Variance',kind:'number',hint:'Percentage'},
+     {key:'outcome',label:'Outcome',choices:['review_candidate','no_exceedance','blocked']},
+     {key:'review',label:'Review',choices:['needs_verification','assigned','dismissed','resolved','not_applicable']},
+     {key:'evidence',label:'Evidence',kind:'action'}
+   ]}>
+   {rows.items.map(r=><tr key={r.id}><td><strong>{r.evaluation.reference_snapshot?.medicine||r.observation.package_id}</strong><small>{r.observation.region} · {r.observation.observed_on}</small></td><td>{money(r.observation.observed_price,r.observation.currency)}</td><td>{r.evaluation.price_comparison_performed?money(r.evaluation.reference_snapshot?.reference_price):'—'}</td><td>{r.evaluation.variance_pct===null?'Not compared':r.evaluation.variance_pct+'%'}</td><td><span className={'pill '+(r.outcome==='review_candidate'?'pill-amber':r.outcome==='blocked'?'pill-amber':'pill-teal')}>{lbl(r.outcome)}</span></td><td>{lbl(r.review_status)}</td><td><button className="btn btn-secondary" disabled={!enabled} onClick={()=>act(()=>show(r.id))}>{t("Inspect evidence")}</button></td></tr>)}
+ </FilterTable>
  <div className="import-actions"><button className="btn btn-secondary" disabled={!enabled||offset===0} onClick={()=>act(async()=>{clearDetail();await search(applied.outcome,applied.review,offset-50)})}>{t("Previous")}</button><span>{rows.count?offset+1:0}–{Math.min(offset+50,rows.count)} of {rows.count.toLocaleString()}</span><button className="btn btn-secondary" disabled={!enabled||offset+50>=rows.count} onClick={()=>act(async()=>{clearDetail();await search(applied.outcome,applied.review,offset+50)})}>{t("Next")}</button></div></>}
  </section></>}
  {detail&&<section className="panel import-panel"><div className="panel-head"><div><h3>{t("Observation evidence")}</h3><p>{lbl(detail.outcome)} · {lbl(detail.review_status)} · synthetic only</p></div><button className="btn btn-secondary" onClick={clearDetail} disabled={busy}>{t("Close evidence")}</button></div>
  <h4>Observed input</h4><div className="catalogue-detail">{Object.entries(detail.observation).map(([k,v])=><div key={k}><small>{lbl(k)}</small><strong>{String(v)}</strong></div>)}</div>
  <h4>Eligibility checks</h4><p>Match: {lbl(detail.evaluation.match_status)} · Package candidates: {detail.evaluation.package_candidate_count} · Pharm candidates: {detail.evaluation.pharm_candidate_count}</p>
- <div className="table-wrap"><table><thead><tr><th>Check</th><th>Result</th><th>Reason</th></tr></thead><tbody>{detail.evaluation.checks.map(c=><tr key={c.check}><td>{lbl(c.check)}</td><td>{c.passed?'Pass':'Blocked'}</td><td>{c.reason}</td></tr>)}</tbody></table></div>
+ <DetailTable key={detail.id} rows={detail.evaluation.checks} rowKey={c=>c.check} columns={[
+   {key:'check',label:'Check',value:c=>lbl(c.check)},
+   {key:'result',label:'Result',choices:['Pass','Blocked'],value:c=>c.passed?'Pass':'Blocked'},
+   {key:'reason',label:'Reason',value:c=>c.reason}
+ ]}/>
  {detail.evaluation.price_comparison_performed?<><h4>Recorded calculation</h4><p>{detail.evaluation.formula}</p><p>({money(detail.observation.observed_price)} − {money(detail.evaluation.reference_snapshot?.reference_price)}) ÷ {money(detail.evaluation.reference_snapshot?.reference_price)} × 100 = <strong>{detail.evaluation.variance_pct}%</strong></p><p>Difference: {money(detail.evaluation.variance_amount)} · {detail.evaluation.severity?lbl(detail.evaluation.severity):'No exceedance'} · demo heuristic only</p></>:<div className="notice notice-amber"><strong>Price comparison blocked — no variance calculated</strong></div>}
  <h4>Source and rule evidence</h4><p>Rule: {detail.evaluation.rule_version} · Fixture: {detail.evaluation.fixture_version}</p><p className="catalogue-source">Fixture SHA-256: {detail.evaluation.fixture_sha256}</p><p className="catalogue-source">Input SHA-256: {detail.payload_sha256}</p>
  {detail.evaluation.reference_snapshot&&<details><summary>Stored synthetic reference snapshot</summary><div className="catalogue-detail">{Object.entries(detail.evaluation.reference_snapshot).map(([k,v])=><div key={k}><small>{lbl(k)}</small><strong>{String(v)}</strong></div>)}</div></details>}

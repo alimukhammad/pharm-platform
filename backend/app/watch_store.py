@@ -1,5 +1,6 @@
 """Read-only reviewed-trade layer, isolated persistent synthetic scenario layer."""
 import json
+from .column_filters import filtered_page,matches,scenario_cells,trade_cells
 from .staging_store import Store,Conflict,Missing,now,uid
 from .guard_demo import canonical_json,digest
 from .watch import TRADE_NOTICE,SCENARIO_NOTICE,TRADE_RULE,SCENARIO_RULE,SCENARIO_FIXTURE,scope_ok,compare_trade,scenario_result,seed_scenarios
@@ -30,11 +31,13 @@ class WatchStore(Store):
             return dict(count=len(rows),world_count=sum(r['partnerCode']==0 for r in rows),non_world_count=sum(r['partnerCode']!=0 for r in rows),
             periods=sorted({r['period'] for r in rows},reverse=True),classifications=sorted({r['classificationCode'] for r in rows}),
             partner_codes=sorted({r['partnerCode'] for r in rows}),flows=sorted({r['flowCode'] for r in rows}),notice=TRADE_NOTICE)
-    def trade_list(self,period,classification,flow,scope,partner_code,limit,offset):
+    def trade_list(self,period,classification,flow,scope,partner_code,limit,offset,columns=None):
         with self.transaction() as c:
             rows=self._trade_rows(c)
             filtered=[r for r in rows if (period is None or r['period']==str(period)) and (classification is None or r['classificationCode']==classification)
                 and (flow is None or r['flowCode']==flow) and (scope=='all' or r['scope']==scope) and (partner_code is None or r['partnerCode']==partner_code)]
+            if columns:
+                filtered=[r for r in filtered if matches(columns,trade_cells(r))]
             return dict(count=len(filtered),items=filtered[offset:offset+limit],notice=TRADE_NOTICE,aggregation='none')
     def trade_comparison(self,classification,flow,partner_code,year_from,year_to):
         with self.transaction() as c:
@@ -68,9 +71,12 @@ class WatchStore(Store):
         with self.transaction(write=True) as c:
             rows=[self._insert(c,'seed:'+SCENARIO_FIXTURE+':'+SCENARIO_RULE+':'+key,obs,actor) for key,obs in seed_scenarios()]
             return dict(created=sum(not r['duplicate'] for r in rows),existing=sum(r['duplicate'] for r in rows),notice=SCENARIO_NOTICE)
-    def scenarios(self,risk,limit,offset):
+    def scenarios(self,risk,limit,offset,columns=None):
         with self.transaction() as c:
             where=' WHERE risk_band=?' if risk else '';args=[risk] if risk else []
+            if columns:
+                sql='SELECT * FROM sprint08_watch_scenarios'+where+' ORDER BY created_at DESC,id'
+                return filtered_page(c,self.sqlite,sql,args,self._serialize,scenario_cells,columns,limit,offset,SCENARIO_NOTICE)
             count=self.query(c,'SELECT COUNT(*) AS n FROM sprint08_watch_scenarios'+where,args).fetchone()['n']
             rows=self.query(c,'SELECT * FROM sprint08_watch_scenarios'+where+' ORDER BY created_at DESC,id LIMIT ? OFFSET ?',args+[limit,offset]).fetchall()
             return dict(count=count,items=[self._serialize(r) for r in rows],notice=SCENARIO_NOTICE)
