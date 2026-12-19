@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pharma_intel}
+      POSTGRES_USER: ${POSTGRES_USER:-pharma}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate a private .env before launching}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: ./backend
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=64m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set matching local database URL}
+      APP_MODE: local
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      INGEST_ADMIN_TOKEN: ${INGEST_ADMIN_TOKEN:?Generate a role token}
+      INGEST_REVIEWER_TOKEN: ${INGEST_REVIEWER_TOKEN:?Generate a role token}
+      INGEST_VIEWER_TOKEN: ${INGEST_VIEWER_TOKEN:?Generate a role token}
+      INGEST_ANALYST_TOKEN: ${INGEST_ANALYST_TOKEN:?Generate a role token}
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    ports: ["127.0.0.1:5173:8080"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  postgres_data:

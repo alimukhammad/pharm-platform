@@ -1,0 +1,37 @@
+.env
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/
+dist/
+
+*.db
+*.db-wal
+*.db-shm
+*.tsbuildinfo
+.env.*
+!.env.example
+backups/
+*.dump
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+
+# Source material and runtime artifacts must never be committed.
+inputs/
+private/
+*.xlsx
+*.xlsm
+*.zip
+*.log
+*.tar.gz
+*.crt
+*.p12
+*.pfx
+*.sqlite-wal
+*.sqlite-shm
+.playwright/
+
+# Also ignore package-cache symlinks.
+node_modules

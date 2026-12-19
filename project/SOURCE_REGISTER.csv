@@ -1,0 +1,14 @@
+source,url,access_mode,initial_status,week_1_verification
+Agency Medpharm portal,https://mpa.uz/en,public_portal,unverified,inspect portal data and available exports
+Agency reference-price registry,https://mpa.uz/en/reference-prices,public_html,unverified,verify export/API schema pagination terms effective dates
+State Register of Medicines,https://old.uzpharm-control.uz/en/pages/state-register-of-medicines-and-medical-products,public_file,unverified,download archive inspect workbook sheets columns and row counts
+UN Comtrade API,https://comtrade.un.org/en/api-docs,public_preview_api,unverified,test HS 3004 partner/year/flow pagination and preview limit
+WITS HS 3004 2025,https://wits.worldbank.org/trade/comtrade/en/country/UZB/year/2025/tradeflow/Imports/partner/ALL/product/3004,public_web,reference_only,reproduce reported 2025 aggregate and partner breakdown
+Stat.uz imports,https://stat.uz/en/press-center/news-of-committee/70716-tibbijot-va-farmatsevtika-ma-sulotlari-importi-1-3-mlrd-dollarga-etdi-4,public_release,reference_only,verify publication date figures and structured source availability
+Stat.uz production,https://stat.uz/en/press-center/news-of-committee/70549-zbekistonda-farmatsevtika-ma-sulotlari-ishlab-chi-arish-azhmi-24-9-foizga-oshdi-4,public_release,reference_only,verify publication date figures and regional breakdown
+Lex.uz regulation 3735,https://www.lex.uz/en/docs/7952213,public_legal_text,reference_only,legal review effective dates and product pack dimensions
+Competition Committee notice,https://raqobat.gov.uz/raqobat-qomitasi-dori-vositalarini-belgilangan-narxdan-yuqori-narxda-sotayotgan-respublika-hududidagi-barcha-chakana-dorixonalarni-ogohlantiradi/,public_enforcement_notice,reference_only,historical context only not live case data
+DHP FHIR API,https://dhp.uz/fhir/core/0.11.0/en/api-access.html,authenticated_api,excluded,requires OAuth client registration and explicit authorization
+Uzbekistan Open Data Portal,https://data.egov.uz/,public_portal,unverified,search health/pharma datasets and inspect license freshness and download
+Historical medicine dataset,https://olddata.gov.uz/en/datasets/5430,public_dataset,stale,do not use as current authoritative registry
+Farma procurement platform,https://pharm.gov.uz/en/press-service/news/farma-uzex-uz-elektron-platformasini-joriy-etish-masalalari-muhokama-etildi,existing_platform,out_of_scope,do not duplicate procurement marketplace

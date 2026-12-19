@@ -1,0 +1,87 @@
+name: Pharma release regression
+"on":
+  push:
+  pull_request:
+concurrency:
+  group: pharma-ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: pharma_test
+          POSTGRES_PASSWORD: disposable-ci-only
+          POSTGRES_DB: postgres
+        options: >-
+          --health-cmd "pg_isready -U pharma_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+        ports:
+          - 5432:5432
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements-dev.txt
+      - name: SQLite regression (private workbook excluded)
+        working-directory: backend
+        run: PYTHONPATH=. python tests/run_all.py
+      - name: PostgreSQL regression (disposable databases)
+        working-directory: backend
+        env:
+          TEST_POSTGRES_URL: postgresql://pharma_test:disposable-ci-only@localhost:5432/postgres
+        run: PYTHONPATH=. python tests/run_all.py
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - working-directory: frontend
+        run: npm ci
+      - working-directory: frontend
+        run: npm run build
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r backend/requirements-dev.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - working-directory: frontend
+        run: npm ci
+      - name: Browser regressions on isolated test databases
+        run: bash scripts/run-browser-tests.sh
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/init-env.py
+      - run: docker compose config --quiet
+      - run: docker compose up --build -d --wait --wait-timeout 180
+      - run: python3 scripts/check-health.py
+      - name: Disposable database backup and restore
+        run: |
+          mkdir -p backups
+          bash scripts/backup-postgres.sh backups/ci.dump
+          bash scripts/restore-drill.sh backups/ci.dump
+      - if: always()
+        run: docker compose down -v

@@ -1,0 +1,33 @@
+{
+  "test_only": true,
+  "count": 1,
+  "data": [
+    {
+      "typeCode": "C",
+      "freqCode": "A",
+      "period": "2025",
+      "reporterCode": 860,
+      "reporterISO": "UZB",
+      "flowCode": "M",
+      "partnerCode": 0,
+      "partnerISO": "W00",
+      "partner2Code": 0,
+      "classificationCode": "H6",
+      "cmdCode": "3004",
+      "customsCode": "C00",
+      "mosCode": "0",
+      "motCode": "0",
+      "isReported": false,
+      "isAggregate": true,
+      "isLeaf": false,
+      "isQtyEstimated": false,
+      "isNetWgtEstimated": false,
+      "qtyUnitAbbr": "kg",
+      "primaryValue": 1234567.0,
+      "netWgt": 12345.678,
+      "partnerDesc": "World",
+      "reporterDesc": "Uzbekistan"
+    }
+  ],
+  "error": ""
+}

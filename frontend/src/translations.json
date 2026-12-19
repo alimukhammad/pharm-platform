@@ -1,0 +1,1270 @@
+{
+  "Overview": {
+    "uz": "Bosh sahifa",
+    "ru": "Обзор"
+  },
+  "PharmaGuard": {
+    "uz": "PharmaGuard",
+    "ru": "PharmaGuard"
+  },
+  "PharmaWatch": {
+    "uz": "PharmaWatch",
+    "ru": "PharmaWatch"
+  },
+  "Medicine Catalogue": {
+    "uz": "Dori vositalari katalogi",
+    "ru": "Каталог лекарств"
+  },
+  "Reconciliation": {
+    "uz": "Moslashtirish",
+    "ru": "Сопоставление"
+  },
+  "Data & Sources": {
+    "uz": "Ma’lumotlar va manbalar",
+    "ru": "Данные и источники"
+  },
+  "Import Center": {
+    "uz": "Import markazi",
+    "ru": "Центр импорта"
+  },
+  "Reports": {
+    "uz": "Hisobotlar",
+    "ru": "Отчёты"
+  },
+  "Admin": {
+    "uz": "Ma’muriyat",
+    "ru": "Администрирование"
+  },
+  "Administration": {
+    "uz": "Ma’muriyat",
+    "ru": "Администрирование"
+  },
+  "WORKSPACE": {
+    "uz": "ISH MAYDONI",
+    "ru": "РАБОЧАЯ ОБЛАСТЬ"
+  },
+  "INTELLIGENCE": {
+    "uz": "TAHLIL",
+    "ru": "АНАЛИТИКА"
+  },
+  "MANAGEMENT": {
+    "uz": "BOSHQARUV",
+    "ru": "УПРАВЛЕНИЕ"
+  },
+  "DEMO WORKSPACE": {
+    "uz": "NAMOYISH MAYDONI",
+    "ru": "ДЕМОНСТРАЦИОННАЯ СРЕДА"
+  },
+  "DEMONSTRATION ENVIRONMENT": {
+    "uz": "NAMOYISH MUHITI",
+    "ru": "ДЕМОНСТРАЦИОННАЯ СРЕДА"
+  },
+  "All price observations and inventory scenarios are synthetic. Public source connectors are not yet verified.": {
+    "uz": "Barcha narx kuzatuvlari va zaxira ssenariylari sun’iy. Ochiq manba konnektorlari hali tekshirilmagan.",
+    "ru": "Все наблюдения цен и сценарии запасов искусственные. Коннекторы открытых источников ещё не проверены."
+  },
+  "Workspace": {
+    "uz": "Ish maydoni",
+    "ru": "Рабочая область"
+  },
+  "Workspace access": {
+    "uz": "Ish maydoniga kirish",
+    "ru": "Доступ к рабочей области"
+  },
+  "Role token": {
+    "uz": "Rol tokeni",
+    "ru": "Токен роли"
+  },
+  "Role token required": {
+    "uz": "Rol tokeni kerak",
+    "ru": "Требуется токен роли"
+  },
+  "Demo workspace": {
+    "uz": "Namoyish maydoni",
+    "ru": "Демонстрационная среда"
+  },
+  "Local prototype": {
+    "uz": "Mahalliy prototip",
+    "ru": "Локальный прототип"
+  },
+  "Source status": {
+    "uz": "Manba holati",
+    "ru": "Статус источников"
+  },
+  "Decision support only": {
+    "uz": "Faqat qarorlarni qo‘llab-quvvatlash",
+    "ru": "Только для поддержки решений"
+  },
+  "Executive overview": {
+    "uz": "Rahbariyat uchun umumiy ko‘rinish",
+    "ru": "Обзор для руководства"
+  },
+  "Source activity and quality": {
+    "uz": "Manbalar faolligi va sifati",
+    "ru": "Активность и качество источников"
+  },
+  "Ingestion by source and status": {
+    "uz": "Manba va holat bo‘yicha import",
+    "ru": "Загрузка по источникам и статусам"
+  },
+  "Latest active catalogue": {
+    "uz": "So‘nggi faol katalog",
+    "ru": "Последний активный каталог"
+  },
+  "Latest active reconciliation": {
+    "uz": "So‘nggi faol moslashtirish",
+    "ru": "Последнее активное сопоставление"
+  },
+  "Latest annual World trade records": {
+    "uz": "So‘nggi yillik jahon savdo yozuvlari",
+    "ru": "Последние годовые записи мировой торговли"
+  },
+  "Synthetic demonstration activity": {
+    "uz": "Sun’iy namoyish faolligi",
+    "ru": "Активность демонстрации на искусственных данных"
+  },
+  "Source evidence is not independently verified": {
+    "uz": "Manba dalillari mustaqil tekshirilmagan",
+    "ru": "Данные источников не проверены независимо"
+  },
+  "Source snapshots": {
+    "uz": "Manba nusxalari",
+    "ru": "Снимки источников"
+  },
+  "Source selection": {
+    "uz": "Manba tanlash",
+    "ru": "Выбор источника"
+  },
+  "Load snapshots": {
+    "uz": "Nusxalarni yuklash",
+    "ru": "Загрузить снимки"
+  },
+  "Previous snapshots": {
+    "uz": "Oldingi nusxalar",
+    "ru": "Предыдущие снимки"
+  },
+  "More snapshots": {
+    "uz": "Ko‘proq nusxalar",
+    "ru": "Другие снимки"
+  },
+  "Build research index": {
+    "uz": "Tadqiqot indeksini yaratish",
+    "ru": "Создать исследовательский индекс"
+  },
+  "Reload selected snapshot": {
+    "uz": "Tanlangan nusxani yangilash",
+    "ru": "Обновить выбранный снимок"
+  },
+  "Source label breakdown": {
+    "uz": "Manba yorliqlari bo‘yicha taqsimot",
+    "ru": "Распределение по меткам источника"
+  },
+  "Search source records": {
+    "uz": "Manba yozuvlarini qidirish",
+    "ru": "Поиск записей источника"
+  },
+  "Search name, INN, manufacturer or registration": {
+    "uz": "Nomi, XPN, ishlab chiqaruvchi yoki ro‘yxat raqami bo‘yicha qidirish",
+    "ru": "Поиск по названию, МНН, производителю или регистрации"
+  },
+  "Exact package ID": {
+    "uz": "Aniq qadoq ID",
+    "ru": "Точный ID упаковки"
+  },
+  "Exact Pharm ID": {
+    "uz": "Aniq Pharm ID",
+    "ru": "Точный Pharm ID"
+  },
+  "Reference currency": {
+    "uz": "Referent valyuta",
+    "ru": "Валюта референтной цены"
+  },
+  "Data quality": {
+    "uz": "Ma’lumotlar sifati",
+    "ru": "Качество данных"
+  },
+  "Review status": {
+    "uz": "Ko‘rib chiqish holati",
+    "ru": "Статус проверки"
+  },
+  "Search records": {
+    "uz": "Yozuvlarni qidirish",
+    "ru": "Поиск записей"
+  },
+  "Clear filters": {
+    "uz": "Filtrlarni tozalash",
+    "ru": "Сбросить фильтры"
+  },
+  "View row": {
+    "uz": "Qatorni ko‘rish",
+    "ru": "Просмотреть строку"
+  },
+  "Close details": {
+    "uz": "Tafsilotlarni yopish",
+    "ru": "Закрыть детали"
+  },
+  "Previous history": {
+    "uz": "Oldingi tarix",
+    "ru": "Предыдущая история"
+  },
+  "Next history": {
+    "uz": "Keyingi tarix",
+    "ru": "Следующая история"
+  },
+  "Review note": {
+    "uz": "Ko‘rib chiqish izohi",
+    "ru": "Комментарий проверки"
+  },
+  "Flag follow-up": {
+    "uz": "Qo‘shimcha tekshiruvga belgilash",
+    "ru": "Отметить для дальнейшей проверки"
+  },
+  "Mark research reviewed": {
+    "uz": "Tadqiqot ko‘rib chiqilganini belgilash",
+    "ru": "Отметить исследование проверенным"
+  },
+  "Medicine reconciliation": {
+    "uz": "Dori yozuvlarini moslashtirish",
+    "ru": "Сопоставление записей лекарств"
+  },
+  "MPA snapshot": {
+    "uz": "MPA nusxasi",
+    "ru": "Снимок MPA"
+  },
+  "State Register snapshot": {
+    "uz": "Davlat reyestri nusxasi",
+    "ru": "Снимок государственного реестра"
+  },
+  "Load sources and runs": {
+    "uz": "Manbalar va jarayonlarni yuklash",
+    "ru": "Загрузить источники и запуски"
+  },
+  "Run research reconciliation": {
+    "uz": "Tadqiqot moslashtirishini boshlash",
+    "ru": "Запустить исследовательское сопоставление"
+  },
+  "Saved runs": {
+    "uz": "Saqlangan jarayonlar",
+    "ru": "Сохранённые запуски"
+  },
+  "Run summary": {
+    "uz": "Jarayon xulosasi",
+    "ru": "Сводка запуска"
+  },
+  "Results": {
+    "uz": "Natijalar",
+    "ru": "Результаты"
+  },
+  "Match status": {
+    "uz": "Moslik holati",
+    "ru": "Статус совпадения"
+  },
+  "Filter results": {
+    "uz": "Natijalarni filtrlash",
+    "ru": "Фильтр результатов"
+  },
+  "Inspect row": {
+    "uz": "Qatorni tekshirish",
+    "ru": "Проверить строку"
+  },
+  "Close evidence": {
+    "uz": "Dalillarni yopish",
+    "ru": "Закрыть данные"
+  },
+  "Confirm research link": {
+    "uz": "Tadqiqot bog‘lanishini tasdiqlash",
+    "ru": "Подтвердить исследовательскую связь"
+  },
+  "Reject link": {
+    "uz": "Bog‘lanishni rad etish",
+    "ru": "Отклонить связь"
+  },
+  "Check price readiness": {
+    "uz": "Narxga tayyorlikni tekshirish",
+    "ru": "Проверить готовность к сравнению цен"
+  },
+  "Demonstration only": {
+    "uz": "Faqat namoyish uchun",
+    "ru": "Только демонстрация"
+  },
+  "All observations and reference values are invented, not official prices. No real pharmacy, patient, medicine price allegation or enforcement action is represented.": {
+    "uz": "Barcha kuzatuv va referent qiymatlar sun’iy, rasmiy narxlar emas. Haqiqiy dorixona, bemor, narx bo‘yicha ayblov yoki huquqiy chora aks ettirilmagan.",
+    "ru": "Все наблюдения и референтные значения вымышлены, это не официальные цены. Реальные аптеки, пациенты, обвинения или меры надзора не представлены."
+  },
+  "Load price workspace": {
+    "uz": "Narx tahlilini yuklash",
+    "ru": "Загрузить анализ цен"
+  },
+  "Load synthetic examples": {
+    "uz": "Sun’iy misollarni yuklash",
+    "ru": "Загрузить искусственные примеры"
+  },
+  "New synthetic observation": {
+    "uz": "Yangi sun’iy kuzatuv",
+    "ru": "Новое искусственное наблюдение"
+  },
+  "Reference fixture": {
+    "uz": "Sun’iy referent misol",
+    "ru": "Искусственный эталонный пример"
+  },
+  "Package ID": {
+    "uz": "Qadoq ID",
+    "ru": "ID упаковки"
+  },
+  "Pharm ID": {
+    "uz": "Pharm ID",
+    "ru": "Pharm ID"
+  },
+  "Quantity per pack": {
+    "uz": "Qadoqdagi miqdor",
+    "ru": "Количество в упаковке"
+  },
+  "Observed price": {
+    "uz": "Kuzatilgan narx",
+    "ru": "Наблюдаемая цена"
+  },
+  "Currency": {
+    "uz": "Valyuta",
+    "ru": "Валюта"
+  },
+  "Price basis": {
+    "uz": "Narx asosi",
+    "ru": "Основа цены"
+  },
+  "Observation date": {
+    "uz": "Kuzatuv sanasi",
+    "ru": "Дата наблюдения"
+  },
+  "Simulated region": {
+    "uz": "Modellashtirilgan hudud",
+    "ru": "Моделируемый регион"
+  },
+  "Evaluate and save observation": {
+    "uz": "Kuzatuvni baholash va saqlash",
+    "ru": "Оценить и сохранить наблюдение"
+  },
+  "Observation and review queue": {
+    "uz": "Kuzatuv va tekshiruv navbati",
+    "ru": "Очередь наблюдений и проверки"
+  },
+  "Outcome": {
+    "uz": "Natija",
+    "ru": "Результат"
+  },
+  "Filter observations": {
+    "uz": "Kuzatuvlarni filtrlash",
+    "ru": "Фильтр наблюдений"
+  },
+  "Inspect evidence": {
+    "uz": "Dalilni tekshirish",
+    "ru": "Проверить данные"
+  },
+  "Observation evidence": {
+    "uz": "Kuzatuv dalillari",
+    "ru": "Данные наблюдения"
+  },
+  "Review decision": {
+    "uz": "Ko‘rib chiqish qarori",
+    "ru": "Решение проверки"
+  },
+  "Save synthetic review": {
+    "uz": "Sun’iy tekshiruvni saqlash",
+    "ru": "Сохранить искусственную проверку"
+  },
+  "Two separate evidence layers": {
+    "uz": "Ikki alohida dalil qatlami",
+    "ru": "Два отдельных слоя данных"
+  },
+  "Imported trade responses are user-supplied, independently unverified national aggregates. Inventory scenarios use invented inputs only. Neither identifies actual medicine stock or shortages.": {
+    "uz": "Import qilingan savdo javoblari foydalanuvchi taqdim etgan, mustaqil tekshirilmagan milliy agregatlardir. Zaxira ssenariylari faqat sun’iy ma’lumotlardan foydalanadi. Ikkalasi ham haqiqiy zaxira yoki tanqislikni aniqlamaydi.",
+    "ru": "Импортированные торговые данные — предоставленные пользователем, независимо не проверенные национальные агрегаты. Сценарии запасов используют только вымышленные данные. Ни то ни другое не подтверждает реальные запасы или дефицит."
+  },
+  "Load supply workspace": {
+    "uz": "Ta’minot tahlilini yuklash",
+    "ru": "Загрузить анализ поставок"
+  },
+  "Aggregate trade records": {
+    "uz": "Agregat savdo yozuvlari",
+    "ru": "Агрегированные торговые записи"
+  },
+  "Trade evidence": {
+    "uz": "Savdo dalillari",
+    "ru": "Торговые данные"
+  },
+  "Period": {
+    "uz": "Davr",
+    "ru": "Период"
+  },
+  "Classification": {
+    "uz": "Tasnif",
+    "ru": "Классификация"
+  },
+  "Trade flow": {
+    "uz": "Savdo oqimi",
+    "ru": "Торговый поток"
+  },
+  "Partner scope": {
+    "uz": "Hamkor doirasi",
+    "ru": "Охват партнёров"
+  },
+  "Partner code": {
+    "uz": "Hamkor kodi",
+    "ru": "Код партнёра"
+  },
+  "Filter trade records": {
+    "uz": "Savdo yozuvlarini filtrlash",
+    "ru": "Фильтр торговых записей"
+  },
+  "View trade evidence": {
+    "uz": "Savdo dalillarini ko‘rish",
+    "ru": "Просмотреть торговые данные"
+  },
+  "Close trade evidence": {
+    "uz": "Savdo dalillarini yopish",
+    "ru": "Закрыть торговые данные"
+  },
+  "Compare annual trade records": {
+    "uz": "Yillik savdo yozuvlarini solishtirish",
+    "ru": "Сравнить годовые торговые записи"
+  },
+  "Compare classification": {
+    "uz": "Tasnifni solishtirish",
+    "ru": "Сравнить классификацию"
+  },
+  "Compare flow": {
+    "uz": "Oqimni solishtirish",
+    "ru": "Сравнить поток"
+  },
+  "Compare partner": {
+    "uz": "Hamkorni solishtirish",
+    "ru": "Сравнить партнёра"
+  },
+  "From year": {
+    "uz": "Boshlang‘ich yil",
+    "ru": "С года"
+  },
+  "To year": {
+    "uz": "Yakuniy yil",
+    "ru": "По год"
+  },
+  "Compare years": {
+    "uz": "Yillarni solishtirish",
+    "ru": "Сравнить годы"
+  },
+  "Synthetic inventory scenarios": {
+    "uz": "Sun’iy zaxira ssenariylari",
+    "ru": "Искусственные сценарии запасов"
+  },
+  "Run a simulated scenario": {
+    "uz": "Simulyatsiya ssenariysini ishga tushirish",
+    "ru": "Запустить симуляцию"
+  },
+  "Load synthetic scenarios": {
+    "uz": "Sun’iy ssenariylarni yuklash",
+    "ru": "Загрузить искусственные сценарии"
+  },
+  "Simulated product": {
+    "uz": "Modellashtirilgan mahsulot",
+    "ru": "Моделируемый продукт"
+  },
+  "Available units": {
+    "uz": "Mavjud birliklar",
+    "ru": "Доступные единицы"
+  },
+  "Average daily demand": {
+    "uz": "O‘rtacha kunlik talab",
+    "ru": "Средний дневной спрос"
+  },
+  "Lead time days": {
+    "uz": "Yetkazib berish muddati (kun)",
+    "ru": "Срок поставки (дни)"
+  },
+  "Calculate and save scenario": {
+    "uz": "Ssenariyni hisoblash va saqlash",
+    "ru": "Рассчитать и сохранить сценарий"
+  },
+  "Saved synthetic scenarios": {
+    "uz": "Saqlangan sun’iy ssenariylar",
+    "ru": "Сохранённые искусственные сценарии"
+  },
+  "Risk band": {
+    "uz": "Xavf darajasi",
+    "ru": "Уровень риска"
+  },
+  "Filter scenarios": {
+    "uz": "Ssenariylarni filtrlash",
+    "ru": "Фильтр сценариев"
+  },
+  "Inspect scenario": {
+    "uz": "Ssenariyni tekshirish",
+    "ru": "Проверить сценарий"
+  },
+  "Close scenario evidence": {
+    "uz": "Ssenariy dalillarini yopish",
+    "ru": "Закрыть данные сценария"
+  },
+  "Formula and assumptions": {
+    "uz": "Formula va taxminlar",
+    "ru": "Формула и допущения"
+  },
+  "Development access": {
+    "uz": "Dasturlash muhitiga kirish",
+    "ru": "Доступ к среде разработки"
+  },
+  "Refresh batches": {
+    "uz": "Import paketlarini yangilash",
+    "ru": "Обновить пакеты импорта"
+  },
+  "New source upload": {
+    "uz": "Yangi manbani yuklash",
+    "ru": "Новая загрузка источника"
+  },
+  "Source": {
+    "uz": "Manba",
+    "ru": "Источник"
+  },
+  "Source publication/export date (optional)": {
+    "uz": "Manba e’lon/eksport sanasi (ixtiyoriy)",
+    "ru": "Дата публикации/выгрузки (необязательно)"
+  },
+  "File": {
+    "uz": "Fayl",
+    "ru": "Файл"
+  },
+  "Batch history": {
+    "uz": "Import paketlari tarixi",
+    "ru": "История пакетов"
+  },
+  "Inspect": {
+    "uz": "Tekshirish",
+    "ru": "Проверить"
+  },
+  "Archive & stage": {
+    "uz": "Arxivlash va tayyorlash",
+    "ru": "Архивировать и подготовить"
+  },
+  "Confirm validation": {
+    "uz": "Tekshiruvni tasdiqlash",
+    "ru": "Подтвердить валидацию"
+  },
+  "Approve for review": {
+    "uz": "Ko‘rib chiqish uchun tasdiqlash",
+    "ru": "Одобрить для проверки"
+  },
+  "Reject": {
+    "uz": "Rad etish",
+    "ru": "Отклонить"
+  },
+  "Promote aggregate trade": {
+    "uz": "Agregat savdoni tahlilga o‘tkazish",
+    "ru": "Передать агрегаты в анализ"
+  },
+  "Reviewer note": {
+    "uz": "Tekshiruvchi izohi",
+    "ru": "Комментарий проверяющего"
+  },
+  "Audit history": {
+    "uz": "Audit tarixi",
+    "ru": "История аудита"
+  },
+  "Reviewed aggregate trade": {
+    "uz": "Ko‘rib chiqilgan agregat savdo",
+    "ru": "Проверенные агрегаты торговли"
+  },
+  "Load reviewed trade": {
+    "uz": "Ko‘rib chiqilgan savdoni yuklash",
+    "ru": "Загрузить проверенные торговые данные"
+  },
+  "Prepare report": {
+    "uz": "Hisobot tayyorlash",
+    "ru": "Подготовить отчёт"
+  },
+  "Report type": {
+    "uz": "Hisobot turi",
+    "ru": "Тип отчёта"
+  },
+  "Active source snapshot": {
+    "uz": "Faol manba nusxasi",
+    "ru": "Активный снимок источника"
+  },
+  "Active reconciliation run": {
+    "uz": "Faol moslashtirish jarayoni",
+    "ru": "Активный запуск сопоставления"
+  },
+  "Reviewed trade scope": {
+    "uz": "Ko‘rib chiqilgan savdo doirasi",
+    "ru": "Охват проверенных торговых данных"
+  },
+  "Generate report": {
+    "uz": "Hisobot yaratish",
+    "ru": "Сформировать отчёт"
+  },
+  "Report history": {
+    "uz": "Hisobotlar tarixi",
+    "ru": "История отчётов"
+  },
+  "Refresh": {
+    "uz": "Yangilash",
+    "ru": "Обновить"
+  },
+  "Open report": {
+    "uz": "Hisobotni ochish",
+    "ru": "Открыть отчёт"
+  },
+  "Download CSV": {
+    "uz": "CSV yuklab olish",
+    "ru": "Скачать CSV"
+  },
+  "Download JSON": {
+    "uz": "JSON yuklab olish",
+    "ru": "Скачать JSON"
+  },
+  "Internal decision support only. No verified violations or shortages. Confirm reuse rights before distribution.": {
+    "uz": "Faqat ichki qarorlarni qo‘llab-quvvatlash uchun. Tasdiqlangan qoidabuzarlik yoki tanqislik yo‘q. Tarqatishdan oldin foydalanish huquqini tasdiqlang.",
+    "ru": "Только для внутренней поддержки решений. Подтверждённых нарушений или дефицита нет. Перед распространением проверьте права повторного использования."
+  },
+  "Previous": {
+    "uz": "Oldingi",
+    "ru": "Назад"
+  },
+  "Next": {
+    "uz": "Keyingi",
+    "ru": "Далее"
+  },
+  "Open": {
+    "uz": "Ochish",
+    "ru": "Открыть"
+  },
+  "View": {
+    "uz": "Ko‘rish",
+    "ru": "Просмотреть"
+  },
+  "Status": {
+    "uz": "Holat",
+    "ru": "Статус"
+  },
+  "Action": {
+    "uz": "Amal",
+    "ru": "Действие"
+  },
+  "Evidence": {
+    "uz": "Dalil",
+    "ru": "Данные"
+  },
+  "Issues": {
+    "uz": "Muammolar",
+    "ru": "Проблемы"
+  },
+  "Rows": {
+    "uz": "Qatorlar",
+    "ru": "Строки"
+  },
+  "Manufacturer": {
+    "uz": "Ishlab chiqaruvchi",
+    "ru": "Производитель"
+  },
+  "Registration": {
+    "uz": "Ro‘yxatga olish",
+    "ru": "Регистрация"
+  },
+  "Source catalogue": {
+    "uz": "Manbalar katalogi",
+    "ru": "Каталог источников"
+  },
+  "Source validation checklist": {
+    "uz": "Manbalarni tekshirish ro‘yxati",
+    "ru": "Контрольный список проверки источников"
+  },
+  "Week 1 verification required": {
+    "uz": "Manbalarni dastlabki tekshirish talab etiladi",
+    "ru": "Требуется первичная проверка"
+  },
+  "Registered sources": {
+    "uz": "Ro‘yxatdagi manbalar",
+    "ru": "Зарегистрированные источники"
+  },
+  "Verified connectors": {
+    "uz": "Tekshirilgan konnektorlar",
+    "ru": "Проверенные коннекторы"
+  },
+  "Latest successful sync": {
+    "uz": "So‘nggi muvaffaqiyatli sinxronlash",
+    "ru": "Последняя успешная синхронизация"
+  },
+  "Authorized source files": {
+    "uz": "Ruxsat etilgan manba fayllari",
+    "ru": "Разрешённые файлы источников"
+  },
+  "Open Import Center": {
+    "uz": "Import markazini ochish",
+    "ru": "Открыть центр импорта"
+  },
+  "Upload authorized file": {
+    "uz": "Ruxsat etilgan faylni yuklash",
+    "ru": "Загрузить разрешённый файл"
+  },
+  "Government-derived product requirements": {
+    "uz": "Davlat manbalaridan olingan talablar",
+    "ru": "Требования на основе государственных источников"
+  },
+  "Role model": {
+    "uz": "Rollar modeli",
+    "ru": "Модель ролей"
+  },
+  "Governance controls": {
+    "uz": "Boshqaruv nazorati",
+    "ru": "Контроли управления"
+  },
+  "Implementation status": {
+    "uz": "Amalga oshirish holati",
+    "ru": "Статус реализации"
+  },
+  "Local token": {
+    "uz": "Mahalliy token",
+    "ru": "Локальный токен"
+  },
+  "Loading…": {
+    "uz": "Yuklanmoqda…",
+    "ru": "Загрузка…"
+  },
+  "Working…": {
+    "uz": "Bajarilmoqda…",
+    "ru": "Выполняется…"
+  },
+  "Need assistance?": {
+    "uz": "Yordam kerakmi?",
+    "ru": "Нужна помощь?"
+  },
+  "View platform documentation": {
+    "uz": "Platforma hujjatlari",
+    "ru": "Документация платформы"
+  },
+  "I confirm this is an invented observation, not a real retail price.": {
+    "uz": "Bu haqiqiy chakana narx emas, sun’iy kuzatuv ekanini tasdiqlayman.",
+    "ru": "Подтверждаю, что это вымышленное наблюдение, не реальная розничная цена."
+  },
+  "I confirm these are invented inventory inputs.": {
+    "uz": "Bu sun’iy zaxira ma’lumotlari ekanini tasdiqlayman.",
+    "ru": "Подтверждаю, что это вымышленные данные о запасах."
+  },
+  "I acknowledge this is a synthetic example only, not a legal finding.": {
+    "uz": "Bu faqat sun’iy misol, huquqiy xulosa emasligini tan olaman.",
+    "ru": "Подтверждаю, что это только искусственный пример, не юридический вывод."
+  },
+  "I acknowledge that this is only a research link, not a verified medicine identity.": {
+    "uz": "Bu faqat tadqiqot bog‘lanishi, tasdiqlangan dori identifikatori emasligini tan olaman.",
+    "ru": "Подтверждаю, что это лишь исследовательская связь, не проверенная идентичность лекарства."
+  },
+  "I am authorized to process this file; it contains no patient-level data.": {
+    "uz": "Bu faylni qayta ishlashga vakolatliman; unda bemor darajasidagi ma’lumotlar yo‘q.",
+    "ru": "Я уполномочен обрабатывать этот файл; он не содержит данных пациентов."
+  },
+  "I reviewed provenance, permitted use and validation warnings.": {
+    "uz": "Manba kelib chiqishi, ruxsat va tekshiruv ogohlantirishlarini ko‘rib chiqdim.",
+    "ru": "Я проверил происхождение, разрешённое использование и предупреждения валидации."
+  },
+  "I acknowledge the source is not independently verified and operational use is blocked.": {
+    "uz": "Manba mustaqil tekshirilmaganini va amaliy foydalanish bloklanganini tan olaman.",
+    "ru": "Подтверждаю, что источник не проверен независимо и операционное использование заблокировано."
+  },
+  "PROTOTYPE V0.11": {
+    "uz": "PROTOTIP V0.11",
+    "ru": "ПРОТОТИП V0.11"
+  },
+  "Operational status": {
+    "uz": "Operatsion holat",
+    "ru": "Операционный статус"
+  },
+  "Load operational status": {
+    "uz": "Operatsion holatni yuklash",
+    "ru": "Загрузить операционный статус"
+  },
+  "Operational readiness": {
+    "uz": "Operatsion tayyorlik",
+    "ru": "Операционная готовность"
+  },
+  "Uptime seconds": {
+    "uz": "Ishlash vaqti (soniya)",
+    "ru": "Время работы (секунды)"
+  },
+  "Source freshness": {
+    "uz": "Manba dolzarbligi",
+    "ru": "Актуальность источника"
+  },
+  "Unknown — cadence unverified": {
+    "uz": "Noma’lum — yangilanish jadvali tekshirilmagan",
+    "ru": "Неизвестно — периодичность не проверена"
+  },
+  "Latest receipt": {
+    "uz": "So‘nggi qabul",
+    "ru": "Последнее получение"
+  },
+  "No source received": {
+    "uz": "Manba qabul qilinmagan",
+    "ru": "Источник не получен"
+  },
+  "Live fetching disabled": {
+    "uz": "Jonli yuklash o‘chirilgan",
+    "ru": "Автоматическая загрузка отключена"
+  },
+  "Metrics reset on process restart. Only a DataAdmin token can load operational details.": {
+    "uz": "Jarayon qayta boshlanganda metrikalar tiklanadi. Tafsilotlar faqat DataAdmin tokeni bilan ochiladi.",
+    "ru": "Метрики сбрасываются при перезапуске процесса. Детали доступны только с токеном DataAdmin."
+  },
+  "Load executive dashboard": {
+    "uz": "Rahbariyat panelini yuklash",
+    "ru": "Загрузить панель руководства"
+  },
+  "Load report workspace": {
+    "uz": "Hisobot maydonini yuklash",
+    "ru": "Загрузить отчёты"
+  },
+  "Catalogue": {
+    "uz": "Katalog",
+    "ru": "Каталог"
+  },
+  "Source catalogue, access verification and ingestion readiness.": {
+    "uz": "Manbalar katalogi, kirishni tekshirish va importga tayyorlik.",
+    "ru": "Каталог источников, проверка доступа и готовность к загрузке."
+  },
+  "DataAdmin required": {
+    "uz": "DataAdmin roli kerak",
+    "ru": "Требуется роль DataAdmin"
+  },
+  "Invalid role token": {
+    "uz": "Noto‘g‘ri rol tokeni",
+    "ru": "Недействительный токен роли"
+  },
+  "Operational status unavailable": {
+    "uz": "Operatsion holat mavjud emas",
+    "ru": "Операционный статус недоступен"
+  },
+  "PROTOTYPE V0.12": {
+    "uz": "PROTOTIP V0.12",
+    "ru": "ПРОТОТИП V0.12"
+  },
+  "Pharmaceutical market intelligence, evidence quality and simulation insights.": {
+    "uz": "Farmatsevtika bozori tahlili, ma’lumot sifati va simulyatsiyalar.",
+    "ru": "Аналитика фармрынка, качество данных и симуляции."
+  },
+  "Preview is available without access. Enter a local role token to load stored evidence.": {
+    "uz": "Namoyish uchun token shart emas. Saqlangan ma’lumotlar uchun mahalliy rol tokenini kiriting.",
+    "ru": "Демонстрация доступна без токена. Введите локальный токен роли для загрузки сохранённых данных."
+  },
+  "Illustrative hackathon preview": {
+    "uz": "Xakaton namoyishi",
+    "ru": "Демонстрация для хакатона"
+  },
+  "All displayed preview values are invented. Not saved or exported.": {
+    "uz": "Barcha namoyish qiymatlari sun’iy. Saqlanmaydi va eksport qilinmaydi.",
+    "ru": "Все значения демонстрации вымышлены. Не сохраняются и не экспортируются."
+  },
+  "Authorized workspace snapshot": {
+    "uz": "Ruxsat etilgan ish maydoni nusxasi",
+    "ru": "Снимок авторизованной рабочей области"
+  },
+  "Source records remain independently unverified; synthetic scenarios are separate.": {
+    "uz": "Manba yozuvlari mustaqil tekshirilmagan; sun’iy ssenariylar alohida.",
+    "ru": "Данные источников не проверены независимо; синтетические сценарии отделены."
+  },
+  "Explore without credentials": {
+    "uz": "Tokensiz ko‘rish",
+    "ru": "Просмотр без учётных данных"
+  },
+  "Catalogue source rows": {
+    "uz": "Katalog manba qatorlari",
+    "ru": "Строки источника каталога"
+  },
+  "Annual medicine imports": {
+    "uz": "Dori vositalari yillik importi",
+    "ru": "Годовой импорт лекарств"
+  },
+  "Source batches": {
+    "uz": "Manba paketlari",
+    "ru": "Пакеты источников"
+  },
+  "Synthetic scenarios": {
+    "uz": "Sun’iy ssenariylar",
+    "ru": "Искусственные сценарии"
+  },
+  "Pharmaceutical trade": {
+    "uz": "Farmatsevtika savdosi",
+    "ru": "Фармацевтическая торговля"
+  },
+  "Regional intelligence": {
+    "uz": "Hududiy tahlil",
+    "ru": "Региональная аналитика"
+  },
+  "Illustrative index — invented, not a regional finding": {
+    "uz": "Sun’iy indeks — haqiqiy hududiy natija emas",
+    "ru": "Вымышленный индекс — не региональный вывод"
+  },
+  "Geography only · regional indicators not supplied": {
+    "uz": "Faqat geografiya · hududiy ko‘rsatkichlar yo‘q",
+    "ru": "Только география · региональных показателей нет"
+  },
+  "Uzbekistan · 14 administrative areas": {
+    "uz": "O‘zbekiston · 14 ma’muriy hudud",
+    "ru": "Узбекистан · 14 административных единиц"
+  },
+  "Interactive Uzbekistan map": {
+    "uz": "O‘zbekiston interaktiv xaritasi",
+    "ru": "Интерактивная карта Узбекистана"
+  },
+  "No regional evidence": {
+    "uz": "Hududiy ma’lumot yo‘q",
+    "ru": "Региональных данных нет"
+  },
+  "Illustrative index": {
+    "uz": "Namoyish indeksi",
+    "ru": "Демонстрационный индекс"
+  },
+  "invented values": {
+    "uz": "sun’iy qiymatlar",
+    "ru": "вымышленные значения"
+  },
+  "Select region": {
+    "uz": "Hududni tanlash",
+    "ru": "Выбрать регион"
+  },
+  "Zoom out": {
+    "uz": "Kichraytirish",
+    "ru": "Уменьшить"
+  },
+  "Zoom in": {
+    "uz": "Kattalashtirish",
+    "ru": "Увеличить"
+  },
+  "Reset map": {
+    "uz": "Xaritani tiklash",
+    "ru": "Сбросить карту"
+  },
+  "Ingestion status": {
+    "uz": "Import holati",
+    "ru": "Статус загрузки"
+  },
+  "Registry data quality": {
+    "uz": "Reyestr ma’lumotlar sifati",
+    "ru": "Качество данных реестра"
+  },
+  "Reconciliation outcomes": {
+    "uz": "Moslashtirish natijalari",
+    "ru": "Результаты сопоставления"
+  },
+  "Source activity": {
+    "uz": "Manba faolligi",
+    "ru": "Активность источников"
+  },
+  "Reference currency mix": {
+    "uz": "Referent valyutalar taqsimoti",
+    "ru": "Распределение валют"
+  },
+  "Synthetic simulation lab": {
+    "uz": "Sun’iy simulyatsiya laboratoriyasi",
+    "ru": "Лаборатория искусственных сценариев"
+  },
+  "Invented observations and scenarios only — no actual violations, stock or shortages.": {
+    "uz": "Faqat sun’iy kuzatuv va ssenariylar — haqiqiy buzilish, zaxira yoki tanqislik emas.",
+    "ru": "Только вымышленные наблюдения и сценарии — не реальные нарушения, запасы или дефицит."
+  },
+  "PharmaGuard review outcomes": {
+    "uz": "PharmaGuard tekshiruv natijalari",
+    "ru": "Результаты проверки PharmaGuard"
+  },
+  "PharmaWatch scenario risk": {
+    "uz": "PharmaWatch ssenariy xavfi",
+    "ru": "Риск сценариев PharmaWatch"
+  },
+  "No records available": {
+    "uz": "Yozuvlar mavjud emas",
+    "ru": "Нет записей"
+  },
+  "A missing value is not zero.": {
+    "uz": "Yetishmayotgan qiymat nol emas.",
+    "ru": "Отсутствующее значение не равно нулю."
+  },
+  "No eligible catalogue snapshot": {
+    "uz": "Mos katalog nusxasi yo‘q",
+    "ru": "Нет подходящего снимка каталога"
+  },
+  "No reviewed World aggregate.": {
+    "uz": "Ko‘rib chiqilgan jahon agregati yo‘q.",
+    "ru": "Нет проверенного мирового агрегата."
+  },
+  "World aggregate": {
+    "uz": "Jahon agregati",
+    "ru": "Мировой агрегат"
+  },
+  "Invented": {
+    "uz": "Sun’iy",
+    "ru": "Вымышленное"
+  },
+  "Independently unverified": {
+    "uz": "Mustaqil tekshirilmagan",
+    "ru": "Независимо не проверено"
+  },
+  "Trade measure": {
+    "uz": "Savdo o‘lchovi",
+    "ru": "Единица торговли"
+  },
+  "Trade series": {
+    "uz": "Savdo qatori",
+    "ru": "Торговый ряд"
+  },
+  "One period available; no trend or growth inferred.": {
+    "uz": "Faqat bitta davr mavjud; o‘sish aniqlanmagan.",
+    "ru": "Доступен один период; тренд и рост не определены."
+  },
+  "Chart data": {
+    "uz": "Grafik ma’lumotlari",
+    "ru": "Данные графика"
+  },
+  "Category": {
+    "uz": "Toifa",
+    "ru": "Категория"
+  },
+  "Value": {
+    "uz": "Qiymat",
+    "ru": "Значение"
+  },
+  "Count": {
+    "uz": "Soni",
+    "ru": "Количество"
+  },
+  "Pharm ID present": {
+    "uz": "Pharm ID mavjud",
+    "ru": "Pharm ID указан"
+  },
+  "Package ID present": {
+    "uz": "Qadoq ID mavjud",
+    "ru": "ID упаковки указан"
+  },
+  "Effective date present": {
+    "uz": "Amal qilish sanasi mavjud",
+    "ru": "Дата действия указана"
+  },
+  "No structural errors": {
+    "uz": "Tuzilmaviy xato yo‘q",
+    "ru": "Нет структурных ошибок"
+  },
+  "Detailed evidence": {
+    "uz": "Batafsil dalillar",
+    "ru": "Подробные данные"
+  },
+  "Inspect source provenance and underlying records.": {
+    "uz": "Manba kelib chiqishi va yozuvlarni ko‘ring.",
+    "ru": "Изучить происхождение и записи источников."
+  },
+  "Not actual stock or shortages": {
+    "uz": "Haqiqiy zaxira yoki tanqislik emas",
+    "ru": "Не реальные запасы или дефицит"
+  },
+  "Synthetic price observations": {
+    "uz": "Sun’iy narx kuzatuvlari",
+    "ru": "Искусственные наблюдения цен"
+  },
+  "Synthetic supply scenarios": {
+    "uz": "Sun’iy ta’minot ssenariylari",
+    "ru": "Искусственные сценарии поставок"
+  },
+  "Batches": {
+    "uz": "Paketlar",
+    "ru": "Пакеты"
+  },
+  "Source rows": {
+    "uz": "Manba qatorlari",
+    "ru": "Строки источника"
+  },
+  "Illustrative annual values — invented": {
+    "uz": "Sun’iy yillik qiymatlar",
+    "ru": "Вымышленные годовые значения"
+  },
+  "Reviewed World aggregates · exact classification and flow": {
+    "uz": "Ko‘rib chiqilgan jahon agregatlari · aniq tasnif va oqim",
+    "ru": "Проверенные мировые агрегаты · точная классификация и поток"
+  },
+  "Historical batch states": {
+    "uz": "Tarixiy paket holatlari",
+    "ru": "Исторические статусы пакетов"
+  },
+  "Illustrative source completeness": {
+    "uz": "Sun’iy manba to‘liqligi",
+    "ru": "Демонстрационная полнота источника"
+  },
+  "Latest eligible snapshot · not verified identities": {
+    "uz": "So‘nggi mos nusxa · tasdiqlangan identifikatorlar emas",
+    "ru": "Последний подходящий снимок · не подтверждённые идентификаторы"
+  },
+  "Illustrative research matches": {
+    "uz": "Sun’iy tadqiqot mosliklari",
+    "ru": "Демонстрационное сопоставление"
+  },
+  "Research candidates · not canonical identities": {
+    "uz": "Tadqiqot nomzodlari · rasmiy identifikatorlar emas",
+    "ru": "Исследовательские кандидаты · не канонические идентификаторы"
+  },
+  "Source rows and batch counts are not unique medicines.": {
+    "uz": "Manba qatorlari va paket soni yagona dorilar emas.",
+    "ru": "Строки и пакеты не являются числом уникальных лекарств."
+  },
+  "Illustrative currency labels": {
+    "uz": "Sun’iy valyuta belgilari",
+    "ru": "Демонстрационные валюты"
+  },
+  "Latest snapshot currency labels · no conversion": {
+    "uz": "Nusxa valyutalari · konvertatsiyasiz",
+    "ru": "Валюты снимка · без конвертации"
+  },
+  "Offline demo: run the full application for protected modules.": {
+    "uz": "Oflayn namoyish: himoyalangan modullar uchun to‘liq ilovani ishga tushiring.",
+    "ru": "Офлайн-демо: запустите приложение для защищённых модулей."
+  },
+  "Upload source": {
+    "uz": "Manba yuklash",
+    "ru": "Загрузить источник"
+  },
+  "Identify evidence gaps, understand supply exposure and prioritize review.": {
+    "uz": "Dalillardagi bo‘shliqlarni aniqlang, ta’minotga bog‘liqlikni baholang va tekshiruvni ustuvorlashtiring.",
+    "ru": "Выявляйте пробелы в данных, оценивайте зависимость поставок и определяйте приоритеты проверки."
+  },
+  "Decision priorities": {
+    "uz": "Qarorlar ustuvorligi",
+    "ru": "Приоритеты решений"
+  },
+  "Illustrative workflow · select a question to explore evidence.": {
+    "uz": "Namuna jarayoni · dalillarni ko‘rish uchun savolni tanlang.",
+    "ru": "Пример работы · выберите вопрос для изучения данных."
+  },
+  "Select a question to inspect evidence and its next review step.": {
+    "uz": "Dalil va keyingi tekshiruv bosqichini ko‘rish uchun savolni tanlang.",
+    "ru": "Выберите вопрос, чтобы изучить данные и следующий шаг проверки."
+  },
+  "Simulated evidence": {
+    "uz": "Simulyatsiya dalillari",
+    "ru": "Условные данные"
+  },
+  "Workspace evidence": {
+    "uz": "Ish maydoni dalillari",
+    "ru": "Данные рабочего пространства"
+  },
+  "Price monitoring": {
+    "uz": "Narx monitoringi",
+    "ru": "Мониторинг цен"
+  },
+  "Operational comparison blocked": {
+    "uz": "Amaliy taqqoslash bloklangan",
+    "ru": "Рабочее сравнение заблокировано"
+  },
+  "Ambiguous or unmatched research rows": {
+    "uz": "Noaniq yoki mos kelmagan tadqiqot satrlari",
+    "ru": "Неоднозначные или несопоставленные строки исследования"
+  },
+  "Price comparisons require exact medicine and pack identity, effective dates and authorized observed prices.": {
+    "uz": "Narx taqqoslash uchun aniq dori va qadoq identifikatori, amal qilish sanasi va ruxsat etilgan kuzatuv narxi zarur.",
+    "ru": "Для сравнения цен необходимы точная идентификация препарата и упаковки, даты действия и разрешённые данные о наблюдаемых ценах."
+  },
+  "Review ambiguous and unmatched research candidates.": {
+    "uz": "Noaniq va mos kelmagan nomzodlarni tekshiring.",
+    "ru": "Проверьте неоднозначные и несопоставленные записи."
+  },
+  "Import eligible registry evidence, then reconcile medicine and pack identities.": {
+    "uz": "Mos reyestr ma’lumotlarini yuklang, so‘ng dori va qadoq identifikatorlarini solishtiring.",
+    "ru": "Загрузите подходящие данные реестра, затем сопоставьте препарат и упаковку."
+  },
+  "Supply resilience": {
+    "uz": "Ta’minot barqarorligi",
+    "ru": "Устойчивость поставок"
+  },
+  "Aggregate evidence only": {
+    "uz": "Faqat yig‘ma ma’lumot",
+    "ru": "Только агрегированные данные"
+  },
+  "Trade evidence unavailable": {
+    "uz": "Savdo ma’lumoti mavjud emas",
+    "ru": "Торговые данные отсутствуют"
+  },
+  "Annual World trade records": {
+    "uz": "Jahon bo‘yicha yillik savdo yozuvlari",
+    "ru": "Годовые записи торговли со всем миром"
+  },
+  "National trade records describe imports and exports, not individual medicine availability or regional stock.": {
+    "uz": "Milliy savdo yozuvlari import va eksportni ko‘rsatadi, alohida dori mavjudligi yoki hududiy zaxirani emas.",
+    "ru": "Национальная торговая статистика описывает импорт и экспорт, а не наличие отдельных препаратов или региональные запасы."
+  },
+  "Inspect annual trade by classification and measure; request authorized regional stock and demand.": {
+    "uz": "Yillik savdoni tasnif va o‘lchov bo‘yicha tekshiring; hududiy zaxira va talab ma’lumotlarini ruxsat bilan so‘rang.",
+    "ru": "Изучите годовую торговлю по классификации и единице измерения; запросите разрешённые данные о региональных запасах и спросе."
+  },
+  "Import a reviewed annual World trade record and request authorized stock and demand data.": {
+    "uz": "Tekshirilgan yillik jahon savdo yozuvini yuklang va zaxira hamda talab ma’lumotlarini so‘rang.",
+    "ru": "Загрузите проверенную годовую запись мировой торговли и запросите разрешённые данные о запасах и спросе."
+  },
+  "Evidence quality": {
+    "uz": "Dalillar sifati",
+    "ru": "Качество данных"
+  },
+  "Catalogue unavailable": {
+    "uz": "Katalog mavjud emas",
+    "ru": "Каталог недоступен"
+  },
+  "Effective dates unknown": {
+    "uz": "Amal qilish sanalari noma’lum",
+    "ru": "Даты действия неизвестны"
+  },
+  "Source dates need review": {
+    "uz": "Manba sanalarini tekshirish zarur",
+    "ru": "Даты источника требуют проверки"
+  },
+  "Date completeness only": {
+    "uz": "Faqat sana to‘liqligi",
+    "ru": "Только полнота дат"
+  },
+  "Source rows without effective date": {
+    "uz": "Amal qilish sanasi yo‘q manba satrlari",
+    "ru": "Строки источника без даты действия"
+  },
+  "An absent price effective date prevents a valid date-specific comparison; a publication date is not a substitute.": {
+    "uz": "Narxning amal qilish sanasi bo‘lmasa, sana bo‘yicha to‘g‘ri taqqoslab bo‘lmaydi; nashr sanasi uning o‘rnini bosmaydi.",
+    "ru": "Без даты действия цены корректное сравнение на дату невозможно; дата публикации её не заменяет."
+  },
+  "Inspect the latest catalogue snapshot and correct or verify source fields.": {
+    "uz": "Katalogning so‘nggi nusxasini tekshiring va manba maydonlarini tuzating yoki tasdiqlang.",
+    "ru": "Изучите последний снимок каталога и исправьте или проверьте поля источника."
+  },
+  "Import and index an eligible reference-price file with source provenance.": {
+    "uz": "Manbasi ko‘rsatilgan mos referent narx faylini yuklang va indekslang.",
+    "ru": "Загрузите и проиндексируйте подходящий файл референтных цен с указанием происхождения."
+  },
+  "Why it matters": {
+    "uz": "Nega muhim",
+    "ru": "Почему это важно"
+  },
+  "Recommended next step": {
+    "uz": "Tavsiya etilgan keyingi qadam",
+    "ru": "Рекомендуемый следующий шаг"
+  },
+  "Explore chart evidence": {
+    "uz": "Diagramma dalillarini ko‘rish",
+    "ru": "Изучить данные диаграммы"
+  },
+  "Open evidence workspace": {
+    "uz": "Dalillar ish maydonini ochish",
+    "ru": "Открыть рабочее пространство данных"
+  },
+  "Regional evidence coverage": {
+    "uz": "Hududiy dalillar qamrovi",
+    "ru": "Покрытие региональными данными"
+  },
+  "Geography only · no regional reporting evidence": {
+    "uz": "Faqat geografiya · hududiy hisobot ma’lumoti yo‘q",
+    "ru": "Только география · нет региональной отчётности"
+  },
+  "Unknown": {
+    "uz": "Noma’lum",
+    "ru": "Неизвестно"
+  },
+  "PROTOTYPE V0.13": {
+    "uz": "PROTOTIP V0.13",
+    "ru": "ПРОТОТИП V0.13"
+  }
+}

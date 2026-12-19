@@ -1,0 +1,6 @@
+requirement_id,module,requirement_summary,source_id,evidence_status,implementation_status
+UZ-REG-3735-SCOPE-001,PharmaGuard,Apply reference pricing only to in-scope registered prescription medicines,lex-regulation-3735,public_text_reviewed,partially_implemented
+UZ-REG-3735-PACK-002,Shared Catalogue,"Match complete product presentation including dosage form, pack count, dose, concentration, volume and packaging",lex-regulation-3735,public_text_reviewed,partially_implemented
+UZ-REG-3735-HISTORY-003,PharmaGuard,Preserve chronological effective-dated price history and retention metadata,lex-regulation-3735,public_text_reviewed,schema_present_api_pending
+UZ-MPA-REGISTRY-FIELDS-004,Shared Catalogue / PharmaGuard,"Capture Pharm ID, product, manufacturer, INN, registration number and separately denominated price columns",mpa-reference-prices,public_page_observed,partially_implemented
+UZ-STATE-REGISTER-CATEGORIES-005,Shared Catalogue,"Separate medicines, substances, diagnostics, devices and equipment by workbook category",state-register,public_page_observed,planned
