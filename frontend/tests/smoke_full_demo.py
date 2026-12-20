@@ -22,12 +22,31 @@ with sync_playwright() as pw:
         tab.get_by_role('button', name='Try Full Demo').click()
         expect(tab.get_by_test_id('workspace-dashboard')).to_be_visible(timeout=12000)
         expect(tab.get_by_label('Role token')).to_have_count(0)
+        if width < 760:
+            tab.locator('.mobile-menu').click()
+        toggle = tab.get_by_role('button', name='More pages', exact=True)
+        expect(toggle).to_have_attribute('aria-expanded', 'false')
+        expect(tab.locator('#more-pages')).to_be_hidden()
+        toggle.press('Enter')
+        expect(tab.locator('#more-pages').get_by_role('button')).to_have_count(6)
+        toggle.press('Tab')
+        expect(tab.get_by_role('button', name='Medicine Catalogue', exact=True)).to_be_focused()
+        tab.keyboard.press('Escape')
+        expect(toggle).to_be_focused()
+        expect(tab.locator('#more-pages')).to_be_hidden()
+        if width < 760:
+            tab.locator('.mobile-close').click()
         return tab
 
     def navigate(tab, name):
         if tab.viewport_size['width'] < 600:
             tab.locator('.mobile-menu').click()
-        tab.locator('.sidebar').get_by_role('button',name=name,exact=True).click()
+        sidebar=tab.locator('.sidebar')
+        if name not in ('Overview','PharmaGuard','PharmaWatch') and tab.locator('#more-pages').is_hidden():
+            sidebar.get_by_role('button',name='More pages',exact=True).click()
+        item=sidebar.get_by_role('button',name=name,exact=True)
+        item.click()
+        expect(item).to_have_attribute('aria-current','page')
         if name in ('PharmaGuard','PharmaWatch'):
             tab.get_by_role('dialog').get_by_role('button',name='Got it').click()
             help_button = tab.locator('.topbar').get_by_role('button',name='How it works')

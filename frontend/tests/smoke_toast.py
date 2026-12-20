@@ -16,6 +16,7 @@ with sync_playwright() as pw:
         toast=page.locator('.demo-toast')
         def navigate(name):
             if width<500: page.locator('.mobile-menu').click()
+            if name=='Import Center': page.get_by_role('button',name='More pages',exact=True).click()
             page.locator('.sidebar').get_by_role('button',name=name,exact=True).click()
         expect(toast).to_have_count(1)
         expect(toast).to_contain_text('All displayed preview values are invented.')

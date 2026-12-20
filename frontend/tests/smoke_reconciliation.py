@@ -26,6 +26,7 @@ with sync_playwright() as p:
             r=req.post('/api/v1/catalogue/snapshots/'+batch+'/index')
             assert r.ok,r.text()
     page.goto(URL)
+    page.get_by_role('button',name='More pages',exact=True).click()
     page.get_by_role('button',name='Reconciliation',exact=True).click()
     page.get_by_label('Role token').fill(ADMIN)
     page.get_by_role('button',name='Load sources and runs').click()

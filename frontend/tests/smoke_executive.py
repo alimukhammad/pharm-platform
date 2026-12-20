@@ -43,7 +43,9 @@ with sync_playwright() as p:
     with page.expect_download() as dl:page.get_by_role('button',name='Download CSV').click()
     rows=list(csv.DictReader(io.StringIO(Path(dl.value.path()).read_text(encoding='utf-8-sig'))))
     assert len(rows)==1 and rows[0]['weight_kg']=='12345.678'
-    page.reload();page.get_by_role('button',name='Reports',exact=True).click()
+    page.reload()
+    page.get_by_role('button',name='More pages',exact=True).click()
+    page.get_by_role('button',name='Reports',exact=True).click()
     page.get_by_label('Role token').fill(VIEW)
     page.get_by_role('button',name='Load report workspace').click()
     page.get_by_role('button',name='Open report').first.click()

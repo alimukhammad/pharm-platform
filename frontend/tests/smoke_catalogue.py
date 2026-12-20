@@ -15,6 +15,7 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(URL)
+    page.get_by_role('button',name='More pages',exact=True).click()
     page.get_by_role('button',name='Import Center').click()
     page.get_by_label('Role token').fill(ADMIN)
     page.get_by_role('button',name='Refresh batches').click()

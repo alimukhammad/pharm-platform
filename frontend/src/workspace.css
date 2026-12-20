@@ -34,6 +34,23 @@
 .sidebar .brand {padding-bottom:12px}
 .sidebar .nav-group {margin-top:20px}
 .sidebar .nav-label {padding-bottom:7px;font-size:10px}
+.sidebar nav {flex:none}
+.sidebar .nav-item svg {flex-shrink:0}
+.sidebar .nav-item:focus-visible {outline:2px solid #98c8ff;outline-offset:1px}
+.nav-more {margin-top:10px;padding-top:8px;border-top:1px solid #ffffff20}
+.nav-more .nav-chevron {margin-left:auto}
+.nav-more [aria-expanded=true] .nav-chevron {transform:rotate(180deg)}
+#more-pages {margin:5px 0 0 12px;padding-left:9px;border-left:1px solid #ffffff38}
+#more-pages .nav-item {height:auto;min-height:38px;padding:7px 8px;gap:8px;font-size:12px}
+#more-pages .nav-label {padding:13px 8px 4px}
+@media (prefers-reduced-motion:no-preference) {
+ .nav-more .nav-chevron {transition:transform .18s ease}
+ #more-pages:not([hidden]) {animation:more-pages-in .18s ease-out}
+ @keyframes more-pages-in {from {opacity:0;transform:translateY(-5px)}}
+}
+@media (max-width:760px) {
+ #more-pages .nav-item {min-height:44px;font-size:13px}
+}
 .sidebar-bottom {padding-top:18px}
 .workspace-note {display:flex;gap:9px;border-top:1px solid #ffffff26;padding:15px 6px 0;color:#e8e0ff;font-size:13px}
 .workspace-note svg {flex-shrink:0}

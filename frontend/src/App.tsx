@@ -12,10 +12,60 @@ import Reconciliation from './Reconciliation';
 import Catalogue from './Catalogue';
 import ImportCenter from './ImportCenter';
 import { useEffect, useMemo, useState, useRef } from 'react';
-import { Activity, AlertCircle, ArrowDownRight, ArrowUpRight, BarChart3, Bell, BookOpen, Check, CircleHelp, ClipboardList, Database, Download, FileCheck2, FileText, Filter, LayoutDashboard, Menu, MoreHorizontal, Search, Settings, ShieldCheck, SlidersHorizontal, TrendingUp, Upload, Users, X } from 'lucide-react';
+import { type LucideIcon, Activity, AlertCircle, ArrowDownRight, ArrowUpRight, BarChart3, Bell, BookOpen, Check, ChevronDown, CircleHelp, ClipboardList, Database, Download, FileCheck2, FileText, Filter, LayoutDashboard, Menu, MoreHorizontal, Search, Settings, ShieldCheck, SlidersHorizontal, TrendingUp, Upload, Users, X } from 'lucide-react';
 
 type Page = 'Overview'|'PharmaGuard'|'PharmaWatch'|'Medicine Catalogue'|'Reconciliation'|'Data & Sources'|'Import Center'|'Reports'|'Admin';
-const nav: {label:Page;icon:any;group:string}[]=[{label:'Overview',icon:LayoutDashboard,group:'WORKSPACE'},{label:'PharmaGuard',icon:ShieldCheck,group:'INTELLIGENCE'},{label:'PharmaWatch',icon:Activity,group:'INTELLIGENCE'},{label:'Medicine Catalogue',icon:BookOpen,group:'INTELLIGENCE'},{label:'Reconciliation',icon:FileCheck2,group:'INTELLIGENCE'},{label:'Data & Sources',icon:Database,group:'MANAGEMENT'},{label:'Import Center',icon:Upload,group:'MANAGEMENT'},{label:'Reports',icon:FileText,group:'MANAGEMENT'},{label:'Admin',icon:Settings,group:'MANAGEMENT'}];
+type NavItem = [Page, LucideIcon];
+const intelligence: NavItem[] = [['PharmaGuard', ShieldCheck], ['PharmaWatch', Activity]];
+const referencePages: NavItem[] = [['Medicine Catalogue', BookOpen], ['Reconciliation', FileCheck2]];
+const management: NavItem[] = [
+  ['Data & Sources', Database], ['Import Center', Upload], ['Reports', FileText], ['Admin', Settings]
+];
+
+function SidebarNavigation({page, navigate}:{page:Page; navigate:(page:Page)=>void}) {
+  const {t} = useLocale();
+  const nested = [...referencePages, ...management].some(([name]) => name === page);
+  const [expanded, setExpanded] = useState(nested);
+  const toggle = useRef<HTMLButtonElement>(null);
+  // Keep the current link visible even when a dashboard shortcut opened it.
+  useEffect(() => setExpanded(nested), [page, nested]);
+
+  function link([name, Icon]: NavItem) {
+    return <button type="button" key={name} className={page === name ? 'nav-item active' : 'nav-item'}
+      aria-current={page === name ? 'page' : undefined} onClick={() => navigate(name)}>
+      <Icon size={17} aria-hidden="true"/><span>{t(name)}</span>
+    </button>;
+  }
+
+  return <nav aria-label={t('Menu')}>
+    <div className="nav-group">
+      <div className="nav-label">{t('WORKSPACE')}</div>
+      {link(['Overview', LayoutDashboard])}
+    </div>
+    <div className="nav-group">
+      <div className="nav-label">{t('INTELLIGENCE')}</div>
+      {intelligence.map(link)}
+    </div>
+    <div className="nav-more" onKeyDown={event => {
+      if (event.key === 'Escape' && expanded) {
+        setExpanded(false);
+        toggle.current?.focus();
+      }
+    }}>
+      <button type="button" ref={toggle} className={nested && !expanded ? 'nav-item active' : 'nav-item'}
+        aria-expanded={expanded} aria-controls="more-pages" onClick={() => setExpanded(open => !open)}>
+        <MoreHorizontal size={17} aria-hidden="true"/><span>{t('More pages')}</span>
+        <ChevronDown className="nav-chevron" size={16} aria-hidden="true"/>
+      </button>
+      <div id="more-pages" hidden={!expanded}>
+        {referencePages.map(link)}
+        <div className="nav-label">{t('MANAGEMENT')}</div>
+        {management.map(link)}
+      </div>
+    </div>
+  </nav>;
+}
+
 const sources=[
 {name:'Agency Medpharm portal',type:'Public portal',state:'Unverified',cadence:'To verify',url:'mpa.uz/en'},
 {name:'Agency reference-price registry',type:'Public web page',state:'Unverified',cadence:'To verify',url:'mpa.uz/en/reference-prices'},
@@ -57,7 +107,7 @@ function Workspace({session,destination}:{session:string;destination?:Destinatio
 
  return <div className={demo?"app-shell visitor":"app-shell"} ref={shellRef}>
   <aside className={`sidebar ${mobile?'mobile-open':''}`}><div className="brand"><div className="brand-mark"><Activity size={21}/></div><div><div className="brand-name">PHARMA<span>INTEL</span></div><div className="brand-sub">INTELLIGENCE PLATFORM</div></div><button className="mobile-close" aria-label={t("Close")} onClick={()=>setMobile(false)}><X size={18}/></button></div>
-   {['WORKSPACE','INTELLIGENCE','MANAGEMENT'].map(group=><div className="nav-group" key={group}><div className="nav-label">{t(group)}</div>{nav.filter(n=>n.group===group).map(n=><button key={n.label} className={`nav-item ${page===n.label?'active':''}`} onClick={()=>navClick(n.label)}><n.icon size={17}/><span>{t(n.label)}</span></button>)}</div>)}
+   <SidebarNavigation page={page} navigate={navClick}/>
    <div className="sidebar-bottom">
     <div className="workspace-note"><ShieldCheck size={18}/><div>
      <strong>{t(demo||PUBLIC_DEMO?'Full demo':'Private workspace')}</strong>

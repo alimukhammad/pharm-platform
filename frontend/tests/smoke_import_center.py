@@ -12,6 +12,7 @@ with sync_playwright() as p:
  page.set_default_timeout(8000)
  page.on('pageerror',lambda error:errors.append(str(error)))
  page.goto(os.getenv('SMOKE_UI_URL','http://127.0.0.1:5173'))
+ page.get_by_role('button',name='More pages',exact=True).click()
  page.get_by_role('button',name='Import Center').click()
  expect(page.get_by_role('heading',name='Import Center')).to_be_visible()
  page.get_by_label('Role token').fill(admin)

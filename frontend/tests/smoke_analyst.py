@@ -9,6 +9,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch(**opt);page=browser.new_page(viewport={'width':1440,'height':1000})
     page.set_default_timeout(15000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(URL)
+    page.get_by_role('button',name='More pages',exact=True).click()
     page.get_by_role('button',name='Import Center',exact=True).click()
     page.get_by_label('Role token').fill(ANALYST)
     page.get_by_role('button',name='Refresh batches').click()
