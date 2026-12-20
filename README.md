@@ -75,11 +75,11 @@ do not expose shared role-token services directly to the public Internet.
 4. Run **Actions → Publish demo to GitHub Pages → Run workflow** on `main`.
    The workflow skips publishing until the variable exists and checks the API
    before each build. Future pushes to `main` that edit the frontend also publish.
-5. Open [the demo](https://alimukhammad.github.io/pharm-platform/), start a visit,
+5. Open [the demo](https://pharm.grader.uz/), start a visit,
    inspect a case, then exit and confirm a new visit starts with fresh examples.
-   For a custom domain, configure GitHub Pages and DNS, enable HTTPS and set
-   `ALLOWED_ORIGINS` on Render to a comma-separated list of exact frontend origins,
-   for example `https://alimukhammad.github.io,https://demo.example.org`.
+   Public demo mode allows `https://pharm.grader.uz` and `https://alimukhammad.github.io`
+   by default. Setting `ALLOWED_ORIGINS` on Render replaces this list. Use exact
+   comma-separated origins without paths or trailing slashes.
 
 ## Sprint 13 — decision priorities and violet visual identity
 

@@ -66,6 +66,16 @@ class SecurityTests(unittest.TestCase):
         self.assertNotIn('access-control-allow-credentials',r.headers)
         r=self.client.options('/api/v1/executive/overview',headers={'Origin':'https://not-authorized.example','Access-Control-Request-Method':'GET'})
         self.assertEqual(r.status_code,400);self.assertNotIn('access-control-allow-origin',r.headers)
+    def test_public_demo_origins(self):
+        with patch.dict(os.environ, APP_MODE='public_demo'):
+            os.environ.pop('ALLOWED_ORIGINS', None)
+            self.assertEqual(set(origins()), {'https://pharm.grader.uz', 'https://alimukhammad.github.io'})
+            os.environ['ALLOWED_ORIGINS'] = 'https://custom.example'
+            self.assertEqual(origins(), ['https://custom.example'])
+            os.environ.pop('ALLOWED_ORIGINS')
+            os.environ['APP_MODE'] = 'local'
+            self.assertNotIn('https://pharm.grader.uz', origins())
+
     def test_analyst_role_manual_synthetic_only(self):
         from app.guard_demo import seed_observations
         from app.watch import seed_scenarios

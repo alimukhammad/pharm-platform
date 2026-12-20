@@ -47,7 +47,8 @@ def validate_local_config():
 
 def origins():
     result=[]
-    default = 'https://alimukhammad.github.io' if public_demo() else 'http://localhost:5173,http://127.0.0.1:5173'
+    default = ('https://pharm.grader.uz,https://alimukhammad.github.io' if public_demo()
+               else 'http://localhost:5173,http://127.0.0.1:5173')
     for value in os.getenv('ALLOWED_ORIGINS',default).split(','):
         value=value.strip()
         if not value:continue
