@@ -4,7 +4,7 @@ import DemoToast from './DemoToast';
 import {useLocale} from './i18n';
 import {usePageMotion,gsap,useGSAP,prefersMotion} from './animations/motion';
 import Operations from './Operations';
-import { API_BASE } from './apiConfig';
+import { API_BASE, PUBLIC_DEMO } from './apiConfig';
 import { ExecutiveDashboard, ExecutiveReports } from './Executive';
 import PharmaWatch from './PharmaWatch';
 import PharmaGuard from './PharmaGuard';
@@ -31,19 +31,25 @@ const sources=[
 {name:'Historical medicine dataset',type:'Public dataset',state:'Stale',cadence:'Not current',url:'olddata.gov.uz'},
 {name:'Farma procurement platform',type:'Existing government platform',state:'Out of scope',cadence:'Not applicable',url:'pharm.gov.uz'}];
 const money=(v:number)=>new Intl.NumberFormat('en-US').format(v)+' UZS';
+export type Destination={page:Page; watchView:'Inventory'|'Trade'};
 function App(){
- return <FullDemo>{session=><Workspace key={session?'demo':'private'} session={session}/>}</FullDemo>
+ return <FullDemo>{(session,destination)=><Workspace key={session?'demo':'preview'} session={session} destination={destination}/>}</FullDemo>
 }
-function Workspace({session}:{session:string}){
- const {active:demo}=useDemo();
+function Workspace({session,destination}:{session:string;destination?:Destination}){
+ const {active:demo,start}=useDemo();
  const [guideTarget,setGuideTarget]=useState<HTMLDivElement|null>(null);
  const {t,locale,setLocale}=useLocale();
 
  const [ingestionToken,setIngestionToken]=useState(session);const [offlineNotice,setOfflineNotice]=useState(false);
- const [page,setPage]=useState<Page>('Overview'); const [mobile,setMobile]=useState(false); const [govRequirements,setGovRequirements]=useState<any[]>([]);
+ const [page,setPage]=useState<Page>(destination?.page??'Overview'); const [mobile,setMobile]=useState(false); const [govRequirements,setGovRequirements]=useState<any[]>([]);
  useEffect(()=>{if(window.location.protocol==='file:')return;const base=API_BASE;fetch(`${base}/api/v1/requirements`).then(r=>r.ok?r.json():Promise.reject()).then(d=>setGovRequirements(d.items||[])).catch(()=>setGovRequirements([]));},[]);
- const [watchStart,setWatchStart]=useState<'Inventory'|'Trade'>('Inventory');
- const navClick=(p:Page,watchView:'Inventory'|'Trade'='Inventory')=>{if(window.location.protocol==='file:'&&p!=='Overview'){setOfflineNotice(true);setMobile(false);return;}setOfflineNotice(false);setWatchStart(watchView);setPage(p);setMobile(false)};
+ const [watchStart,setWatchStart]=useState<'Inventory'|'Trade'>(destination?.watchView??'Inventory');
+ const navClick=(p:Page,watchView:'Inventory'|'Trade'='Inventory')=>{
+   setMobile(false);
+   if(window.location.protocol==='file:'&&p!=='Overview'){setOfflineNotice(true);return;}
+   if(PUBLIC_DEMO&&!demo&&p!=='Overview'){start({page:p,watchView});return;}
+   setOfflineNotice(false);setWatchStart(watchView);setPage(p);
+ };
  useEffect(()=>{window.scrollTo(0,0)},[page]);
  const pageRef=usePageMotion(page);const shellRef=useRef<HTMLDivElement>(null);
  useGSAP(()=>{if(prefersMotion())gsap.from('.nav-item.active',{backgroundColor:'#183360',duration:.3,ease:'power2.out',clearProps:'backgroundColor'})},{scope:shellRef,dependencies:[page],revertOnUpdate:true});
@@ -54,8 +60,8 @@ function Workspace({session}:{session:string}){
    {['WORKSPACE','INTELLIGENCE','MANAGEMENT'].map(group=><div className="nav-group" key={group}><div className="nav-label">{t(group)}</div>{nav.filter(n=>n.group===group).map(n=><button key={n.label} className={`nav-item ${page===n.label?'active':''}`} onClick={()=>navClick(n.label)}><n.icon size={17}/><span>{t(n.label)}</span></button>)}</div>)}
    <div className="sidebar-bottom">
     <div className="workspace-note"><ShieldCheck size={18}/><div>
-     <strong>{t(demo?'Full demo':'Private workspace')}</strong>
-     <small>{t(demo?'Full demo · Synthetic data only. Changes reset on exit, refresh or after 30 minutes.':'Role token required')}</small>
+     <strong>{t(demo||PUBLIC_DEMO?'Full demo':'Private workspace')}</strong>
+     <small>{t(demo||PUBLIC_DEMO?'Full demo · Synthetic data only. Changes reset on exit, refresh or after 30 minutes.':'Role token required')}</small>
     </div></div>
    </div>
   </aside>
@@ -63,7 +69,7 @@ function Workspace({session}:{session:string}){
   <main className="main"><header className="topbar"><div className="top-left"><button className="mobile-menu" aria-label={t("Menu")} onClick={()=>setMobile(true)}><Menu size={20}/></button><div className="breadcrumb"><span>{t("Workspace")} / </span> <strong>{t(page)}</strong></div></div>
    {(page!=='Overview'||(!demo&&!ingestionToken))&&<DemoToast key={page} page={page} onSources={()=>navClick('Data & Sources')}/>}
    <div className="top-actions">
-    <div className="system-status"><span className="status-dot"/>{t(demo?'Full demo':'Local prototype')}</div>
+    <div className="system-status"><span className="status-dot"/>{t(demo||PUBLIC_DEMO?'Full demo':'Local prototype')}</div>
     <select aria-label="Language / Til / Язык" value={locale} onChange={e=>setLocale(e.target.value as typeof locale)} className="locale-select"><option value="en">English</option><option value="uz">O‘zbekcha</option><option value="ru">Русский</option></select>
     {(demo||(!ingestionToken&&page!=='Overview'))&&<DemoButton/>}
     <div className="guide-slot" ref={setGuideTarget}/>

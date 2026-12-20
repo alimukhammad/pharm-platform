@@ -5,11 +5,12 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from .requirements_registry import REQUIREMENTS, SOURCE_NOTES
-from .security import LocalBoundary, origins
+from .security import LocalBoundary, origins, public_demo
 from .staging_store import Store
 from .operations import OperationalMetrics, router as operations_router
 
-app = FastAPI(title="Pharma Intelligence Platform API", version="0.13.0", description="Local decision-support prototype. Public source data remains unverified; synthetic evidence stays separate.")
+app = FastAPI(title="Pharma Intelligence Platform API", version="0.13.0", description="Local decision-support prototype. Public source data remains unverified; synthetic evidence stays separate.",
+              openapi_url=None if public_demo() else "/openapi.json")
 app.add_middleware(LocalBoundary)
 app.add_middleware(OperationalMetrics)
 app.add_middleware(CORSMiddleware, allow_origins=origins(), allow_credentials=False, allow_methods=["GET","POST","PATCH","OPTIONS"], allow_headers=["Authorization","Content-Type"], expose_headers=["Content-Disposition"])
@@ -59,6 +60,10 @@ def list_requirements(module: str | None = None, evidence_status: str | None = N
 def ready():
     # Read-only health probe; no database credentials, row contents or error internals.
     try:
+        if public_demo():
+            from .demo_data import template
+            template()  # Build and validate the cached synthetic database once.
+            return {"status":"ready","mode":"public_demo"}
         result=Store(os.getenv('DATABASE_URL','')).readiness()
         if not result['current']:raise RuntimeError('Pending migrations')
         return {"status":"ready","schema":result}

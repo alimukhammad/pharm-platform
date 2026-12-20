@@ -1,0 +1,56 @@
+name: Publish demo to GitHub Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/pages.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # The public API URL is set only after the Render service is live.
+    if: github.ref == 'refs/heads/main' && vars.VITE_API_BASE_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Check the public demo API
+        env:
+          API: ${{ vars.VITE_API_BASE_URL }}
+        run: |
+          [[ "$API" =~ ^https://[a-zA-Z0-9.-]+$ ]] || { echo "Use an HTTPS origin without a trailing slash"; exit 1; }
+          curl -fsS --retry 3 --retry-delay 5 --max-time 120 "$API/ready" | jq -e '.status == "ready" and .mode == "public_demo"'
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build -- --base=./
+        working-directory: frontend
+        env:
+          VITE_PUBLIC_DEMO: 'true'
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: frontend/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

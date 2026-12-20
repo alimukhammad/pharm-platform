@@ -17,10 +17,15 @@ RETIRED={
  '/api/v1/watch/imports','/api/v1/watch/scenarios','/api/v1/ingestion/inspect','/api/v1/ingestion/match-preview'
 }
 
+def public_demo():
+    return os.getenv('APP_MODE') == 'public_demo'
+
 def configured_tokens():
     return {role:os.getenv(k,'') for role,k in ROLES.items()}
 
 def authenticate(value):
+    if public_demo():
+        return None
     tokens=configured_tokens()
     supplied=value[7:] if value.startswith('Bearer ') else ''
     if not supplied or len(supplied)>512 or not supplied.isascii() or any(c.isspace() for c in supplied):return None
@@ -42,7 +47,8 @@ def validate_local_config():
 
 def origins():
     result=[]
-    for value in os.getenv('ALLOWED_ORIGINS','http://localhost:5173,http://127.0.0.1:5173').split(','):
+    default = 'https://alimukhammad.github.io' if public_demo() else 'http://localhost:5173,http://127.0.0.1:5173'
+    for value in os.getenv('ALLOWED_ORIGINS',default).split(','):
         value=value.strip()
         if not value:continue
         parsed=urlsplit(value)
@@ -105,6 +111,8 @@ class LocalBoundary:
             if path in RETIRED or path.startswith('/api/v1/guard/alerts/'):
                 return await reject(410,'Legacy endpoint retired; use the role-protected persistent workspace')
             if path not in PUBLIC and not (path=='/api/v1/demo/sessions' and method=='POST'):
+                if public_demo() and role!='Demo':
+                    return await reject(401,'Start a demo session')
                 if role is None:return await reject(401,'Configure a unique role token and provide it using Bearer authorization',{'WWW-Authenticate':'Bearer'})
                 if method=='POST' and path==UPLOAD_PATH and role!='DataAdmin':
                     return await reject(403,'Role not permitted')

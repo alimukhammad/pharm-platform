@@ -57,6 +57,30 @@ This is a loopback-only deployment. For a remote staging demo, use an
 authorized host and SSH forwarding as documented in the deployment runbook;
 do not expose shared role-token services directly to the public Internet.
 
+## Publish the synthetic demo on Render and GitHub Pages
+
+1. Create **one** free Render Web Service linked to `alimukhammad/pharm-platform`.
+   Choose `main`, Docker, root directory `backend`, health check `/ready` and
+   instance type **Free**. Set `APP_MODE=public_demo`. Leave the Docker command
+   at its default. Alternatively, use the [Render Blueprint](render.yaml) to
+   create the same service. No database, disk, private tokens or .env file are needed.
+2. Check `https://<service>.onrender.com/ready` for `"mode":"public_demo"`.
+   This mode builds the sample database, rejects role tokens and disables personal uploads.
+   Keep one worker and one instance. Visits reset on backend sleep or restart.
+3. Open **Settings → Pages** in GitHub and set the source to **GitHub Actions**.
+   Under **Settings → Secrets and variables → Actions → Variables**, add a repository
+   variable named `VITE_API_BASE_URL` containing the HTTPS service origin only,
+   such as `https://<service>.onrender.com`. Omit the trailing slash and `/ready`.
+   This value is visible in the browser.
+4. Run **Actions → Publish demo to GitHub Pages → Run workflow** on `main`.
+   The workflow skips publishing until the variable exists and checks the API
+   before each build. Future pushes to `main` that edit the frontend also publish.
+5. Open [the demo](https://alimukhammad.github.io/pharm-platform/), start a visit,
+   inspect a case, then exit and confirm a new visit starts with fresh examples.
+   For a custom domain, configure GitHub Pages and DNS, enable HTTPS and set
+   `ALLOWED_ORIGINS` on Render to a comma-separated list of exact frontend origins,
+   for example `https://alimukhammad.github.io,https://demo.example.org`.
+
 ## Sprint 13 — decision priorities and violet visual identity
 
 The overview opens with a no-login, **invented** visual preview. Explore 14

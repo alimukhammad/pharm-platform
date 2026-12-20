@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pharm-platform-api
+    runtime: docker
+    plan: free
+    branch: main
+    rootDir: backend
+    healthCheckPath: /ready
+    envVars:
+      - key: APP_MODE
+        value: public_demo

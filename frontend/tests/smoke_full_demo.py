@@ -4,6 +4,7 @@ import os
 from playwright.sync_api import sync_playwright, expect
 
 url = os.getenv('SMOKE_UI_URL', 'http://127.0.0.1:5173')
+public_demo = os.getenv('SMOKE_PUBLIC_DEMO') == 'true'
 with sync_playwright() as pw:
     options = {'headless':True}
     if os.getenv('CHROMIUM_EXECUTABLE'):
@@ -16,6 +17,8 @@ with sync_playwright() as pw:
         tab.on('pageerror', lambda e: errors.append(str(e)))
         tab.set_default_timeout(8000)
         tab.goto(url)
+        if public_demo:
+            expect(tab.get_by_label('Role token')).to_have_count(0)
         tab.get_by_role('button', name='Try Full Demo').click()
         expect(tab.get_by_test_id('workspace-dashboard')).to_be_visible(timeout=12000)
         expect(tab.get_by_label('Role token')).to_have_count(0)
@@ -98,7 +101,14 @@ with sync_playwright() as pw:
     navigate(page,'Admin')
     expect(page.get_by_text('Session seconds')).to_be_visible()
     page.get_by_role('button',name='Exit demo').click()
-    expect(page.get_by_label('Role token')).to_be_visible()
+    if public_demo:
+        expect(page.get_by_role('button',name='Try Full Demo')).to_be_visible()
+        expect(page.get_by_label('Role token')).to_have_count(0)
+        navigate(page,'PharmaGuard')
+        expect(page.get_by_text('1–50 of 65',exact=True)).to_be_visible()
+        page.get_by_role('button',name='Exit demo').click()
+    else:
+        expect(page.get_by_label('Role token')).to_be_visible()
     assert not errors, errors
     browser.close()
     print('PASS: full demo, all pages, creation, review, sample import, download, isolation, refresh and exit.')

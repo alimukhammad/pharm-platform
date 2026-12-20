@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query
 from pydantic import BaseModel, Field
 from .staging_adapters import SOURCES
 from .staging_store import Store, Conflict, Missing
-from .security import authenticate, safe_filename, without_notes, UPLOAD_LIMIT
+from .security import authenticate, public_demo, safe_filename, without_notes, UPLOAD_LIMIT
 from .schema_manager import SchemaError
 
 router=APIRouter(prefix='/api/v1/ingestion',tags=['Persistent ingestion'])
@@ -21,6 +21,8 @@ def principal(request: Request, authorization: str=Header(default='')):
 def get_store(request: Request):
     if hasattr(request.state,'demo'):
         return Store(request.state.demo.url,demo=True)
+    if public_demo():
+        raise HTTPException(401,'Start a demo session')
     url=os.getenv('DATABASE_URL','')
     try: return Store(url)
     except ValueError as e: raise HTTPException(503,str(e))

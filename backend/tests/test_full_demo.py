@@ -1,4 +1,5 @@
 """Visitor actions stay scoped to a disposable database even on a private host."""
+import os
 import unittest
 from unittest.mock import patch
 from uuid import uuid4
@@ -20,6 +21,18 @@ class DemoTests(unittest.TestCase):
         key = response.json()['session']
         self.addCleanup(demo_sessions.close, key)
         return {'Authorization': 'Bearer ' + key}
+
+    @patch.dict(os.environ, APP_MODE='public_demo')
+    def test_public_demo_ignores_private_credentials(self):
+        with self.client:
+            path = '/api/v1/executive/overview'
+            self.assertEqual(self.client.get(path, headers=staging.ADMIN).status_code, 401)
+            self.assertEqual(self.client.post('/api/v1/ingestion/batches', headers=staging.ADMIN).status_code, 401)
+            os.environ.pop('DATABASE_URL', None)
+            self.assertEqual(self.client.get('/ready').json(), {'status':'ready','mode':'public_demo'})
+            visit = self.start()
+            self.assertEqual(self.client.get(path, headers=visit).json()['role'], 'Demo')
+            self.assertEqual(self.client.post('/api/v1/ingestion/batches', headers=visit).status_code, 403)
 
     def test_isolation_and_end(self):
         with self.client:

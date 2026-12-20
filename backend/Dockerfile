@@ -6,4 +6,4 @@ RUN pip install --no-cache-dir -r requirements.txt && groupadd --gid 10001 pharm
 COPY app ./app
 USER 10001:10001
 EXPOSE 8000
-CMD ["sh","-c","python -m app.release migrate --strict-config && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log --limit-concurrency 32"]
+CMD ["sh","-ec","if [ \"$APP_MODE\" != public_demo ]; then python -m app.release migrate --strict-config; fi; exec uvicorn app.main:app --host 0.0.0.0 --port \"${PORT:-8000}\" --workers 1 --no-access-log --limit-concurrency 32"]
