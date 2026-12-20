@@ -74,6 +74,22 @@ class LocalBoundary:
         if scope['type']!='http':return await self.app(scope,receive,send)
         path=scope.get('path','').rstrip('/') or '/'
         method=scope['method'];headers=Headers(scope=scope)
+        values=headers.getlist('authorization')
+        if path.startswith('/api/v1/') and len(values)==1 and values[0].startswith('Bearer demo.'):
+            from .demo_sessions import acquire
+            demo=acquire(values[0][7:])
+            if demo:
+                try:
+                    scope.setdefault('state',{})['demo']=demo
+                    return await self.dispatch(scope,receive,send,path,method,headers,'Demo')
+                finally:
+                    demo.release()
+            return await JSONResponse({'detail':'Demo expired. Start a new demo.'}, status_code=401,
+                                      headers={'Cache-Control':'no-store'})(scope,receive,send)
+        role=authenticate(values[0]) if len(values)==1 else None
+        return await self.dispatch(scope,receive,send,path,method,headers,role)
+
+    async def dispatch(self,scope,receive,send,path,method,headers,role):
         async def secured(message):
             if message['type']=='http.response.start':
                 h=MutableHeaders(scope=message)
@@ -88,9 +104,7 @@ class LocalBoundary:
         if path.startswith('/api/v1/') and method!='OPTIONS':
             if path in RETIRED or path.startswith('/api/v1/guard/alerts/'):
                 return await reject(410,'Legacy endpoint retired; use the role-protected persistent workspace')
-            if path not in PUBLIC:
-                values=headers.getlist('authorization')
-                role=authenticate(values[0]) if len(values)==1 else None
+            if path not in PUBLIC and not (path=='/api/v1/demo/sessions' and method=='POST'):
                 if role is None:return await reject(401,'Configure a unique role token and provide it using Bearer authorization',{'WWW-Authenticate':'Bearer'})
                 if method=='POST' and path==UPLOAD_PATH and role!='DataAdmin':
                     return await reject(403,'Role not permitted')

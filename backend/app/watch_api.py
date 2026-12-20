@@ -9,7 +9,7 @@ from .watch import decimals
 router=APIRouter(prefix='/api/v1/watch',tags=['PharmaWatch reviewed trade and synthetic scenarios'])
 Flow=Literal['M','X']
 Risk=Literal['low','moderate','high']
-def get_watch(store=Depends(get_store)): return WatchStore(store.url)
+def get_watch(store=Depends(get_store)): return WatchStore(store.url,demo=store.demo)
 class Scenario(BaseModel):
     model_config=ConfigDict(extra='forbid')
     request_id:UUID
@@ -56,7 +56,7 @@ def scenarios(risk_band:Risk|None=None,limit:int=Query(50,ge=1,le=200),offset:in
     return apply(store.scenarios,risk_band,limit,offset,parse_columns(columns,SCENARIOS))
 @router.post('/demo/scenarios')
 def create(body:Scenario,role=Depends(principal),store=Depends(get_watch)):
-    require(role,('DataAdmin','Analyst'))
+    require(role,('DataAdmin','Analyst','Demo'))
     return apply(store.create,str(body.request_id),body.model_dump(mode='json',exclude={'request_id'}),role)
 @router.get('/demo/scenarios/{oid}')
 def detail(oid:str,role=Depends(principal),store=Depends(get_watch)): return apply(store.scenario_detail,oid)

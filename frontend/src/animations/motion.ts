@@ -115,3 +115,10 @@ export function useDashboardMotion(revision?:string){
  },{scope:ref,dependencies:[revision],revertOnUpdate:true});
  return ref;
 }
+
+// Evidence follows a long table. Bring the selection into view when it opens.
+export function focusEvidence(panel:HTMLElement|null){
+ if (!panel) return;
+ panel.focus({preventScroll:true});
+ panel.scrollIntoView({block:'start'});
+}

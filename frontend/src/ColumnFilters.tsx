@@ -109,11 +109,16 @@ function Menu({column,filter,anchor,apply,close}:{
     </dialog>,document.body);
 }
 
-export function FilterTable({columns,filters,onChange,disabled,empty,children}:{
+// Keep the start of the next result page visible inside the scrolling table.
+export function FilterTable({columns,filters,onChange,disabled,empty,children,results}:{
   columns:Column[];filters:ColumnFilters;onChange:(filters:ColumnFilters)=>void;
-  disabled?:boolean;empty:boolean;children:ReactNode;
+  disabled?:boolean;empty:boolean;children:ReactNode;results?:object;
 }){
   const {t}=useLocale();
+  const container=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    if(container.current)container.current.scrollTop=0;
+  },[results,filters]);
   const [menu,setMenu]=useState<{column:Column;anchor:HTMLElement}|null>(null);
   function update(key:string,value?:string[]){
     setMenu(null);
@@ -133,7 +138,7 @@ export function FilterTable({columns,filters,onChange,disabled,empty,children}:{
       </button>)}
       <button type="button" className="filter-reset" disabled={disabled} onClick={()=>onChange({})}>{t('Clear column filters')}</button>
     </div>}
-    <div className="table-wrap"><table className="filter-table">
+    <div className="table-wrap" ref={container}><table className="filter-table">
       <thead><tr>{columns.map(c=><th scope="col" key={c.key}>
         {c.kind==='action'?t(c.label):<button className="column-toggle" type="button" disabled={disabled}
           aria-label={t('Filter')+' '+t(c.label)} aria-haspopup="dialog" aria-expanded={menu?.column.key===c.key}

@@ -8,7 +8,7 @@ from .security import without_notes
 router=APIRouter(prefix='/api/v1/reconciliation',tags=['Research reconciliation'])
 Status=Literal['exact_research_candidate','registration_only','ambiguous','conflicting_identifiers','incomplete_identity','invalid_source','unmatched']
 Review=Literal['pending','research_link_confirmed','follow_up','rejected_link']
-def get_reconciliation(store=Depends(get_store)): return ReconciliationStore(store.url)
+def get_reconciliation(store=Depends(get_store)): return ReconciliationStore(store.url,demo=store.demo)
 class CreateRun(BaseModel):
     mpa_batch_id:str=Field(min_length=1,max_length=100)
     state_batch_id:str=Field(min_length=1,max_length=100)
@@ -24,7 +24,7 @@ def runs(limit:int=Query(50,ge=1,le=200),offset:int=Query(0,ge=0),role=Depends(p
     return apply(store.runs,limit,offset)
 @router.post('/runs')
 def create(body:CreateRun,role=Depends(principal),store=Depends(get_reconciliation)):
-    require(role,('DataAdmin',))
+    require(role,('DataAdmin','Demo'))
     return apply(store.create_run,body.mpa_batch_id,body.state_batch_id,role)
 @router.get('/runs/{rid}')
 def summary(rid:str,role=Depends(principal),store=Depends(get_reconciliation)):
@@ -38,7 +38,7 @@ def detail(rid:str,ordinal:int,role=Depends(principal),store=Depends(get_reconci
     return without_notes(data,'reviews') if role in ('ExecutiveViewer','Analyst') else data
 @router.post('/runs/{rid}/results/{ordinal}/review')
 def decision(rid:str,ordinal:int,body:Decision,role=Depends(principal),store=Depends(get_reconciliation)):
-    require(role,('Reviewer',))
+    require(role,('Reviewer','Demo'))
     return apply(store.decide,rid,ordinal,role,body.decision,body.note,body.acknowledge)
 @router.get('/runs/{rid}/results/{ordinal}/price-readiness')
 def readiness(rid:str,ordinal:int,observed_on:date,currency:Literal['UZS','USD','EUR','RUB'],package_id:str=Query(...,min_length=1,max_length=100),role=Depends(principal),store=Depends(get_reconciliation)):

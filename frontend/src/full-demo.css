@@ -1,0 +1,5 @@
+.demo-switch.btn {display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;min-height:38px}
+.hero-actions .demo-switch.btn {background:#2465e8;border:1px solid #73a8ff;color:white}
+.demo-message {position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:5000;display:flex;align-items:center;gap:16px;border-radius:12px;background:#15284c;color:white;padding:12px 16px;width:max-content;max-width:94vw;box-shadow:0 6px 25px #16234138}
+.hero-access .demo-intro {display:grid;gap:10px;font-size:14px;line-height:1.5;color:#f1edff}
+.demo-intro small {color:#ddd5f4;font-size:12px}

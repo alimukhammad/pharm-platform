@@ -2,7 +2,7 @@
 from collections import Counter
 from threading import Lock
 from time import monotonic
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from .staging_api import principal, require, get_store
 from .connectors import source_health
 
@@ -32,11 +32,14 @@ def process_metrics():
                 'scope':'single_process_since_restart'}
 router=APIRouter(prefix='/api/v1/operations',tags=['Operations'])
 @router.get('/status')
-def status(role=Depends(principal),store=Depends(get_store)):
-    require(role,('DataAdmin',))
+def status(request: Request, role=Depends(principal),store=Depends(get_store)):
+    require(role,('DataAdmin','Demo'))
     try:
         schema=store.readiness()
         if not schema['current']: raise ValueError('Pending migration')
+        if role=='Demo':
+            return {'status':'ready','schema':schema,'connectors':source_health(store),
+                    'session_seconds':int(monotonic()-request.state.demo.started)}
         return {'status':'ready','schema':schema,'process':process_metrics(),'connectors':source_health(store),
                 'notice':'No source cadence verified; received timestamp is not publication freshness. Metrics reset on restart.'}
     except Exception:

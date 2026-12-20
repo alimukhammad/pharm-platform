@@ -5,7 +5,7 @@ from .staging_store import Conflict,Missing,now,uid
 from .watch_store import WatchStore
 from .guard_demo import canonical_json,digest
 from .executive import PUBLIC,SYNTHETIC,MIXED,NOTICE,REPORT_VERSION,MAX_REPORT_ROWS,MAX_REPORT_BYTES,MAX_AUDIT_EVENTS
-from .watch import TRADE_NOTICE,SCENARIO_NOTICE
+from .watch import SCENARIO_NOTICE
 from .guard_demo import NOTICE as GUARD_NOTICE
 ACTIVE="('validated','approved')"
 SOURCE_FIELDS='b.id,b.source_id,b.filename,b.sha256,b.source_url,b.source_date,b.uploaded_at,b.status,b.total,b.errors,b.warnings'
@@ -14,6 +14,10 @@ RUNS=f"""FROM sprint06_runs r JOIN sprint04_batches m ON m.id=r.mpa_batch_id JOI
 CAT=f"""FROM sprint05_snapshots s JOIN sprint04_batches b ON b.id=s.batch_id WHERE b.source_id='mpa-reference-prices' AND b.status IN {ACTIVE}"""
 
 class ExecutiveStore(WatchStore):
+    @property
+    def source_class(self):
+        return SYNTHETIC if self.demo else PUBLIC
+
     @contextmanager
     def consistent(self,write=False):
         try:
@@ -35,7 +39,7 @@ class ExecutiveStore(WatchStore):
     def _source(self,c,bid):
         r=self.query(c,'SELECT '+SOURCE_FIELDS+' FROM sprint04_batches b WHERE b.id=?',(bid,)).fetchone()
         if r is None: raise Missing('Source batch not found')
-        return dict(r,data_class=PUBLIC)
+        return dict(r,data_class=self.source_class)
     def _catalogue(self,c,bid):
         r=self.query(c,'SELECT '+SOURCE_FIELDS+',s.indexed_at,s.indexed_by '+CAT+' AND b.id=?',(bid,)).fetchone()
         if r is None: raise Conflict('Selected source is not an active indexed MPA snapshot')
@@ -48,14 +52,14 @@ class ExecutiveStore(WatchStore):
         reviews=self._groups(c,'SELECT review_status AS label,COUNT(*) AS n FROM sprint05_packages WHERE batch_id=? GROUP BY review_status',(bid,))
         currencies=self._groups(c,'SELECT reference_currency AS label,COUNT(*) AS n FROM sprint05_packages WHERE batch_id=? GROUP BY reference_currency',(bid,))
         events=self._one(c,'SELECT COUNT(*) AS n FROM sprint05_reviews WHERE batch_id=?',(bid,))['n']
-        return dict(source=dict(r,data_class=PUBLIC),counts=stats,review_status=reviews,reference_currencies=currencies,review_events=events,data_class=PUBLIC)
+        return dict(source=dict(r,data_class=self.source_class),counts=stats,review_status=reviews,reference_currencies=currencies,review_events=events,data_class=self.source_class)
     def _reconcile(self,c,rid):
         run=self.query(c,'SELECT r.* '+RUNS+' AND r.id=?',(rid,)).fetchone()
         if run is None: raise Conflict('Selected reconciliation run is not active')
         run=dict(run)
         groups={k:self._groups(c,f'SELECT {k} AS label,COUNT(*) AS n FROM sprint06_results WHERE run_id=? GROUP BY {k}',(rid,)) for k in ('match_status','review_status')}
         events=self._one(c,'SELECT COUNT(*) AS n FROM sprint06_reviews WHERE run_id=?',(rid,))['n']
-        return dict(run=run,sources=[self._source(c,run['mpa_batch_id']),self._source(c,run['state_batch_id'])],groups=groups,review_events=events,data_class=PUBLIC)
+        return dict(run=run,sources=[self._source(c,run['mpa_batch_id']),self._source(c,run['state_batch_id'])],groups=groups,review_events=events,data_class=self.source_class)
     def _overview(self,c):
         statuses=self._groups(c,'SELECT status AS label,COUNT(*) AS n FROM sprint04_batches GROUP BY status')
         source_counts=self._all(c,'SELECT source_id,status,COUNT(*) AS batches,COALESCE(SUM(total),0) AS row_count FROM sprint04_batches GROUP BY source_id,status ORDER BY source_id,status')
@@ -89,10 +93,10 @@ class ExecutiveStore(WatchStore):
                 for r in reversed(rows)]))
         world=list(latest_world.values())
         return dict(generated_at=now(),notice=NOTICE,operational_price_comparison_enabled=False,
-          ingestion=dict(data_class=PUBLIC,batches=sum(statuses.values()),statuses=statuses,by_source_status=source_counts,notice='Batch and source-row counts include historical staged/rejected/failed states; not verified medicine counts.'),
-          catalogue=dict(data_class=PUBLIC,active_snapshots=snap['n'],rows_across_snapshots=snap['rows'],latest=self._catalogue(c,latest['id']) if latest else None,notice='Source rows across active snapshots can repeat; latest indexed snapshot quality is separately shown.'),
-          reconciliation=dict(data_class=PUBLIC,active_runs=rec['n'],latest=self._reconcile(c,recent['id']) if recent else None,notice='Exact candidate or research link confirmation is not canonical identity verification.'),
-          trade=dict(data_class=PUBLIC,count=len(trades),world_count=sum(t['scope']=='world' for t in trades),non_world_count=sum(t['scope']=='non_world' for t in trades),latest_world=world,annual_world_series=annual_world_series,series_truncated=(len(ordered_keys)>24 or any(len(v)>12 for v in series_groups.values())),notice=TRADE_NOTICE),
+          ingestion=dict(data_class=self.source_class,batches=sum(statuses.values()),statuses=statuses,by_source_status=source_counts,notice='Batch and source-row counts include historical staged/rejected/failed states; not verified medicine counts.'),
+          catalogue=dict(data_class=self.source_class,active_snapshots=snap['n'],rows_across_snapshots=snap['rows'],latest=self._catalogue(c,latest['id']) if latest else None,notice='Source rows across active snapshots can repeat; latest indexed snapshot quality is separately shown.'),
+          reconciliation=dict(data_class=self.source_class,active_runs=rec['n'],latest=self._reconcile(c,recent['id']) if recent else None,notice='Exact candidate or research link confirmation is not canonical identity verification.'),
+          trade=dict(data_class=self.source_class,count=len(trades),world_count=sum(t['scope']=='world' for t in trades),non_world_count=sum(t['scope']=='non_world' for t in trades),latest_world=world,annual_world_series=annual_world_series,series_truncated=(len(ordered_keys)>24 or any(len(v)>12 for v in series_groups.values())),notice=self.trade_notice),
           guard=dict(data_class=SYNTHETIC,count=sum(guard['outcome'].values()),groups=guard,notice=GUARD_NOTICE),
           scenarios=dict(data_class=SYNTHETIC,count=sum(bands.values()),bands=bands,notice=SCENARIO_NOTICE))
     def overview(self):
@@ -112,19 +116,19 @@ class ExecutiveStore(WatchStore):
         rows=[]
         def add(section,metrics,klass,src=None):
             for f,v in metrics.items():rows.append(self._metric(section,f,v,klass,src))
-        add('ingestion',{'batches':o['ingestion']['batches'],**o['ingestion']['statuses']},PUBLIC)
+        add('ingestion',{'batches':o['ingestion']['batches'],**o['ingestion']['statuses']},self.source_class)
         for ing in o['ingestion']['by_source_status']:
-            rows.append(self._metric('ingestion','source_batch_count',ing['batches'],PUBLIC,source_id=ing['source_id'],status=ing['status'],source_row_count=ing['row_count']))
+            rows.append(self._metric('ingestion','source_batch_count',ing['batches'],self.source_class,source_id=ing['source_id'],status=ing['status'],source_row_count=ing['row_count']))
         ca=o['catalogue'];re=o['reconciliation'];tr=o['trade'];g=o['guard'];s=o['scenarios']
-        add('catalogue',{'active_snapshots':ca['active_snapshots'],'rows_across_snapshots':ca['rows_across_snapshots']},PUBLIC)
-        if ca['latest']:add('latest_catalogue',ca['latest']['counts'],PUBLIC,[ca['latest']['source']])
-        add('reconciliation',{'active_runs':re['active_runs']},PUBLIC)
+        add('catalogue',{'active_snapshots':ca['active_snapshots'],'rows_across_snapshots':ca['rows_across_snapshots']},self.source_class)
+        if ca['latest']:add('latest_catalogue',ca['latest']['counts'],self.source_class,[ca['latest']['source']])
+        add('reconciliation',{'active_runs':re['active_runs']},self.source_class)
         if re['latest']:
-            for k,v in re['latest']['groups'].items():add('latest_reconciliation_'+k,v,PUBLIC,re['latest']['sources'])
-        add('trade',{'reviewed_rows':tr['count'],'world_rows':tr['world_count'],'non_world_rows':tr['non_world_count']},PUBLIC)
+            for k,v in re['latest']['groups'].items():add('latest_reconciliation_'+k,v,self.source_class,re['latest']['sources'])
+        add('trade',{'reviewed_rows':tr['count'],'world_rows':tr['world_count'],'non_world_rows':tr['non_world_count']},self.source_class)
         for t in tr['latest_world']:
             for k in ('value_usd','weight_kg'):
-                rows.append(self._metric('latest_world_trade',k,t[k],PUBLIC,[self._trade_source(t)],period=t['period'],flow=t['flowCode'],classification=t['classificationCode'],partner_code=t['partnerCode'],unit='USD' if k=='value_usd' else 'kg',isReported=t['isReported'],isAggregate=t['isAggregate'],isNetWgtEstimated=t['isNetWgtEstimated']))
+                rows.append(self._metric('latest_world_trade',k,t[k],self.source_class,[self._trade_source(t)],period=t['period'],flow=t['flowCode'],classification=t['classificationCode'],partner_code=t['partnerCode'],unit='USD' if k=='value_usd' else 'kg',isReported=t['isReported'],isAggregate=t['isAggregate'],isNetWgtEstimated=t['isNetWgtEstimated']))
         add('synthetic_guard',{'observations':g['count'],**g['groups']['outcome']},SYNTHETIC)
         add('synthetic_guard_review',g['groups']['review_status'],SYNTHETIC)
         add('synthetic_scenarios',{'scenarios':s['count'],**s['bands']},SYNTHETIC)
@@ -137,7 +141,7 @@ class ExecutiveStore(WatchStore):
         if len(rows)>MAX_REPORT_ROWS:raise Conflict('Report exceeds 5,000 rows; narrow report scope')
         return rows
     def _build(self,c,kind,scope):
-        sources=[];deps={};rows=[];extra={};klass=PUBLIC
+        sources=[];deps={};rows=[];extra={};klass=self.source_class
         method='Source rows and review statuses; counts are not verified entities.'
         limits=[NOTICE]
         def depend(src):
@@ -152,17 +156,17 @@ class ExecutiveStore(WatchStore):
             for t in o['trade']['latest_world']:depend(self._source(c,t['batch_id']))
         elif kind=='catalogue':
             d=self._catalogue(c,scope['batch_id']);depend(d['source']);extra={'catalogue':d}
-            rows=[self._metric('catalogue',k,v,PUBLIC,[d['source']]) for k,v in d['counts'].items()]
-            rows += [self._metric('review_status',k,v,PUBLIC,[d['source']]) for k,v in d['review_status'].items()]
-            rows += [self._metric('reference_currency',k or 'unknown',v,PUBLIC,[d['source']]) for k,v in d['reference_currencies'].items()]
-            rows.append(self._metric('audit','review_event_count',d['review_events'],PUBLIC,[d['source']]))
+            rows=[self._metric('catalogue',k,v,self.source_class,[d['source']]) for k,v in d['counts'].items()]
+            rows += [self._metric('review_status',k,v,self.source_class,[d['source']]) for k,v in d['review_status'].items()]
+            rows += [self._metric('reference_currency',k or 'unknown',v,self.source_class,[d['source']]) for k,v in d['reference_currencies'].items()]
+            rows.append(self._metric('audit','review_event_count',d['review_events'],self.source_class,[d['source']]))
             method='Single active MPA snapshot quality summary. Currency labels counted, not added. No bulk medicine/price export.'
         elif kind=='reconciliation':
             d=self._reconcile(c,scope['run_id']);extra={'reconciliation':d}
             for s in d['sources']:depend(s)
             for k,group in d['groups'].items():
-                rows += [self._metric(k,label,value,PUBLIC,d['sources'],rule_version=d['run']['rule_version']) for label,value in group.items()]
-            rows.append(self._metric('audit','review_event_count',d['review_events'],PUBLIC,d['sources'],rule_version=d['run']['rule_version']))
+                rows += [self._metric(k,label,value,self.source_class,d['sources'],rule_version=d['run']['rule_version']) for label,value in group.items()]
+            rows.append(self._metric('audit','review_event_count',d['review_events'],self.source_class,d['sources'],rule_version=d['run']['rule_version']))
             method='Single active source comparison run, counts by status and review decisions. No verified identity.'
         elif kind=='trade':
             match=[t for t in self._trade_rows(c) if t['period']==str(scope['period']) and t['classificationCode']==scope['classification'] and t['flowCode']==scope['flow'] and t['scope']==scope['scope'] and ('partner_code' not in scope or t['partnerCode']==scope['partner_code'])]
@@ -172,7 +176,7 @@ class ExecutiveStore(WatchStore):
                 if t['batch_id'] not in deps:depend(self._source(c,t['batch_id']))
                 rows.append(dict(t,source_evidence=[self._trade_source(t)]))
             method='Individual annual HS 3004 reviewed source records in one classification/flow/year/partner scope. No sum, conversion or extrapolation.'
-            limits.append(TRADE_NOTICE)
+            limits.append(self.trade_notice)
         elif kind=='guard':
             klass=SYNTHETIC;cond=' WHERE outcome=?' if scope.get('outcome') else '';args=[scope['outcome']] if cond else []
             found=self._bounded(c,'SELECT * FROM sprint07_guard_observations'+cond+' ORDER BY created_at,id',args)
@@ -226,6 +230,9 @@ class ExecutiveStore(WatchStore):
                 if sha!=old['request_sha256']:raise Conflict('Report request key used for different scope')
                 return dict(self._report(c,old['id']),duplicate=True)
             payload,deps=self._build(c,kind,scope)
+            if self.demo:
+                payload['limitations'].insert(0,'DEMO ONLY. All records, including trade and registry examples, are invented.')
+                payload['data_class']=SYNTHETIC
             encoded=canonical_json(payload)
             if len(encoded.encode('utf-8'))>MAX_REPORT_BYTES:raise Conflict('Report exceeds 8 MiB; narrow scope')
             rid=uid()

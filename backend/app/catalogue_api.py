@@ -9,7 +9,7 @@ from .security import without_notes
 router=APIRouter(prefix='/api/v1/catalogue',tags=['Research catalogue'])
 
 def get_catalogue(store=Depends(get_store)):
-    return CatalogueStore(store.url)
+    return CatalogueStore(store.url,demo=store.demo)
 
 class RowDecision(BaseModel):
     decision: Literal['follow_up','research_reviewed']
@@ -22,7 +22,7 @@ def snapshots(limit:int=Query(50,ge=1,le=200),offset:int=Query(0,ge=0),role=Depe
 
 @router.post('/snapshots/{bid}/index')
 def index(bid:str,role=Depends(principal),store=Depends(get_catalogue)):
-    require(role,('DataAdmin',))
+    require(role,('DataAdmin','Demo'))
     return apply(store.index,bid,role)
 
 @router.get('/snapshots/{bid}/records')
@@ -48,5 +48,5 @@ def history(bid:str,ordinal:int,limit:int=Query(50,ge=1,le=200),offset:int=Query
 
 @router.post('/snapshots/{bid}/records/{ordinal}/review')
 def review(bid:str,ordinal:int,decision:RowDecision,role=Depends(principal),store=Depends(get_catalogue)):
-    require(role,('Reviewer',))
+    require(role,('Reviewer','Demo'))
     return apply(store.review,bid,ordinal,role,decision.decision,decision.note,decision.acknowledge)

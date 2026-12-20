@@ -20,22 +20,22 @@ function Counter({value,format}:{value:number|null;format:(n:number)=>string}){
 function Kpi({title,value,sub,icon:Icon,tone,action,format=integer}:{title:string;value:number|null;sub:string;icon:typeof Pill;tone:string;action:()=>void;format?:(n:number)=>string}){
  const {t}=useLocale();return <button type="button" className={'intel-kpi '+tone} data-reveal onClick={action}><div className="intel-kpi-top"><div className="intel-kpi-icon"><Icon size={19}/></div><ArrowUpRight size={16}/></div><span className="intel-kpi-title">{t(title)}</span><strong><Counter value={value} format={format}/></strong><small>{t(sub)}</small></button>
 }
-export default function DashboardVisuals({overview,navigate}:{overview:Overview|null;navigate:(p:Page)=>void}){
- const {t}=useLocale();const demo=!overview;const d=overview||DEMO;
+export default function DashboardVisuals({overview,navigate}:{overview:Overview|null;navigate:(p:Page,watchView?:'Inventory'|'Trade')=>void}){
+ const {t}=useLocale();const demo=!overview||overview.role==='Demo';const d=overview||DEMO;
  const series:Series[]=d.trade.annual_world_series||d.trade.latest_world.map((p:any)=>({classification:p.classificationCode,flow:p.flowCode,points:[p]}));
  const firstImport=series.find(s=>s.flow==='M');const latest=firstImport?.points.slice(-1)[0];
  const importValue=latest?Number(latest.value_usd):null;
- return <div className="intel-visuals" data-testid={demo?'demo-dashboard':'workspace-dashboard'}>
+ return <div className="intel-visuals" data-testid={!overview?'demo-dashboard':'workspace-dashboard'}>
   {!demo&&<div className="intel-mode" data-reveal><div><span className="mode-dot"/><strong>{t('Authorized workspace snapshot')}</strong><span>{t('Source records remain independently unverified; synthetic scenarios are separate.')}</span></div><small>{new Date(d.generated_at).toLocaleString()}</small></div>}
-  <DecisionPanel data={d} demo={demo} navigate={navigate}/>
+  <DecisionPanel data={d} demo={!overview} navigate={p=>navigate(p,p==='PharmaWatch'?'Trade':undefined)}/>
   <div className="intel-kpi-grid">
    <Kpi title="Catalogue source rows" value={d.catalogue.latest?.counts.rows??null} sub={demo?'Illustrative source rows':'Latest eligible source snapshot'} icon={Pill} tone="teal" action={()=>navigate('Medicine Catalogue')}/>
-   <Kpi title="Annual medicine imports" value={importValue} sub={latest?latest.period+' · '+firstImport?.classification+' · '+t(demo?'Invented':'World · unverified'):'No reviewed World aggregate.'} icon={Globe2} tone="blue" format={money} action={()=>navigate('PharmaWatch')}/>
+   <Kpi title="Annual medicine imports" value={importValue} sub={latest?latest.period+' · '+firstImport?.classification+' · '+t(demo?'Invented':'World · unverified'):'No reviewed World aggregate.'} icon={Globe2} tone="blue" format={money} action={()=>navigate('PharmaWatch','Trade')}/>
    <Kpi title="Source batches" value={d.ingestion.batches} sub={demo?'Illustrative ingestion activity':'All historical statuses'} icon={Database} tone="violet" action={()=>navigate('Import Center')}/>
    <Kpi title="Synthetic scenarios" value={d.scenarios.count} sub="Not actual stock or shortages" icon={Activity} tone="amber" action={()=>navigate('PharmaWatch')}/>
   </div>
   <div className="intel-grid main-viz-grid">
-   <ChartCard anchor="trade-evidence" title="Pharmaceutical trade" sub={demo?'Illustrative annual values — invented':'Reviewed World aggregates · exact classification and flow'} action={()=>navigate('PharmaWatch')}><TradeChart key={d.generated_at} series={series} demo={demo}/></ChartCard>
+   <ChartCard anchor="trade-evidence" title="Pharmaceutical trade" sub={demo?'Illustrative annual values — invented':'Reviewed World aggregates · exact classification and flow'} action={()=>navigate('PharmaWatch','Trade')}><TradeChart key={d.generated_at} series={series} demo={demo}/></ChartCard>
    <ChartCard title="Regional evidence coverage" sub="Geography only · no regional reporting evidence"><RegionMap demo={demo}/></ChartCard>
   </div>
   <div className="intel-grid three-viz-grid">

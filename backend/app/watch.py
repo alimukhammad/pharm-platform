@@ -3,13 +3,15 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
 from .guard_demo import digest
 
 TRADE_NOTICE='User-supplied UN Comtrade response, reviewed for aggregate analysis only. Source is not independently verified. HS 3004 trade is not medicine-level inventory, demand or a shortage finding. World and non-World rows are never summed.'
+DEMO_TRADE_NOTICE='Invented annual trade values for practice. These figures do not represent actual imports or medicine availability.'
 SCENARIO_NOTICE='Synthetic constant-demand scenario only. Not a stock observation, medicine-level inventory feed, real shortage prediction or procurement recommendation.'
 TRADE_RULE='trade-annual-exact-dimensions-v1'
 SCENARIO_RULE='watch-synthetic-cover-v2'
 SCENARIO_FIXTURE='watch-synthetic-fixtures-v1'
 SCOPE={'typeCode':'C','freqCode':'A','reporterCode':860,'reporterISO':'UZB','partner2Code':0,'cmdCode':'3004','customsCode':'C00','motCode':'0','mosCode':'0','isAggregate':True,'currency':'USD','weight_unit':'kg','level':'aggregate_trade','data_class':'user_supplied_public_source_unverified'}
-def scope_ok(r):
-    return all(type(r.get(k)) is type(v) and r.get(k)==v for k,v in SCOPE.items()) and r.get('flowCode') in ('M','X') and isinstance(r.get('classificationCode'),str) and bool(r['classificationCode'].strip()) and type(r.get('partnerCode')) is int and r['partnerCode']>=0 and isinstance(r.get('period'),str) and len(r['period'])==4 and r['period'].isascii() and r['period'].isdigit()
+def scope_ok(r, *, demo=False):
+    expected=dict(SCOPE,data_class="synthetic") if demo else SCOPE
+    return all(type(r.get(k)) is type(v) and r.get(k)==v for k,v in expected.items()) and r.get('flowCode') in ('M','X') and isinstance(r.get('classificationCode'),str) and bool(r['classificationCode'].strip()) and type(r.get('partnerCode')) is int and r['partnerCode']>=0 and isinstance(r.get('period'),str) and len(r['period'])==4 and r['period'].isascii() and r['period'].isdigit()
 def decimals(v):
     try:
         n=Decimal(str(v))
@@ -20,15 +22,15 @@ def show(n,places='0.01'):
     with localcontext() as c:
         c.prec=48
         return str(n.quantize(Decimal(places),rounding=ROUND_HALF_UP))
-def compare_trade(rows,classification,flow,partner,year_from,year_to):
+def compare_trade(rows,classification,flow,partner,year_from,year_to,*,demo=False):
     """Never add World and non-World records or combine revisions/classifications."""
-    result=dict(data_class='user_supplied_public_source_unverified',rule_version=TRADE_RULE,
+    result=dict(data_class='synthetic' if demo else SCOPE['data_class'],rule_version=TRADE_RULE,
         classification_code=classification,flow=flow,partner_code=partner,year_from=year_from,year_to=year_to,
-        status='blocked',reason='',from_record=None,to_record=None,metrics={},notice=TRADE_NOTICE,
+        status='blocked',reason='',from_record=None,to_record=None,metrics={},notice=DEMO_TRADE_NOTICE if demo else TRADE_NOTICE,
         limitations=['No totals or partner shares derived from potentially overlapping partner groups.','Period change is not annualized; reporting and estimate flags remain source metadata.'])
     if year_from>=year_to:
         result['reason']='Year from must precede year to';return result
-    eligible=[r for r in rows if scope_ok(r) and r['classificationCode']==classification and r['flowCode']==flow and r['partnerCode']==partner]
+    eligible=[r for r in rows if scope_ok(r,demo=demo) and r['classificationCode']==classification and r['flowCode']==flow and r['partnerCode']==partner]
     a=[r for r in eligible if r['period']==str(year_from)]
     b=[r for r in eligible if r['period']==str(year_to)]
     result['candidate_counts']={'from':len(a),'to':len(b)}

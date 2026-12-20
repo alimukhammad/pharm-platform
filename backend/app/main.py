@@ -88,3 +88,6 @@ from .executive_api import router as executive_router
 app.include_router(executive_router)
 
 app.include_router(operations_router)
+
+from .demo_sessions import router as demo_router
+app.include_router(demo_router)

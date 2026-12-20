@@ -206,10 +206,11 @@ def state_row(m):
     out['data_class']='user_supplied_public_source_unverified'
     return out,issues,None
 
-def comtrade_rows(content):
+def comtrade_rows(content, *, demo=False):
     doc=json.loads(content,parse_float=Decimal,parse_constant=lambda c: (_ for _ in ()).throw(ValueError('Nonfinite JSON value')))
     if not isinstance(doc,dict) or doc.get('error') not in ('',None) or not isinstance(doc.get('data'),list) or type(doc.get('count')) is not int or doc['count']!=len(doc['data']):
         raise ValueError('Expected successful Comtrade response with matching count')
+    if doc.get('demo_only') and not demo: raise ValueError('Demo example is not a source artifact')
     if doc.get('test_only') and os.getenv('APP_MODE')!='test': raise ValueError('Test fixture is not a source artifact')
     if not doc['data']: raise ValueError('Response has no records')
     for i,r in enumerate(doc['data'],1):
@@ -233,12 +234,12 @@ def comtrade_rows(content):
         key=dump([out[k] for k in ('typeCode','freqCode','period','reporterCode','flowCode','partnerCode','partner2Code','classificationCode','cmdCode','customsCode','mosCode','motCode')])
         yield f'data[{i-1}]',r,out,problems,key
 
-def parse(source,filename,content):
+def parse(source,filename,content, *, demo=False):
     if source not in SOURCES: raise ValueError('Unsupported source')
     budget=InputBudget()
     if source=='un-comtrade':
         if Path(filename).suffix.lower()!='.json': raise ValueError('Expected Comtrade JSON')
-        iterator=comtrade_rows(content)
+        iterator=comtrade_rows(content, demo=demo)
         kind='aggregate_trade_observation'
     else:
         if source=='state-register' and Path(filename).suffix.lower()=='.zip':
@@ -260,6 +261,7 @@ def parse(source,filename,content):
     keys={}
     for loc,raw,norm,issues,key in iterator:
         if len(records)>=MAX_ROWS: raise ValueError('Record limit exceeded')
+        if demo: norm['data_class']='synthetic'
         record=dict(locator=loc,kind=kind,raw=raw,normalized=norm,issues=issues,natural_key=key)
         if key is not None:
             if key in keys:

@@ -8,7 +8,7 @@ from .executive import export_csv
 from .guard_demo import canonical_json
 router=APIRouter(prefix='/api/v1/executive',tags=['Executive dashboard and reports'])
 Kind=Literal['overview','catalogue','reconciliation','guard','trade','scenario']
-def get_executive(store=Depends(get_store)):return ExecutiveStore(store.url)
+def get_executive(store=Depends(get_store)):return ExecutiveStore(store.url,demo=store.demo)
 class ReportRequest(BaseModel):
     model_config=ConfigDict(extra='forbid')
     request_id:UUID

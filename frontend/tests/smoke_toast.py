@@ -22,8 +22,11 @@ with sync_playwright() as pw:
         expect(page.locator('.demo-banner,.intel-mode')).to_have_count(0)
         assert toast.evaluate("""el=>{
             const rect=el.getBoundingClientRect();
-            return getComputedStyle(el).position==='fixed' && rect.top<=20 &&
-                   innerWidth-rect.right<=20 && rect.right<=innerWidth && el.scrollWidth<=el.clientWidth
+            const bar=document.querySelector('.topbar').getBoundingClientRect();
+            const actions=document.querySelector('.top-actions').getBoundingClientRect();
+            const placed=innerWidth<=760 ? rect.top>=bar.bottom && rect.top<=72 && innerWidth-rect.right<=20
+                : rect.top>=bar.top && rect.bottom<=bar.bottom && rect.right<=actions.left;
+            return placed && rect.right<=innerWidth && el.scrollWidth<=el.clientWidth
         }""")
         hero=page.locator('.intel-hero')
         top=hero.bounding_box()['y']

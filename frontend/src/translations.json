@@ -1578,5 +1578,157 @@
   "Stock scenarios are simulated. National trade totals cannot confirm local shortages.": {
     "uz": "Zaxira ssenariylari sun’iy. Mamlakat bo‘yicha savdo ko‘rsatkichlari mahalliy tanqislikni tasdiqlamaydi.",
     "ru": "Сценарии запасов смоделированы. Общие данные о торговле по стране не подтверждают местный дефицит."
+  },
+  "Private sign-in": {
+    "uz": "Shaxsiy kirish",
+    "ru": "Вход для сотрудников"
+  },
+  "Try Full Demo": {
+    "uz": "To‘liq demoni sinash",
+    "ru": "Попробовать полную демоверсию"
+  },
+  "Starting demo…": {
+    "uz": "Demo ishga tushmoqda…",
+    "ru": "Запуск демоверсии…"
+  },
+  "Full demo": {
+    "uz": "To‘liq demo",
+    "ru": "Полная демоверсия"
+  },
+  "Private workspace": {
+    "uz": "Shaxsiy ish maydoni",
+    "ru": "Личное пространство"
+  },
+  "Synthetic data": {
+    "uz": "Sun’iy ma’lumotlar",
+    "ru": "Учебные данные"
+  },
+  "Exit demo": {
+    "uz": "Demodan chiqish",
+    "ru": "Выйти из демо"
+  },
+  "Full demo · Synthetic data only. Changes reset on exit, refresh or after 30 minutes.": {
+    "uz": "To‘liq demo · Faqat sun’iy ma’lumotlar. Chiqishda, sahifani yangilaganda yoki 30 daqiqadan so‘ng o‘zgarishlar o‘chadi.",
+    "ru": "Демо · Все данные вымышлены. Изменения сбросятся при выходе, обновлении страницы или через 30 минут."
+  },
+  "Explore with sample data. No sign-in required.": {
+    "uz": "Namunaviy ma’lumotlar bilan tanishing. Kirish talab qilinmaydi.",
+    "ru": "Изучите примеры без входа в систему."
+  },
+  "Where would you like to start?": {
+    "uz": "Nimadan boshlaymiz?",
+    "ru": "С чего начнём?"
+  },
+  "Review a price in PharmaGuard or simulate a delivery delay in PharmaWatch.": {
+    "uz": "PharmaGuard’da narxni tekshiring yoki PharmaWatch’da yetkazib berish kechikishini modellashtiring.",
+    "ru": "Проверьте цену в PharmaGuard или смоделируйте задержку поставки в PharmaWatch."
+  },
+  "Try sample import": {
+    "uz": "Namunani import qilish",
+    "ru": "Пробный импорт"
+  },
+  "Stage sample file": {
+    "uz": "Namuna faylini tayyorlash",
+    "ru": "Подготовить пример файла"
+  },
+  "Stage an invented trade file, validate it, then review and approve the batch. Personal uploads are disabled.": {
+    "uz": "Namunaviy savdo faylini tayyorlang, tekshiring va tasdiqlang. Shaxsiy fayllarni yuklash o‘chirilgan.",
+    "ru": "Подготовьте и проверьте учебный файл, затем одобрите пакет. Загрузка своих файлов отключена."
+  },
+  "Could not stage sample.": {
+    "uz": "Namunani tayyorlab bo‘lmadi.",
+    "ru": "Не удалось подготовить пример."
+  },
+  "Only your temporary workspace is shown.": {
+    "uz": "Faqat vaqtinchalik ish maydoningiz ko‘rsatilgan.",
+    "ru": "Показано только ваше временное пространство."
+  },
+  "Session seconds": {
+    "uz": "Seans davomiyligi (soniya)",
+    "ru": "Длительность сеанса в секундах"
+  },
+  "All demos are in use. Please try again later.": {
+    "uz": "Barcha demolar band. Keyinroq qayta urinib ko‘ring.",
+    "ru": "Все демоверсии заняты. Попробуйте позже."
+  },
+  "Could not start the demo. Check your connection and try again.": {
+    "uz": "Demo ishga tushmadi. Ulanishni tekshirib, qayta urinib ko‘ring.",
+    "ru": "Не удалось запустить демо. Проверьте подключение и повторите попытку."
+  },
+  "Your demo has ended. Start again for a fresh workspace.": {
+    "uz": "Demo tugadi. Yangi ish maydoni uchun qayta boshlang.",
+    "ru": "Демосеанс завершён. Запустите новый сеанс."
+  },
+  "Inventory": {
+    "uz": "Zaxiralar",
+    "ru": "Запасы"
+  },
+  "Trade": {
+    "uz": "Savdo",
+    "ru": "Торговля"
+  },
+  "Map": {
+    "uz": "Xarita",
+    "ru": "Карта"
+  },
+  "Menu": {
+    "uz": "Menyu",
+    "ru": "Меню"
+  },
+  "Cancel": {
+    "uz": "Bekor qilish",
+    "ru": "Отмена"
+  },
+  "High-risk scenarios by region": {
+    "uz": "Hududlar bo‘yicha yuqori xavfli ssenariylar",
+    "ru": "Сценарии высокого риска по регионам"
+  },
+  "Explore the demo": {
+    "uz": "Demoni o‘rganing",
+    "ru": "Знакомство с демоверсией"
+  },
+  "Review price differences and inspect the evidence for each case.": {
+    "uz": "Narxlardagi farqlarni va har bir holat dalillarini tekshiring.",
+    "ru": "Проверьте разницу в ценах и основания для рассмотрения каждого случая."
+  },
+  "Explore simulated inventory and compare annual trade records.": {
+    "uz": "Zaxira ssenariylarini o‘rganing va yillik savdo ma’lumotlarini solishtiring.",
+    "ru": "Изучите учебные сценарии запасов и сравните годовые данные о торговле."
+  },
+  "All outcomes": {
+    "uz": "Barcha natijalar",
+    "ru": "Все результаты"
+  },
+  "All review statuses": {
+    "uz": "Barcha holatlar",
+    "ru": "Все статусы"
+  },
+  "All bands": {
+    "uz": "Barcha darajalar",
+    "ru": "Все уровни"
+  },
+  "All years": {
+    "uz": "Barcha yillar",
+    "ru": "Все годы"
+  },
+  "All classifications": {
+    "uz": "Barcha tasniflar",
+    "ru": "Все классификации"
+  },
+  "Both flows": {
+    "uz": "Import va eksport",
+    "ru": "Импорт и экспорт"
+  },
+  "All in scope": {
+    "uz": "Barchasi",
+    "ru": "Все в выборке"
+  },
+  "Observations": {
+    "uz": "Kuzatuvlar",
+    "ru": "Наблюдения"
+  },
+  "Scenarios": {
+    "uz": "Ssenariylar",
+    "ru": "Сценарии"
   }
 }

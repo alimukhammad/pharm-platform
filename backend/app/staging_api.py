@@ -3,7 +3,7 @@ import hmac
 import os
 from datetime import date
 from typing import Literal
-from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, UploadFile, Request
 from pydantic import BaseModel, Field
 from .staging_adapters import SOURCES
 from .staging_store import Store, Conflict, Missing
@@ -12,12 +12,15 @@ from .schema_manager import SchemaError
 
 router=APIRouter(prefix='/api/v1/ingestion',tags=['Persistent ingestion'])
 
-def principal(authorization: str=Header(default='')):
+def principal(request: Request, authorization: str=Header(default='')):
+    if hasattr(request.state,'demo'): return 'Demo'
     role=authenticate(authorization)
     if not role:raise HTTPException(401,'Configure a unique role token and provide it using Bearer authorization',headers={'WWW-Authenticate':'Bearer'})
     return role
 
-def get_store():
+def get_store(request: Request):
+    if hasattr(request.state,'demo'):
+        return Store(request.state.demo.url,demo=True)
     url=os.getenv('DATABASE_URL','')
     try: return Store(url)
     except ValueError as e: raise HTTPException(503,str(e))
@@ -56,17 +59,17 @@ def detail(bid: str,role=Depends(principal),store=Depends(get_store)):
 
 @router.get('/batches/{bid}/records')
 def records(bid: str,limit:int=Query(50,ge=1,le=200),offset:int=Query(0,ge=0),issues_only:bool=False,role=Depends(principal),store=Depends(get_store)):
-    require(role,('DataAdmin','Reviewer'))
+    require(role,('DataAdmin','Reviewer','Demo'))
     return apply(store.records,bid,limit,offset,issues_only)
 
 @router.get('/batches/{bid}/issues')
 def issues(bid: str,limit:int=Query(50,ge=1,le=200),offset:int=Query(0,ge=0),role=Depends(principal),store=Depends(get_store)):
-    require(role,('DataAdmin','Reviewer'))
+    require(role,('DataAdmin','Reviewer','Demo'))
     return apply(store.records,bid,limit,offset,True)
 
 @router.post('/batches/{bid}/{action}')
 def transition(bid: str,action: Literal['validate','approve','reject','promote'],decision: Decision,role=Depends(principal),store=Depends(get_store)):
-    require(role,('DataAdmin',) if action=='validate' else ('Reviewer',))
+    require(role,('DataAdmin','Demo') if action=='validate' else ('Reviewer','Demo'))
     if action=='reject' and len(decision.note.strip())<3: raise HTTPException(422,'Rejection reason required')
     return apply(store.transition,bid,action,role,decision.note,decision.acknowledge)
 

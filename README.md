@@ -27,6 +27,27 @@ python3 scripts/check-health.py
   options remain in English. Locale preference is stored locally, role token
   stays in memory only.
 
+### Try the full demo
+
+Choose **Try Full Demo** on the overview to explore all nine pages without
+entering a role token. Each visit starts with a fresh copy of 65 invented
+price observations, 48 inventory scenarios, 10 catalogue rows, a research
+comparison and 20 annual trade records across five years. Try reviewing a price, saving a scenario,
+staging the supplied example in Import Center or downloading a report.
+Use invented notes only. Personal file uploads are disabled in the demo.
+
+**Exit demo** returns to the overview and private sign-in. Refreshing the
+page also starts over. Each session expires after 30 minutes even if the
+browser disconnects. Downloaded reports stay on the visitor's device.
+
+The API keeps a random session key in memory and an isolated SQLite file in
+temporary storage for each visitor. The browser holds the key in memory only.
+The current single-worker implementation allows 24 concurrent visits and
+discards sessions on API restart. It requires the running API. The standalone
+HTML preview remains overview-only.
+
+### Private workspace
+
 Open your generated private `.env` **locally** to obtain a role token. Never
 commit, paste, screenshot or share the credentials. DataAdmin imports and
 indexes authorized data; Reviewer approves and reviews; Analyst creates

@@ -14,7 +14,7 @@ Outcome=Literal['review_candidate','no_exceedance','blocked']
 Status=Literal['not_applicable','needs_verification','assigned','dismissed','resolved']
 ReviewStatus=Literal['needs_verification','assigned','dismissed','resolved']
 
-def get_guard(store=Depends(get_store)): return GuardStore(store.url)
+def get_guard(store=Depends(get_store)): return GuardStore(store.url,demo=store.demo)
 
 class Observation(BaseModel):
     model_config=ConfigDict(extra='forbid')
@@ -59,7 +59,7 @@ def seed(role=Depends(principal),store=Depends(get_guard)):
     return apply(store.seed,role)
 @router.post('/observations')
 def create(body:Observation,role=Depends(principal),store=Depends(get_guard)):
-    require(role,('DataAdmin','Analyst'))
+    require(role,('DataAdmin','Analyst','Demo'))
     obs=body.model_dump(mode='json',exclude={'request_id'})
     return apply(store.create,str(body.request_id),obs,role)
 @router.get('/observations')
@@ -71,5 +71,5 @@ def detail(oid:str,role=Depends(principal),store=Depends(get_guard)):
     return without_notes(data,'events') if role in ('ExecutiveViewer','Analyst') else data
 @router.post('/observations/{oid}/review')
 def review(oid:str,body:Review,role=Depends(principal),store=Depends(get_guard)):
-    require(role,('Reviewer',))
+    require(role,('Reviewer','Demo'))
     return apply(store.review,oid,role,body.status,body.expected_status,body.note,body.acknowledge)

@@ -13,4 +13,5 @@ import '@fontsource/manrope/800.css';
 import './styles.css';
 import './dashboard/dashboard.css';
 import './controls.css';
+import './workspace.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><LocaleProvider><App /></LocaleProvider></React.StrictMode>);

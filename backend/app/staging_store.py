@@ -11,6 +11,7 @@ from .staging_adapters import SOURCES, dump, issue, parse
 
 from .schema_manager import migrate, status as schema_status
 from .security import safe_filename
+DEMO_STORAGE_BYTES=1536*1024
 META='id,source_id,source_url,filename,sha256,uploaded_at,source_date,actor,status,total,errors,warnings'
 
 class Conflict(Exception): pass
@@ -20,9 +21,12 @@ def now(): return datetime.now(timezone.utc).isoformat()
 def uid(): return str(uuid.uuid4())
 
 class Store:
-    def __init__(self,url):
+    def __init__(self,url,*,demo=False):
+        self.demo=demo
         self.url=url
         self.sqlite=url.startswith('sqlite:///')
+        if self.demo and not self.sqlite:
+            raise ValueError('Demo sessions require temporary SQLite storage')
         if not self.sqlite and not url.startswith(('postgresql://','postgresql+psycopg://')):
             raise ValueError('Configure PostgreSQL DATABASE_URL or explicit local SQLite URL')
     def query(self,c,sql,args=()):
@@ -37,7 +41,16 @@ class Store:
             import psycopg
             from psycopg.rows import dict_row
             c=psycopg.connect(self.url.replace('postgresql+psycopg://','postgresql://'),row_factory=dict_row,connect_timeout=5)
-        try: yield c
+        try:
+            if self.demo:
+                # Enforce the limit during writes, even for concurrent report requests.
+                page_size=c.execute('PRAGMA page_size').fetchone()[0]
+                c.execute(f'PRAGMA max_page_count={DEMO_STORAGE_BYTES // page_size}')
+            yield c
+        except sqlite3.OperationalError as exc:
+            if self.demo and getattr(exc,'sqlite_errorcode',None)==sqlite3.SQLITE_FULL:
+                raise Conflict('Demo storage full. Exit and start a new demo.') from exc
+            raise
         finally: c.close()
     def migrate(self):
         with self.connection() as c:return migrate(c,self.sqlite)
@@ -71,7 +84,7 @@ class Store:
             existing=self.query(c,'SELECT id FROM sprint04_batches WHERE source_id=? AND sha256=?',(source,sha)).fetchone()
             if existing: return {**self.batch(c,existing['id']),'duplicate':True}
         try:
-            rows=parse(source,filename,content)
+            rows=parse(source,filename,content, demo=self.demo)
             status='staged'
         except Exception as e:
             # Preserve failed uploads, without leaking parser internals or raw cell contents.

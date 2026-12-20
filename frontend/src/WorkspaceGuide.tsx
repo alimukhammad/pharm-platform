@@ -1,4 +1,4 @@
-import {useEffect, useId, useRef} from 'react';
+import {createContext, useContext, useEffect, useId, useRef} from 'react';
 import {createPortal} from 'react-dom';
 import {Activity, CircleHelp, ShieldCheck, X} from 'lucide-react';
 import {useLocale} from './i18n';
@@ -20,7 +20,10 @@ const guides = {
   }
 };
 
-export default function WorkspaceGuide({name}: {name: keyof typeof guides}) {
+export const GuideTarget = createContext<HTMLDivElement|null>(null);
+
+export default function WorkspaceGuide({name,ready}: {name: keyof typeof guides;ready:boolean}) {
+  const target = useContext(GuideTarget);
   const {t} = useLocale();
   const guide = guides[name];
   const Icon = guide.icon;
@@ -28,18 +31,21 @@ export default function WorkspaceGuide({name}: {name: keyof typeof guides}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
-  // The parent mounts this only after a successful authenticated load.
+  // Help is available immediately. Open it automatically after a successful load.
   useEffect(() => {
+    if (!ready) return;
     const element = dialog.current!;
     element.showModal();
     return () => element.close();
-  }, []);
+  }, [ready]);
 
   return <>
-    <button ref={trigger} type="button" className="btn btn-secondary" aria-haspopup="dialog"
+    {target && createPortal(
+    <button ref={trigger} type="button" className="guide-trigger" aria-haspopup="dialog"
+      title={t('How it works')} aria-label={t('How it works')}
       onClick={() => dialog.current?.showModal()}>
-      <CircleHelp size={15} aria-hidden="true"/>{t('How it works')}
-    </button>
+      <CircleHelp size={22} aria-hidden="true"/>
+    </button>,target)}
     {createPortal(
       <dialog className="workspace-guide" ref={dialog} aria-labelledby={titleId}
         onClose={event => {

@@ -37,6 +37,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Inspect evidence').first.click()
     expect(page.get_by_text('Price comparison blocked — no variance calculated',exact=True)).to_be_visible()
     page.get_by_role('button',name='Close evidence').click()
+    page.get_by_role('button',name='New synthetic observation',exact=True).click()
     page.get_by_label('Observed price',exact=True).fill('13000.00')
     page.get_by_label('I confirm this is an invented observation').check()
     page.get_by_role('button',name='Evaluate and save observation').click()
