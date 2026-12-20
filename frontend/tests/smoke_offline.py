@@ -2,6 +2,7 @@
 import os
 import sys
 from pathlib import Path
+from navigation import navigate_to
 from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as p:
@@ -26,7 +27,7 @@ with sync_playwright() as p:
     page.get_by_role("button", name="kg", exact=True).click()
     expect(page.locator(".trade-chart-top")).to_contain_text("34M kg")
     expect(page.get_by_label("Role token")).to_be_disabled()
-    page.get_by_role("button", name="PharmaGuard", exact=True).click()
+    navigate_to(page, 'PharmaGuard')
     expect(page.get_by_role("status")).to_contain_text("Offline demo: run the full application")
     assert not errors and not http_requests, (errors, http_requests)
     browser.close()

@@ -1,3 +1,4 @@
+from navigation import navigate_to
 from playwright.sync_api import sync_playwright, expect
 from pathlib import Path
 import os
@@ -12,8 +13,7 @@ with sync_playwright() as p:
  page.set_default_timeout(8000)
  page.on('pageerror',lambda error:errors.append(str(error)))
  page.goto(os.getenv('SMOKE_UI_URL','http://127.0.0.1:5173'))
- page.get_by_role('button',name='More pages',exact=True).click()
- page.get_by_role('button',name='Import Center').click()
+ navigate_to(page, 'Import Center')
  expect(page.get_by_role('heading',name='Import Center')).to_be_visible()
  page.get_by_label('Role token').fill(admin)
  page.get_by_role('button',name='Refresh batches').click()
@@ -44,7 +44,7 @@ with sync_playwright() as p:
  expect(page.get_by_role('button',name='Promote aggregate trade')).to_have_count(0)
  expect(page.get_by_text('Test only: reviewed supplied JSON, limitations and intended use',exact=False)).to_have_count(0)
  if os.getenv('SMOKE_SCREENSHOT'): page.screenshot(path=os.environ['SMOKE_SCREENSHOT'],full_page=True)
- page.get_by_role('button',name='PharmaWatch').click()
+ navigate_to(page, 'PharmaWatch')
  page.get_by_role('button',name='Load supply workspace').click()
  guide=page.get_by_role('dialog',name='Which medicines are at risk of becoming unavailable, where, and why?')
  expect(guide).to_be_visible()

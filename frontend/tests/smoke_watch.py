@@ -2,6 +2,7 @@
 Test-only fabricated trade fixture; inventory inputs are invented."""
 import os
 from pathlib import Path
+from navigation import navigate_to
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[2]
 URL=os.getenv('SMOKE_UI_URL','http://127.0.0.1:5173')
@@ -23,7 +24,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch(**opt);page=browser.new_page(viewport={'width':1440,'height':1000})
     page.set_default_timeout(15000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(URL)
-    page.get_by_role('button',name='PharmaWatch',exact=True).click()
+    navigate_to(page, 'PharmaWatch')
     page.get_by_label('Role token').fill(ADMIN)
     page.get_by_label('Role token').press('Enter')
     guide=page.get_by_role('dialog',name='Which medicines are at risk of becoming unavailable, where, and why?')
@@ -59,7 +60,7 @@ with sync_playwright() as p:
     expect(page.get_by_role('heading',name='Scenario evidence · synthetic')).to_be_visible()
     expect(page.get_by_text('7.0000',exact=True).last).to_be_visible()
     page.reload()
-    page.get_by_role('button',name='PharmaWatch',exact=True).click()
+    navigate_to(page, 'PharmaWatch')
     page.get_by_label('Role token').fill(VIEW)
     page.get_by_role('button',name='Load supply workspace').click()
     guide=page.get_by_role('dialog',name='Which medicines are at risk of becoming unavailable, where, and why?')

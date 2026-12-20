@@ -2,7 +2,7 @@ import {GuideTarget} from './WorkspaceGuide';
 import {FullDemo, DemoButton, useDemo} from './FullDemo';
 import DemoToast from './DemoToast';
 import {useLocale} from './i18n';
-import {usePageMotion,gsap,useGSAP,prefersMotion} from './animations/motion';
+import {usePageMotion} from './animations/motion';
 import Operations from './Operations';
 import { API_BASE, PUBLIC_DEMO } from './apiConfig';
 import { ExecutiveDashboard, ExecutiveReports } from './Executive';
@@ -11,7 +11,7 @@ import PharmaGuard from './PharmaGuard';
 import Reconciliation from './Reconciliation';
 import Catalogue from './Catalogue';
 import ImportCenter from './ImportCenter';
-import { useEffect, useMemo, useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { type LucideIcon, Activity, AlertCircle, ArrowDownRight, ArrowUpRight, BarChart3, Bell, BookOpen, Check, ChevronDown, CircleHelp, ClipboardList, Database, Download, FileCheck2, FileText, Filter, LayoutDashboard, Menu, MoreHorizontal, Search, Settings, ShieldCheck, SlidersHorizontal, TrendingUp, Upload, Users, X } from 'lucide-react';
 
 type Page = 'Overview'|'PharmaGuard'|'PharmaWatch'|'Medicine Catalogue'|'Reconciliation'|'Data & Sources'|'Import Center'|'Reports'|'Admin';
@@ -48,6 +48,7 @@ function SidebarNavigation({page, navigate}:{page:Page; navigate:(page:Page)=>vo
     </div>
     <div className="nav-more" onKeyDown={event => {
       if (event.key === 'Escape' && expanded) {
+        event.preventDefault();
         setExpanded(false);
         toggle.current?.focus();
       }
@@ -91,22 +92,30 @@ function Workspace({session,destination}:{session:string;destination?:Destinatio
  const {t,locale,setLocale}=useLocale();
 
  const [ingestionToken,setIngestionToken]=useState(session);const [offlineNotice,setOfflineNotice]=useState(false);
- const [page,setPage]=useState<Page>(destination?.page??'Overview'); const [mobile,setMobile]=useState(false); const [govRequirements,setGovRequirements]=useState<any[]>([]);
+ const [page,setPage]=useState<Page>(destination?.page??'Overview'); const [menuOpen,setMenuOpen]=useState(false); const [govRequirements,setGovRequirements]=useState<any[]>([]);
  useEffect(()=>{if(window.location.protocol==='file:')return;const base=API_BASE;fetch(`${base}/api/v1/requirements`).then(r=>r.ok?r.json():Promise.reject()).then(d=>setGovRequirements(d.items||[])).catch(()=>setGovRequirements([]));},[]);
  const [watchStart,setWatchStart]=useState<'Inventory'|'Trade'>(destination?.watchView??'Inventory');
+ const menu=useRef<HTMLDialogElement>(null);
  const navClick=(p:Page,watchView:'Inventory'|'Trade'='Inventory')=>{
-   setMobile(false);
+   menu.current?.close();
    if(window.location.protocol==='file:'&&p!=='Overview'){setOfflineNotice(true);return;}
    if(PUBLIC_DEMO&&!demo&&p!=='Overview'){start({page:p,watchView});return;}
    setOfflineNotice(false);setWatchStart(watchView);setPage(p);
  };
  useEffect(()=>{window.scrollTo(0,0)},[page]);
- const pageRef=usePageMotion(page);const shellRef=useRef<HTMLDivElement>(null);
- useGSAP(()=>{if(prefersMotion())gsap.from('.nav-item.active',{backgroundColor:'#183360',duration:.3,ease:'power2.out',clearProps:'backgroundColor'})},{scope:shellRef,dependencies:[page],revertOnUpdate:true});
- useGSAP(()=>{if(mobile&&prefersMotion())gsap.from('.sidebar',{x:-30,opacity:.75,duration:.28,ease:'power2.out',clearProps:'transform,opacity'})},{scope:shellRef,dependencies:[mobile],revertOnUpdate:true});
+ const pageRef=usePageMotion(page);
 
- return <div className={demo?"app-shell visitor":"app-shell"} ref={shellRef}>
-  <aside className={`sidebar ${mobile?'mobile-open':''}`}><div className="brand"><div className="brand-mark"><Activity size={21}/></div><div><div className="brand-name">PHARMA<span>INTEL</span></div><div className="brand-sub">INTELLIGENCE PLATFORM</div></div><button className="mobile-close" aria-label={t("Close")} onClick={()=>setMobile(false)}><X size={18}/></button></div>
+ return <div className={demo?"app-shell visitor":"app-shell"}>
+  <dialog id="site-menu" className="sidebar" ref={menu} aria-label={t("Menu")}
+    onClose={()=>setMenuOpen(false)}
+    onClick={event=>{
+      if(event.target===event.currentTarget && event.clientX>=event.currentTarget.getBoundingClientRect().right)
+        event.currentTarget.close();
+    }}>
+   <div className="drawer-heading">
+    <strong>{t('Menu')}</strong>
+    <button type="button" className="mobile-close" aria-label={t("Close")} onClick={()=>menu.current?.close()}><X size={20}/></button>
+   </div>
    <SidebarNavigation page={page} navigate={navClick}/>
    <div className="sidebar-bottom">
     <div className="workspace-note"><ShieldCheck size={18}/><div>
@@ -114,9 +123,21 @@ function Workspace({session,destination}:{session:string;destination?:Destinatio
      <small>{t(demo||PUBLIC_DEMO?'Full demo · Synthetic data only. Changes reset on exit, refresh or after 30 minutes.':'Role token required')}</small>
     </div></div>
    </div>
-  </aside>
-  {mobile&&<div className="scrim" onClick={()=>setMobile(false)}/>}
-  <main className="main"><header className="topbar"><div className="top-left"><button className="mobile-menu" aria-label={t("Menu")} onClick={()=>setMobile(true)}><Menu size={20}/></button><div className="breadcrumb"><span>{t("Workspace")} / </span> <strong>{t(page)}</strong></div></div>
+  </dialog>
+  <main className="main"><header className="topbar"><div className="top-left">
+    <button type="button" className="mobile-menu" aria-label={t("Menu")} aria-haspopup="dialog"
+      aria-controls="site-menu" aria-expanded={menuOpen} onClick={()=>{menu.current?.showModal();setMenuOpen(true)}}>
+      <Menu size={21}/>
+    </button>
+    <button type="button" className="brand" aria-label="Pharma Intelligence Platform" title={t('Overview')} onClick={()=>navClick('Overview')}>
+      <span className="brand-mark"><Activity size={21}/></span>
+      <span className="brand-text">
+        <span className="brand-name">PHARMA<span>INTEL</span></span>
+        <span className="brand-sub">INTELLIGENCE PLATFORM</span>
+      </span>
+    </button>
+    <strong className="breadcrumb">{t(page)}</strong>
+   </div>
    {(page!=='Overview'||(!demo&&!ingestionToken))&&<DemoToast key={page} page={page} onSources={()=>navClick('Data & Sources')}/>}
    <div className="top-actions">
     <div className="system-status"><span className="status-dot"/>{t(demo||PUBLIC_DEMO?'Full demo':'Local prototype')}</div>

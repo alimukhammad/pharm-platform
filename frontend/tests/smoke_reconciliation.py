@@ -1,5 +1,6 @@
 """Browser smoke test with deliberately synthetic data against a fresh local DB."""
 import os
+from navigation import navigate_to
 from playwright.sync_api import sync_playwright, expect
 URL=os.getenv('SMOKE_UI_URL','http://127.0.0.1:5173')
 API=os.getenv('SMOKE_API_URL','http://127.0.0.1:8000')
@@ -26,8 +27,7 @@ with sync_playwright() as p:
             r=req.post('/api/v1/catalogue/snapshots/'+batch+'/index')
             assert r.ok,r.text()
     page.goto(URL)
-    page.get_by_role('button',name='More pages',exact=True).click()
-    page.get_by_role('button',name='Reconciliation',exact=True).click()
+    navigate_to(page, 'Reconciliation')
     page.get_by_label('Role token').fill(ADMIN)
     page.get_by_role('button',name='Load sources and runs').click()
     page.get_by_label('MPA snapshot').select_option(index=1)

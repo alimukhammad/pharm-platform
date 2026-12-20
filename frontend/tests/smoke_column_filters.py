@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 from uuid import uuid4
+from navigation import navigate_to
 from playwright.sync_api import sync_playwright, expect
 
 url=os.getenv('SMOKE_UI_URL','http://127.0.0.1:5173')
@@ -57,7 +58,7 @@ with sync_playwright() as pw:
             popup.locator('input').nth(i).fill(value)
         for label in checks: popup.get_by_label(label,exact=True).check()
         popup.get_by_role('button',name='Apply').click()
-    click('PharmaGuard')
+    navigate_to(page, 'PharmaGuard')
     page.get_by_label('Role token').fill(viewer)
     click('Load price workspace')
     click('Got it')
@@ -80,7 +81,7 @@ with sync_playwright() as pw:
     apply('Result',checks=['Blocked'])
     checks=page.locator('.filter-table').last.locator('tbody tr')
     assert checks.count()>0 and all('Blocked' in r.inner_text() for r in checks.all())
-    click('PharmaWatch')
+    navigate_to(page, 'PharmaWatch')
     click('Load supply workspace')
     click('Got it')
     click('Trade')

@@ -1,12 +1,23 @@
 /* Keep session actions and contextual help accessible above long work queues. */
 .app-shell {--gutter:clamp(14px,1.6vw,28px);--workspace-gap:12px}
-.app-shell .topbar {position:sticky;top:0;z-index:17;height:54px;padding:0 var(--gutter);gap:12px}
+.app-shell .topbar {position:sticky;top:0;z-index:17;height:60px;padding:0 var(--gutter);gap:12px}
 .top-actions {gap:12px}
 .topbar .locale-select {width:auto;min-width:96px;height:34px;padding:4px 9px;font-size:13px}
 .topbar .demo-switch {min-height:34px;height:auto;font-size:12px;line-height:1.25;padding:7px 12px}
 .topbar .system-status {font-size:12px;color:#50476a}
-.breadcrumb {font-size:13px}
-.breadcrumb span {padding:0 6px 0 0}
+.app-shell .main {margin-left:0}
+.top-left {display:flex;gap:14px;align-items:center}
+.topbar .mobile-menu,.sidebar .mobile-close {
+  display:grid;place-items:center;flex:none;width:36px;height:36px;cursor:pointer;
+  border:0;border-radius:9px;margin:0;padding:0
+}
+.topbar .brand {border:none;background:none;text-align:left;cursor:pointer;padding:0;gap:9px}
+.topbar .brand-mark {width:35px;height:35px;border-radius:10px;box-shadow:0 2px 5px #58399a22}
+.topbar .brand-text {display:grid}
+.topbar .brand-name {color:#211a3c;line-height:1.15}
+.topbar .brand-name span {color:#6c43c9}
+.topbar .brand-sub {color:#615778;font-weight:600;font-family:'DM Sans',sans-serif}
+.topbar .breadcrumb {color:#534b68;border-left:1px solid #d9d5e5;padding:4px 0 4px 16px;margin-left:3px;font-size:13px}
 .guide-slot:empty {display:none}
 .guide-trigger {display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--action-soft);color:var(--action);border:1px solid var(--action-line);cursor:pointer}
 .guide-trigger:hover {background:var(--action);color:white}
@@ -21,17 +32,28 @@
  .topbar .top-actions,.topbar .top-left {flex-shrink:0}
 }
 @media(min-width:761px) and (max-width:1190px){
- .topbar:has(.demo-toast) .system-status,.topbar:has(.demo-toast) .top-left {display:none}
+ .topbar:has(.demo-toast) .system-status,.topbar:has(.demo-toast) .breadcrumb {display:none}
  .topbar .demo-toast {margin-left:0;width:auto;flex:1}
 }
 @media(min-width:761px) and (max-width:1020px) {
- .app-shell .topbar:has(.demo-toast) {height:auto;min-height:54px}
+ .app-shell .topbar:has(.demo-toast) {height:auto;min-height:60px}
  .topbar:has(.demo-toast) .demo-switch svg {display:none}
  .topbar:has(.demo-toast) .demo-switch {max-width:110px;padding:4px}
 }
 .main .content {max-width:1840px;padding:var(--workspace-gap) var(--gutter) 20px}
-.sidebar {overflow-y:auto;scrollbar-width:thin}
-.sidebar .brand {padding-bottom:12px}
+dialog.sidebar {
+  inset:0 auto 0 0;margin:0;width:min(292px,88vw);height:100dvh;max-width:none;max-height:none;
+  border:0;padding:14px 18px 20px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  transform:none;transition:none;box-shadow:8px 0 32px #1a153533
+}
+dialog.sidebar:not([open]) {display:none}
+dialog.sidebar::backdrop {background:#17133266}
+html:has(dialog.sidebar[open]) {overflow:hidden}
+.drawer-heading {display:flex;align-items:center;justify-content:space-between;padding:0 0 12px 8px;border-bottom:1px solid #ffffff26;color:white;font-size:18px}
+@media (prefers-reduced-motion:no-preference) {
+ dialog.sidebar[open] {animation:drawer-in .2s ease-out}
+ @keyframes drawer-in {from {transform:translateX(-100%)}}
+}
 .sidebar .nav-group {margin-top:20px}
 .sidebar .nav-label {padding-bottom:7px;font-size:10px}
 .sidebar nav {flex:none}
@@ -55,16 +77,6 @@
 .workspace-note {display:flex;gap:9px;border-top:1px solid #ffffff26;padding:15px 6px 0;color:#e8e0ff;font-size:13px}
 .workspace-note svg {flex-shrink:0}
 .workspace-note small {display:block;font-size:11px;line-height:1.5;margin-top:4px;color:#c2b8dc}
-@media(min-width:901px) and (max-width:1450px) {
- .app-shell .sidebar {width:212px;padding:20px 12px 16px}
- .app-shell .main {margin-left:212px}
- .sidebar .brand {gap:8px;padding-inline:5px}
-}
-@media(min-width:761px) and (max-width:900px) {
- .app-shell .sidebar {width:200px;padding-inline:10px}
- .app-shell .main {margin-left:200px}
- .sidebar .brand {padding-inline:0}
-}
 @media(max-height:740px) {
  .sidebar .nav-item {height:36px}
  .sidebar .nav-group {margin-top:12px}
@@ -166,7 +178,8 @@
 }
 @media(max-width:760px) {
  .app-shell {--gutter:12px;--workspace-gap:10px}
- .topbar .breadcrumb span {display:none}
+ .topbar .breadcrumb {display:none}
+ .top-left {gap:9px}
  .top-actions {gap:8px}
  .topbar .locale-select {min-width:0;padding:5px}
  .page-surface .page-heading {align-items:flex-start;gap:8px}
@@ -191,7 +204,6 @@
  .topbar .toast-header>svg,.topbar .toast-header :is(strong,span) {display:none}
 }
 @media(max-width:630px) {
- .topbar .breadcrumb {display:none}
  .topbar .top-actions {min-width:0}
  .topbar .locale-select {max-width:84px}
  .topbar .demo-switch {min-width:0}
@@ -226,4 +238,20 @@
 @media(max-width:760px) {
  .page-surface .table-wrap td .btn {min-height:38px}
  .page-surface .table-wrap .column-toggle {min-height:34px}
+}
+
+@media(max-width:530px) {
+ .app-shell .topbar,.topbar .top-actions,.topbar .top-left {gap:6px}
+ .topbar .brand {gap:6px}
+ .topbar .brand-mark {width:30px;height:30px;border-radius:9px}
+ .topbar .brand-name {font-size:13px;letter-spacing:.4px}
+ .topbar .brand-sub {font-size:7px;letter-spacing:.7px}
+ .topbar .demo-switch {width:34px;height:34px;flex:none;font-size:0;gap:0}
+ .topbar .demo-switch svg:first-child {display:block}
+}
+@media(max-width:375px) {
+ .app-shell .topbar {padding-inline:8px}
+ .topbar .brand-name span {display:block}
+ .topbar .brand-sub {display:none}
+ .topbar .locale-select {max-width:74px}
 }

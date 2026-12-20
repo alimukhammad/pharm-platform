@@ -1,6 +1,7 @@
 """Run against a fresh local app and authorized test workbook. Never run against production."""
 import os
 from pathlib import Path
+from navigation import navigate_to
 from playwright.sync_api import sync_playwright, expect
 URL=os.getenv('SMOKE_UI_URL','http://127.0.0.1:5173')
 WORKBOOK=Path(os.environ['TEST_REFERENCE_WORKBOOK'])
@@ -15,8 +16,7 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
     page.goto(URL)
-    page.get_by_role('button',name='More pages',exact=True).click()
-    page.get_by_role('button',name='Import Center').click()
+    navigate_to(page, 'Import Center')
     page.get_by_label('Role token').fill(ADMIN)
     page.get_by_role('button',name='Refresh batches').click()
     expect(page.get_by_text('Access: DataAdmin',exact=True)).to_be_visible()
@@ -26,7 +26,7 @@ with sync_playwright() as p:
     expect(page.get_by_text('Upload archived. Inspect validation results.')).to_be_visible(timeout=30000)
     page.get_by_role('button',name='Confirm validation').click()
     expect(page.get_by_text('Batch action completed: validate')).to_be_visible()
-    page.get_by_role('button',name='Medicine Catalogue').click()
+    navigate_to(page, 'Medicine Catalogue')
     page.get_by_role('button',name='Load snapshots').click()
     page.get_by_label('MPA snapshot').select_option(index=1)
     page.get_by_role('button',name='Build research index').click()

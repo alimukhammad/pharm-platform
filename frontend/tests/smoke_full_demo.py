@@ -1,6 +1,7 @@
 """Try all nine pages without a private token and check isolation across browsers."""
 import json
 import os
+from navigation import navigate_to
 from playwright.sync_api import sync_playwright, expect
 
 url = os.getenv('SMOKE_UI_URL', 'http://127.0.0.1:5173')
@@ -22,8 +23,10 @@ with sync_playwright() as pw:
         tab.get_by_role('button', name='Try Full Demo').click()
         expect(tab.get_by_test_id('workspace-dashboard')).to_be_visible(timeout=12000)
         expect(tab.get_by_label('Role token')).to_have_count(0)
-        if width < 760:
-            tab.locator('.mobile-menu').click()
+        expect(tab.locator('.topbar .brand')).to_be_visible()
+        expect(tab.locator('#site-menu')).to_be_hidden()
+        menu_button = tab.get_by_role('button', name='Menu', exact=True)
+        menu_button.click()
         toggle = tab.get_by_role('button', name='More pages', exact=True)
         expect(toggle).to_have_attribute('aria-expanded', 'false')
         expect(tab.locator('#more-pages')).to_be_hidden()
@@ -34,19 +37,15 @@ with sync_playwright() as pw:
         tab.keyboard.press('Escape')
         expect(toggle).to_be_focused()
         expect(tab.locator('#more-pages')).to_be_hidden()
-        if width < 760:
-            tab.locator('.mobile-close').click()
+        expect(tab.locator('#site-menu')).to_be_visible()
+        tab.keyboard.press('Escape')
+        expect(tab.locator('#site-menu')).to_be_hidden()
+        expect(menu_button).to_be_focused()
         return tab
 
     def navigate(tab, name):
-        if tab.viewport_size['width'] < 600:
-            tab.locator('.mobile-menu').click()
-        sidebar=tab.locator('.sidebar')
-        if name not in ('Overview','PharmaGuard','PharmaWatch') and tab.locator('#more-pages').is_hidden():
-            sidebar.get_by_role('button',name='More pages',exact=True).click()
-        item=sidebar.get_by_role('button',name=name,exact=True)
-        item.click()
-        expect(item).to_have_attribute('aria-current','page')
+        navigate_to(tab, name)
+        expect(tab.locator('#site-menu [aria-current=page]')).to_have_text(name)
         if name in ('PharmaGuard','PharmaWatch'):
             tab.get_by_role('dialog').get_by_role('button',name='Got it').click()
             help_button = tab.locator('.topbar').get_by_role('button',name='How it works')

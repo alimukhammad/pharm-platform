@@ -1,5 +1,6 @@
 """Demonstration notices stay out of the layout and expire once per page entry."""
 import os
+from navigation import navigate_to
 from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as pw:
@@ -14,10 +15,6 @@ with sync_playwright() as pw:
         page.clock.pause_at(1700000001)
         page.goto(os.getenv('SMOKE_UI_URL','http://127.0.0.1:5173'))
         toast=page.locator('.demo-toast')
-        def navigate(name):
-            if width<500: page.locator('.mobile-menu').click()
-            if name=='Import Center': page.get_by_role('button',name='More pages',exact=True).click()
-            page.locator('.sidebar').get_by_role('button',name=name,exact=True).click()
         expect(toast).to_have_count(1)
         expect(toast).to_contain_text('All displayed preview values are invented.')
         expect(page.locator('.demo-banner,.intel-mode')).to_have_count(0)
@@ -36,16 +33,16 @@ with sync_playwright() as pw:
         page.clock.fast_forward(1)
         expect(toast).to_have_count(0)
         assert hero.bounding_box()['y']==top
-        navigate('PharmaGuard')
+        navigate_to(page, 'PharmaGuard')
         expect(toast).to_contain_text('Prices are simulated.')
         page.clock.fast_forward(9000)
-        navigate('PharmaWatch')
+        navigate_to(page, 'PharmaWatch')
         expect(toast).to_contain_text('Stock scenarios are simulated.')
         page.clock.fast_forward(6000)
         expect(toast).to_be_visible()
         toast.get_by_role('button',name='Close').click()
         expect(toast).to_have_count(0)
-        navigate('Import Center')
+        navigate_to(page, 'Import Center')
         toast.get_by_role('button',name='Source status').click()
         expect(page.get_by_role('heading',name='Data & Sources',exact=True)).to_be_visible()
         expect(toast).to_have_count(1)

@@ -80,8 +80,8 @@ export function DemoButton() {
   const {t}=useLocale();
   if (location.protocol==='file:') return null;
   return active
-    ? <button className="btn demo-switch" onClick={end}><LogOut size={16}/>{t('Exit demo')}</button>
-    : <button className="btn demo-switch" disabled={starting} onClick={()=>start()}>
+    ? <button className="btn demo-switch" title={t("Exit demo")} onClick={end}><LogOut size={16}/>{t('Exit demo')}</button>
+    : <button className="btn demo-switch" title={t(starting?'Starting demo…':'Try Full Demo')} disabled={starting} onClick={()=>start()}>
         <FlaskConical size={17}/>{t(starting?'Starting demo…':'Try Full Demo')}<ArrowRight size={16}/>
       </button>;
 }

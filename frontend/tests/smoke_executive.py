@@ -1,6 +1,7 @@
 """Exercise persisted executive dashboard and real CSV/JSON browser downloads."""
 import csv,io,json,os
 from pathlib import Path
+from navigation import navigate_to
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[2]
 URL=os.getenv('SMOKE_UI_URL','http://127.0.0.1:5173')
@@ -44,8 +45,7 @@ with sync_playwright() as p:
     rows=list(csv.DictReader(io.StringIO(Path(dl.value.path()).read_text(encoding='utf-8-sig'))))
     assert len(rows)==1 and rows[0]['weight_kg']=='12345.678'
     page.reload()
-    page.get_by_role('button',name='More pages',exact=True).click()
-    page.get_by_role('button',name='Reports',exact=True).click()
+    navigate_to(page, 'Reports')
     page.get_by_label('Role token').fill(VIEW)
     page.get_by_role('button',name='Load report workspace').click()
     page.get_by_role('button',name='Open report').first.click()

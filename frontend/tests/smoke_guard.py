@@ -1,5 +1,6 @@
 """Browser smoke test with only invented data against a fresh local DB."""
 import os
+from navigation import navigate_to
 from playwright.sync_api import sync_playwright, expect
 URL=os.getenv('SMOKE_UI_URL','http://127.0.0.1:5173')
 ADMIN=os.environ['INGEST_ADMIN_TOKEN']
@@ -13,7 +14,7 @@ with sync_playwright() as p:
     page.set_default_timeout(15000)
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(URL)
-    page.get_by_role('button',name='PharmaGuard',exact=True).click()
+    navigate_to(page, 'PharmaGuard')
     page.get_by_label('Role token').fill('invalid-token')
     page.get_by_label('Role token').press('Enter')
     expect(page.get_by_role('alert')).to_be_visible()
@@ -60,7 +61,7 @@ with sync_playwright() as p:
     expect(page.get_by_text('Synthetic review decision saved.')).to_be_visible()
     expect(page.get_by_text('needs verification → assigned · Reviewer',exact=True)).to_be_visible()
     page.reload()
-    page.get_by_role('button',name='PharmaGuard',exact=True).click()
+    navigate_to(page, 'PharmaGuard')
     page.get_by_label('Role token').fill(VIEW)
     page.get_by_role('button',name='Load price workspace').click()
     guide=page.get_by_role('dialog',name='Which pharmacies may be selling medicines above permitted prices, and which cases deserve investigation first?')
